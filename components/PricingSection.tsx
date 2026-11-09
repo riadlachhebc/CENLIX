@@ -1,0 +1,281 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  Check,
+  ArrowRight,
+  ShieldCheck,
+  Info,
+  Tv,
+  Film,
+  Clapperboard,
+  Lock,
+  Star,
+  Zap,
+  Sparkles,
+} from "lucide-react";
+import WaveMesh from "./WaveMesh";
+import {
+  subscriptionPricing,
+  DURATION_OPTIONS,
+  CONNECTION_OPTIONS,
+  DurationMonths,
+  ConnectionCount,
+  getSubscriptionPrice,
+  SERVICE_CATALOG,
+} from "@/lib/pricingData";
+
+interface PricingSectionProps {
+  isStandalonePage?: boolean;
+}
+
+export const PricingSection: React.FC<PricingSectionProps> = ({
+  isStandalonePage = false,
+}) => {
+  // Default to 1 Connection (confirmed live base pricing active across all 4 plans)
+  const [selectedConnections, setSelectedConnections] = useState<ConnectionCount>(1);
+
+  return (
+    <section
+      className={`relative px-4 sm:px-6 lg:px-8 bg-brand-bg overflow-hidden ${
+        isStandalonePage ? "py-16 sm:py-20" : "py-20 sm:py-28"
+      }`}
+      id="plans"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Main Dark Container inspired by Image 2 with CENLIX Editorial Identity */}
+        <div className="relative rounded-[40px] sm:rounded-[50px] overflow-hidden p-6 sm:p-10 md:p-14 bg-[#0E0E0E] text-white shadow-2xl border border-white/10">
+          
+          {/* Subtle Topological Wave Mesh Background */}
+          <div className="absolute inset-0 z-0 opacity-40">
+            <WaveMesh theme="dark" showDots={true} intensity="medium" />
+          </div>
+
+          <div className="relative z-10 max-w-6xl mx-auto">
+            {/* Section Headline */}
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-white border border-white/15 text-xs font-condensed font-bold tracking-wider mb-4 uppercase">
+                CONFIRMED SUBSCRIPTION PLANS
+              </span>
+              <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
+                YOUR ENTERTAINMENT.
+                <br />
+                <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
+              </h2>
+              <p className="mt-4 text-white/70 text-sm sm:text-base font-sans max-w-2xl mx-auto leading-relaxed">
+                Choose how many simultaneous connections you need, then pick your subscription duration. Full catalog access included on all plans with instant automated activation.
+              </p>
+            </div>
+
+            {/* Connection Switcher Pill Tabs (Top bar inspired by Image 2) */}
+            <div className="flex flex-col items-center justify-center mb-12 sm:mb-16">
+              <div className="p-1.5 rounded-full bg-[#1A1A1A] border border-white/15 shadow-xl inline-flex flex-wrap items-center justify-center gap-1 sm:gap-2 max-w-full">
+                {CONNECTION_OPTIONS.map((conn) => {
+                  const isActive = selectedConnections === conn.count;
+                  return (
+                    <button
+                      key={conn.count}
+                      type="button"
+                      onClick={() => setSelectedConnections(conn.count)}
+                      className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-condensed font-bold tracking-wider uppercase transition-all duration-200 select-none flex items-center gap-2 ${
+                        isActive
+                          ? "bg-brand-orange text-white shadow-glow scale-[1.02]"
+                          : "text-white/70 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      <span>{conn.label}</span>
+                      {conn.badge && (
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[9px] font-condensed font-bold tracking-wider uppercase ${
+                            isActive
+                              ? "bg-white text-brand-black"
+                              : "bg-white/15 text-white/90"
+                          }`}
+                        >
+                          {conn.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Simultaneous Connections Explanatory Pill */}
+              <div className="mt-4 flex items-center gap-2 text-xs text-white/60 font-sans text-center max-w-xl px-2">
+                <Info className="w-4 h-4 text-brand-orange shrink-0" />
+                <span>
+                  <strong>Simultaneous Connections:</strong> Determines how many devices can stream video concurrently. You can install your player on multiple devices, while active playback is bounded by your plan.
+                </span>
+              </div>
+            </div>
+
+            {/* 4 Plan Cards Responsive Grid (Side-by-side inspired by Image 2) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+              {DURATION_OPTIONS.map((plan) => {
+                const isHero = plan.highlight; // 12-Month plan
+                const priceData = getSubscriptionPrice(plan.months, selectedConnections);
+                const checkoutUrl = `/checkout?duration=${plan.months}&connections=${selectedConnections}`;
+
+                return (
+                  <div
+                    key={plan.months}
+                    className={`relative rounded-[30px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 ${
+                      isHero
+                        ? "bg-[#181818] text-white border-2 border-brand-orange shadow-[0_0_35px_rgba(255,74,39,0.3)] hover:shadow-[0_0_50px_rgba(255,74,39,0.45)] hover:-translate-y-1.5 scale-[1.01] lg:scale-[1.02]"
+                        : "bg-[#141414] text-white border border-white/10 hover:border-white/25 hover:shadow-2xl hover:-translate-y-1"
+                    }`}
+                  >
+                    {/* Floating Hero Badge for 12 Months */}
+                    {isHero && (
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-orange text-white text-[11px] font-condensed font-bold uppercase tracking-wider shadow-glow flex items-center gap-1.5 whitespace-nowrap z-10">
+                        <Star className="w-3 h-3 fill-white" />
+                        <span>MOST POPULAR CHOICE</span>
+                      </div>
+                    )}
+
+                    <div>
+                      {/* Plan Header */}
+                      <div className="text-center mb-4">
+                        <h3 className="font-display uppercase text-2xl sm:text-3xl text-white tracking-wide">
+                          {plan.planName}
+                        </h3>
+                        <span className="text-xs font-condensed uppercase tracking-wider text-white/50 block mt-0.5">
+                          {selectedConnections}{" "}
+                          {selectedConnections === 1 ? "Connection" : "Connections"}
+                        </span>
+
+                        {/* Savings Badge */}
+                        <div className="mt-2.5 min-h-[24px] flex items-center justify-center">
+                          {plan.savingsBadge ? (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-condensed font-bold uppercase tracking-wider bg-brand-green/20 text-brand-green border border-brand-green/40">
+                              {plan.savingsBadge}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-condensed font-bold uppercase tracking-wider bg-white/10 text-white/70">
+                              Standard Base
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Price Display */}
+                      <div className="text-center my-4 py-2">
+                        {priceData.isAvailable ? (
+                          <div>
+                            <div className="flex items-baseline justify-center gap-1">
+                              <span className="font-display text-4xl sm:text-5xl text-white leading-none">
+                                {priceData.priceFormatted}
+                              </span>
+                              <span className="text-xs font-condensed uppercase tracking-wider text-white/50">
+                                {plan.termSuffix}
+                              </span>
+                            </div>
+                            <span className="block text-xs font-sans text-brand-orange font-semibold mt-1.5">
+                              {plan.months === 1
+                                ? `${priceData.priceFormatted}/mo`
+                                : `Equivalent to ${priceData.pricePerMonth}`}
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="py-1">
+                            <span className="inline-block px-3 py-1.5 rounded-xl bg-brand-orange/15 text-brand-orange font-display text-xl sm:text-2xl tracking-wider uppercase border border-brand-orange/30">
+                              PRICE COMING SOON
+                            </span>
+                            <span className="block text-[11px] font-sans text-white/50 mt-1">
+                              Rates for {selectedConnections} connections finalizing
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* CTA Button */}
+                      <div className="my-5">
+                        {priceData.isAvailable ? (
+                          <Link
+                            href={checkoutUrl}
+                            className={`w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-sm transition-all text-center flex items-center justify-center gap-2 group ${
+                              isHero
+                                ? "gradient-orange-cta text-white shadow-glow hover:brightness-110 active:scale-95"
+                                : "bg-white/10 hover:bg-brand-orange hover:text-white text-white border border-white/20 active:scale-95"
+                            }`}
+                          >
+                            <span>{isHero ? "GET STARTED NOW" : "CHOOSE PLAN"}</span>
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className="w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-xs text-white/40 bg-white/5 border border-white/10 cursor-not-allowed select-none"
+                          >
+                            PRICE COMING SOON
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Features Checklist */}
+                      <div className="pt-5 border-t border-white/10 space-y-3">
+                        {plan.features.map((feat, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start gap-2.5 text-xs font-sans text-white/80 leading-snug"
+                          >
+                            <Check
+                              className={`w-4 h-4 shrink-0 mt-0.5 ${
+                                isHero ? "text-brand-orange" : "text-brand-green"
+                              }`}
+                            />
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bottom Card Note */}
+                    <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-sans text-white/50">
+                      <Zap className="w-3.5 h-3.5 text-brand-orange shrink-0" />
+                      <span>Instant Setup in ~5 Minutes</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Reassurance & Catalog Verification Strip */}
+            <div className="mt-12 pt-8 border-t border-white/10 text-center">
+              <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs font-condensed uppercase tracking-wider text-white/70">
+                <span className="flex items-center gap-1.5">
+                  <Tv className="w-4 h-4 text-brand-orange" />
+                  {SERVICE_CATALOG.liveChannels} Live Channels
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Film className="w-4 h-4 text-brand-purple" />
+                  {SERVICE_CATALOG.movies} Movies
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Clapperboard className="w-4 h-4 text-brand-green" />
+                  {SERVICE_CATALOG.series} Series
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-brand-orange" />
+                  M3U & Xtream Codes API Included
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Lock className="w-4 h-4 text-brand-green" />
+                  No Contracts • Cancel Anytime
+                </span>
+              </div>
+              <p className="mt-4 text-[11px] text-white/40 font-sans max-w-2xl mx-auto">
+                * All CENLIX subscriptions include personal credentials for use on compatible third-party players (TiviMate, IPTV Smarters, etc.). Billed in USD. Instant automated delivery to your email upon checkout.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PricingSection;

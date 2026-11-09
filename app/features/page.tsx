@@ -1,0 +1,229 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  Tv,
+  Film,
+  Trophy,
+  Calendar,
+  Layers,
+  Headphones,
+  CheckCircle2,
+  ArrowRight,
+  Shield,
+  Clock,
+} from "lucide-react";
+import WaveMesh from "@/components/WaveMesh";
+import EntertainmentScreenMockup from "@/components/EntertainmentScreenMockup";
+import { SERVICE_CATALOG } from "@/lib/pricingData";
+
+export const metadata: Metadata = {
+  title: "Subscription Features & What's Included",
+  description:
+    `Explore what is included in a CENLIX IPTV subscription: ${SERVICE_CATALOG.liveChannels} live channels, ${SERVICE_CATALOG.movies} movies, ${SERVICE_CATALOG.series} TV series, and Electronic Program Guide (EPG) access.`,
+  alternates: {
+    canonical: "https://cenlix.com/features",
+  },
+};
+
+export default function FeaturesPage() {
+  const deepFeatures = [
+    {
+      id: "live-tv",
+      badge: "LIVE BROADCASTS",
+      title: "LIVE TELEVISION ENTERTAINMENT",
+      desc: `Access ${SERVICE_CATALOG.liveChannels} international live television channels across news, national networks, regional feeds, and entertainment.`,
+      specs: [
+        `${SERVICE_CATALOG.liveChannels} international live channels`,
+        "High-definition and 4K stream options where supported",
+        "Consistent stream routing designed for US audiences",
+        "Seamless compatibility with your preferred player's guide",
+      ],
+      theme: "orange" as const,
+    },
+    {
+      id: "epg-feed",
+      badge: "PROGRAM GUIDE",
+      title: "ELECTRONIC PROGRAM GUIDE (EPG)",
+      desc: "Every subscription includes access to our Electronic Program Guide feed, providing upcoming schedule metadata, air times, and program descriptions directly to your playback player.",
+      specs: [
+        "XMLTV and Xtream EPG feed support",
+        "Daily automated schedule updates",
+        "Detailed episode titles and program notes",
+        "Multi-timezone synchronization for US viewers",
+      ],
+      theme: "purple" as const,
+    },
+    {
+      id: "vod-catalog",
+      badge: "ON-DEMAND ENTERTAINMENT",
+      title: "ON-DEMAND MOVIES & SERIES",
+      desc: `Explore our on-demand video library featuring ${SERVICE_CATALOG.movies} feature films and ${SERVICE_CATALOG.series} complete television series seasons ready to stream anytime.`,
+      specs: [
+        `${SERVICE_CATALOG.movies} on-demand feature films`,
+        `${SERVICE_CATALOG.series} complete TV series seasons`,
+        "Regularly updated catalog additions",
+        "Direct categorization by genre and release date",
+      ],
+      theme: "green" as const,
+    },
+    {
+      id: "universal-formats",
+      badge: "APP COMPATIBILITY",
+      title: "XTREAM CODES & M3U COMPATIBILITY",
+      desc: "Your subscription credentials are provided in standard industry formats, ensuring broad compatibility with popular third-party IPTV media players across all major streaming devices.",
+      specs: [
+        "Xtream Codes API credentials (Server URL, Username, Password)",
+        "Standard M3U playlist URL support",
+        "Compatible with TiviMate, IPTV Smarters, XCIPTV, and more",
+        "Clear step-by-step setup guides for every supported player",
+      ],
+      theme: "dark" as const,
+    },
+  ];
+
+  return (
+    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 bg-brand-bg">
+      <div className="max-w-7xl mx-auto">
+        {/* Page Header */}
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-4">
+            SUBSCRIPTION CAPABILITIES
+          </span>
+          <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
+            WHAT IS INCLUDED IN
+            <br />
+            <span className="text-brand-orange">YOUR SUBSCRIPTION.</span>
+          </h1>
+          <p className="mt-6 text-brand-gray text-base sm:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
+            Discover the {SERVICE_CATALOG.liveChannels} live channels, {SERVICE_CATALOG.movies} movies, and {SERVICE_CATALOG.series} TV series provided with your CENLIX IPTV subscription.
+          </p>
+        </div>
+
+        {/* Live Interface Preview Hero */}
+        <div className="mb-20 sm:mb-28">
+          <EntertainmentScreenMockup />
+        </div>
+
+        {/* Deep Feature Sections */}
+        <div className="space-y-12">
+          {deepFeatures.map((feat, idx) => (
+            <div
+              key={feat.id}
+              className={`rounded-[36px] bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ${
+                idx % 2 === 1 ? "lg:grid-flow-dense" : ""
+              }`}
+            >
+              {/* Text column */}
+              <div className={`lg:col-span-7 ${idx % 2 === 1 ? "lg:col-start-6" : ""}`}>
+                <span className="inline-block px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-condensed font-bold tracking-wider mb-3">
+                  {feat.badge}
+                </span>
+                <h2 className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-4">
+                  {feat.title}
+                </h2>
+                <p className="text-brand-gray text-base font-sans leading-relaxed mb-6">
+                  {feat.desc}
+                </p>
+
+                {/* Specs list */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-brand-black/5">
+                  {feat.specs.map((spec, sIdx) => (
+                    <div key={sIdx} className="flex items-start gap-2 text-xs sm:text-sm text-brand-black/80 font-sans">
+                      <CheckCircle2 className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
+                      <span>{spec}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Graphic container with WaveMesh */}
+              <div
+                className={`lg:col-span-5 h-64 sm:h-72 rounded-3xl overflow-hidden relative shadow-inner ${
+                  idx % 2 === 1 ? "lg:col-start-1" : ""
+                }`}
+              >
+                <WaveMesh theme={feat.theme} showDots={true} intensity="medium" />
+                <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+                  <div className="bg-black/50 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/20 text-white">
+                    <span className="font-display uppercase text-xl sm:text-2xl tracking-wider block">
+                      {feat.badge}
+                    </span>
+                    <span className="text-xs font-condensed text-white/70">
+                      CENLIX SUBSCRIPTION SERVICE
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Feature Comparison Matrix */}
+        <div className="mt-20 sm:mt-28 rounded-4xl bg-brand-black text-white p-8 sm:p-12 border border-white/10">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-condensed font-bold tracking-wider text-brand-green uppercase">
+              MODERN ENTERTAINMENT COMPARISON
+            </span>
+            <h3 className="font-display uppercase text-3xl sm:text-5xl text-white mt-1">
+              IPTV SUBSCRIPTION VS. TRADITIONAL CABLE
+            </h3>
+            <p className="text-white/60 text-sm mt-2 font-sans">
+              Why US viewers choose an IPTV subscription service over legacy cable contracts.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm font-sans">
+              <thead>
+                <tr className="border-b border-white/10 font-condensed tracking-wider text-xs text-white/50 uppercase">
+                  <th className="py-4 px-4">FEATURE</th>
+                  <th className="py-4 px-4 text-brand-orange font-bold">CENLIX IPTV SUBSCRIPTION</th>
+                  <th className="py-4 px-4">TRADITIONAL CABLE / SATELLITE</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Catalog Breadth</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">27K+ Live TV • 150K+ Movies • 50K+ Series</td>
+                  <td className="py-4 px-4 text-white/40">Limited bundle packages</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Hardware Requirement</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">Your Existing Streaming Devices</td>
+                  <td className="py-4 px-4 text-white/40">Proprietary Leased Set-Top Box</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Contract Commitment</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">1, 3, 6, or 12 Month Term Choice</td>
+                  <td className="py-4 px-4 text-white/40">12 - 24 Month Rigid Agreements</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Simultaneous Connections</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">1 to 4 Configurable Connections</td>
+                  <td className="py-4 px-4 text-white/40">Extra box fees per TV ($10-25/mo)</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Electronic Program Guide (EPG)</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">Included in Every Plan</td>
+                  <td className="py-4 px-4 text-white/40">Often Requires Extra Guide Fee</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-16 text-center">
+          <Link
+            href="/pricing"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-condensed font-bold tracking-wider text-base text-white gradient-orange-cta shadow-glow hover:brightness-110 active:scale-95 transition-all"
+          >
+            <span>CONFIGURE YOUR SUBSCRIPTION</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

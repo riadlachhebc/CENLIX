@@ -1,0 +1,176 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  CreditCard,
+  Mail,
+  Tv,
+  CheckCircle2,
+  ArrowRight,
+  ShieldAlert,
+  Sparkles,
+  Layers,
+} from "lucide-react";
+import WaveMesh from "@/components/WaveMesh";
+
+export const metadata: Metadata = {
+  title: "How It Works | 3 Simple Subscription Steps",
+  description:
+    "Learn how to choose a CENLIX IPTV subscription, complete your order, and activate your service on compatible playback devices.",
+  alternates: {
+    canonical: "https://cenlix.com/how-it-works",
+  },
+};
+
+export default function HowItWorksPage() {
+  const steps = [
+    {
+      num: "01",
+      badge: "STEP ONE",
+      title: "CHOOSE YOUR PLAN",
+      desc: "Explore our available subscription options and select the plan that best suits your viewing preferences.",
+      details: [
+        "Select from 1-month, 3-month, 6-month, or 12-month terms",
+        "Clear pricing with no long-term contracts",
+        "Choose the connection count that matches your household",
+      ],
+      icon: CreditCard,
+      color: "brand-orange",
+      ctaText: "VIEW SUBSCRIPTION PLANS",
+      ctaHref: "/pricing",
+    },
+    {
+      num: "02",
+      badge: "STEP TWO",
+      title: "COMPLETE YOUR ORDER",
+      desc: "Complete your subscription securely and provide the required information to receive your activation instructions.",
+      details: [
+        "Enter your contact email address accurately during checkout",
+        "Select your primary device and preferred player app",
+        "Receive your order confirmation and preparation update",
+      ],
+      icon: Mail,
+      color: "brand-purple",
+      ctaText: "GO TO CHECKOUT",
+      ctaHref: "/checkout",
+    },
+    {
+      num: "03",
+      badge: "STEP THREE",
+      title: "ACTIVATE AND ENJOY",
+      desc: "Follow the setup instructions for your compatible device and start enjoying the content included in your subscription.",
+      details: [
+        "Open your preferred compatible IPTV player (e.g. TiviMate, IPTV Smarters)",
+        "Input your assigned Xtream Codes credentials or M3U playlist URL",
+        "Load the EPG guide and start watching your favorite broadcasts",
+      ],
+      icon: Tv,
+      color: "brand-green",
+      ctaText: "CONTACT SUPPORT",
+      ctaHref: "/contact",
+    },
+  ];
+
+  return (
+    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 bg-brand-bg">
+      <div className="max-w-7xl mx-auto">
+        {/* Page Header */}
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-4">
+            SUBSCRIPTION ONBOARDING
+          </span>
+          <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
+            YOUR SUBSCRIPTION.
+            <br />
+            <span className="text-brand-orange">THREE SIMPLE STEPS.</span>
+          </h1>
+          <p className="mt-6 text-brand-gray text-base sm:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
+            Follow this clear three-step journey to select your subscription, complete your order, and activate your entertainment on compatible devices.
+          </p>
+        </div>
+
+        {/* 3 Detailed Steps */}
+        <div className="space-y-10">
+          {steps.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={idx}
+                className="rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              >
+                {/* Number & Icon (Col 1-3) */}
+                <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-start justify-between border-b lg:border-b-0 lg:border-r border-brand-black/10 pb-6 lg:pb-0 lg:pr-8">
+                  <span className="font-display text-6xl sm:text-7xl text-brand-black/15">
+                    {step.num}
+                  </span>
+                  <div className="w-16 h-16 rounded-3xl bg-brand-bg flex items-center justify-center text-brand-black shadow-inner">
+                    <Icon className="w-8 h-8 text-brand-orange" />
+                  </div>
+                </div>
+
+                {/* Content (Col 4-12) */}
+                <div className="lg:col-span-9">
+                  <span className="inline-block px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-condensed font-bold tracking-wider mb-3">
+                    {step.badge}
+                  </span>
+                  <h2 className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-3">
+                    {step.title}
+                  </h2>
+                  <p className="text-brand-gray text-base font-sans leading-relaxed mb-6">
+                    {step.desc}
+                  </p>
+
+                  <div className="space-y-2.5 pt-4 border-t border-brand-black/5 mb-6">
+                    {step.details.map((item, dIdx) => (
+                      <div key={dIdx} className="flex items-center gap-2.5 text-sm font-sans text-brand-black/85">
+                        <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Link
+                    href={step.ctaHref}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#101010] text-white font-condensed font-bold tracking-wider text-xs hover:bg-brand-orange transition-colors"
+                  >
+                    <span>{step.ctaText}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Device Compatibility Card */}
+        <div className="mt-16 rounded-4xl bg-[#101010] text-white p-8 sm:p-12 border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="relative z-10 max-w-xl">
+            <span className="text-xs font-condensed font-bold tracking-wider text-brand-green uppercase">
+              UNIVERSAL PLAYER COMPATIBILITY
+            </span>
+            <h3 className="font-display uppercase text-3xl sm:text-4xl text-white mt-1">
+              USE YOUR PREFERRED PLAYBACK APP
+            </h3>
+            <p className="text-white/70 text-sm sm:text-base font-sans mt-3">
+              CENLIX subscriptions provide standard Xtream Codes and M3U formats, meaning you can use proven playback apps like TiviMate, IPTV Smarters, and XCIPTV on Amazon Fire TV, Android TV, Smart TVs, and Apple devices.
+            </p>
+          </div>
+
+          <div className="relative z-10 shrink-0">
+            <Link
+              href="/devices"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-condensed font-bold tracking-wider text-white gradient-orange-cta shadow-glow hover:brightness-110 active:scale-95 transition-all"
+            >
+              <span>SEE COMPATIBLE DEVICES</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-25 pointer-events-none">
+            <WaveMesh theme="purple" showDots={false} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

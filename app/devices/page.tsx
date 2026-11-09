@@ -1,0 +1,206 @@
+import React from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  Tv,
+  Monitor,
+  Smartphone,
+  Laptop,
+  CheckCircle2,
+  ArrowRight,
+  Info,
+} from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Compatible Devices & Playback Setup Guides",
+  description:
+    "Learn how to use your CENLIX IPTV subscription on Amazon Fire TV, Android TV, Google TV, Apple TV, Smart TVs, and mobile devices using compatible IPTV player applications.",
+  alternates: {
+    canonical: "https://cenlix.com/devices",
+  },
+};
+
+export default function DevicesPage() {
+  const deviceGuides = [
+    {
+      id: "fire-tv",
+      name: "AMAZON FIRE TV & FIRESTICK",
+      category: "Streaming Media Player / Cube",
+      icon: Tv,
+      compatibleApps: "TiviMate, IPTV Smarters Pro, XCIPTV Player",
+      theme: "orange" as const,
+      steps: [
+        "Download your chosen compatible IPTV player (e.g. IPTV Smarters Pro or TiviMate) from the Amazon Appstore or trusted sources.",
+        "Launch the player application on your Fire TV.",
+        "Select the option to log in using Xtream Codes API or M3U Playlist.",
+        "Enter the Server URL, Username, and Password sent in your CENLIX activation email.",
+        "Allow the player to fetch your live TV channels, on-demand catalog, and EPG program guide.",
+      ],
+      features: ["Remote-control navigation", "7-Day EPG grid display", "Channel favorites list"],
+    },
+    {
+      id: "android-tv",
+      name: "ANDROID TV & GOOGLE TV",
+      category: "Connected Televisions & Streamers",
+      icon: Monitor,
+      compatibleApps: "TiviMate, OTT Navigator, IPTV Smarters Pro",
+      theme: "green" as const,
+      steps: [
+        "Open the Google Play Store on your Android TV or Chromecast device.",
+        "Search for and install a compatible player app like TiviMate or OTT Navigator.",
+        "Open the application and navigate to Settings > Playlists > Add Playlist.",
+        "Input your CENLIX Xtream Codes API credentials or paste your M3U playlist URL.",
+        "Wait for the channel lineup and EPG guide data to synchronize.",
+      ],
+      features: ["Google TV integration", "Multi-screen / PiP viewing", "Automated guide updates"],
+    },
+    {
+      id: "smart-tvs",
+      name: "SAMSUNG & LG SMART TVS",
+      category: "Tizen OS & webOS Displays",
+      icon: Tv,
+      compatibleApps: "IBO Player, Smart IPTV, Nanomid Player",
+      theme: "purple" as const,
+      steps: [
+        "Open the Samsung App Hub or LG Content Store on your television.",
+        "Search for and install a supported player app such as IBO Player.",
+        "Note the Device ID and Device Key displayed on your TV screen.",
+        "Upload your CENLIX M3U playlist URL via the app's online management portal.",
+        "Reload the app on your television to access your subscription feeds.",
+      ],
+      features: ["No additional cables or dongles", "Television remote control support", "Direct TV screen playback"],
+    },
+    {
+      id: "apple-devices",
+      name: "APPLE TV, IPHONE & IPAD",
+      category: "tvOS & iOS Devices",
+      icon: Smartphone,
+      compatibleApps: "UHF, Smarters Player Lite, GSE Smart IPTV",
+      theme: "dark" as const,
+      steps: [
+        "Install a compatible IPTV playback application from the Apple App Store.",
+        "Launch the app and select 'Add Subscription / Playlist'.",
+        "Choose 'Xtream Codes API' and enter your CENLIX server address, username, and password.",
+        "Enable EPG synchronization in the player's settings.",
+        "Stream your channels on your Apple TV or mobile device.",
+      ],
+      features: ["AirPlay casting support", "Touch and Siri Remote support", "Mobile portability"],
+    },
+  ];
+
+  return (
+    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 bg-brand-bg">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-4">
+            PLAYBACK COMPATIBILITY
+          </span>
+          <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
+            YOUR ENTERTAINMENT.
+            <br />
+            <span className="text-brand-orange">YOUR DEVICES.</span>
+          </h1>
+          <p className="mt-6 text-brand-gray text-base sm:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
+            Access your CENLIX IPTV subscription using your existing streaming hardware and compatible third-party player applications.
+          </p>
+        </div>
+
+        {/* Third-Party Software Clarification Callout */}
+        <div className="mb-14 p-6 rounded-3xl bg-white border border-brand-black/5 shadow-card flex items-start gap-4">
+          <div className="w-10 h-10 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0 mt-0.5">
+            <Info className="w-5 h-5" />
+          </div>
+          <div className="text-xs sm:text-sm text-brand-gray font-sans leading-relaxed">
+            <strong className="text-brand-black block font-condensed text-base tracking-wider uppercase mb-1">
+              HOW PLAYBACK WORKS WITH YOUR SUBSCRIPTION
+            </strong>
+            <p>
+              CENLIX is an IPTV subscription provider. We do not own or develop proprietary playback players for every device. Instead, we provide standard Xtream Codes credentials and M3U playlist URLs that work with verified, popular IPTV player applications available for your streaming hardware.
+            </p>
+          </div>
+        </div>
+
+        {/* Device Guides Grid */}
+        <div className="space-y-12" id="setup">
+          {deviceGuides.map((guide) => {
+            const Icon = guide.icon;
+            return (
+              <div
+                key={guide.id}
+                className="rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+              >
+                {/* Left Device Summary */}
+                <div className="lg:col-span-4">
+                  <div className="w-14 h-14 rounded-2xl bg-brand-bg text-brand-orange flex items-center justify-center mb-6 shadow-inner">
+                    <Icon className="w-7 h-7" />
+                  </div>
+                  <span className="text-xs font-condensed font-bold tracking-wider text-brand-orange uppercase">
+                    {guide.category}
+                  </span>
+                  <h2 className="font-display uppercase text-3xl text-brand-black mt-1 mb-3">
+                    {guide.name}
+                  </h2>
+                  <p className="text-xs text-brand-gray font-sans mb-6">
+                    <strong>Recommended Compatible Apps:</strong> {guide.compatibleApps}
+                  </p>
+
+                  <div className="space-y-2 pt-4 border-t border-brand-black/5">
+                    <span className="text-xs font-condensed font-bold tracking-wider text-brand-black/60 uppercase block mb-1">
+                      SUPPORTED CAPABILITIES:
+                    </span>
+                    {guide.features.map((feat, fIdx) => (
+                      <div key={fIdx} className="flex items-center gap-2 text-xs font-sans text-brand-black/80">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-brand-green shrink-0" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right Step Walkthrough */}
+                <div className="lg:col-span-8 bg-brand-bg rounded-3xl p-6 sm:p-8 border border-brand-black/5">
+                  <span className="text-xs font-condensed font-bold tracking-wider text-brand-purple uppercase block mb-4">
+                    CONFIGURATION STEPS
+                  </span>
+                  <ol className="space-y-4">
+                    {guide.steps.map((step, sIdx) => (
+                      <li key={sIdx} className="flex items-start gap-3 text-sm font-sans text-brand-black">
+                        <span className="w-6 h-6 rounded-full bg-brand-black text-white text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {sIdx + 1}
+                        </span>
+                        <span className="leading-relaxed">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Support Banner */}
+        <div className="mt-16 rounded-4xl bg-gradient-to-r from-[#171717] via-[#221D2D] to-[#171717] text-white p-8 sm:p-12 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <span className="text-xs font-condensed font-bold tracking-wider text-brand-green uppercase">
+              SETUP ASSISTANCE
+            </span>
+            <h3 className="font-display uppercase text-3xl sm:text-4xl text-white mt-1">
+              NEED HELP CONFIGURING YOUR DEVICE?
+            </h3>
+            <p className="text-white/60 text-sm sm:text-base font-sans mt-2 max-w-xl">
+              Our customer support team is available to assist with player app recommendations and entering your subscription credentials.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full font-condensed font-bold tracking-wider text-white gradient-orange-cta shadow-glow hover:brightness-110 active:scale-95 transition-all shrink-0"
+          >
+            <span>CONTACT SUPPORT</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
