@@ -4,9 +4,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions",
+  title: {
+    absolute: "Terms and Conditions | CENLIX",
+  },
   description:
-    "CENLIX Terms and Conditions. Review our service agreement, IPTV subscription terms, user conduct expectations, and platform policies.",
+    "CENLIX Terms and Conditions. Review our subscription agreement, simultaneous connection rules, and acceptable usage policies.",
   alternates: {
     canonical: "https://cenlix.com/terms",
   },
@@ -45,7 +47,7 @@ export default function TermsPage() {
           <section className="space-y-3">
             <h2 className="font-display uppercase text-2xl text-brand-black">1. ACCEPTANCE OF TERMS</h2>
             <p className="text-sm sm:text-base text-brand-gray">
-              By purchasing, activating, or using an IPTV subscription from CENLIX Entertainment LLC (&ldquo;CENLIX&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not order or use our services.
+              By purchasing, activating, or using an IPTV subscription from CENLIX (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), you agree to be bound by these Terms and Conditions. If you do not agree to these terms, please do not order or use our services.
             </p>
           </section>
 

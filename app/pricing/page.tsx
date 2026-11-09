@@ -8,15 +8,70 @@ import { allCategorizedFaqs } from "@/lib/faqData";
 import { SERVICE_CATALOG } from "@/lib/pricingData";
 
 export const metadata: Metadata = {
-  title: "IPTV Subscription Calculator & Plans",
+  title: {
+    absolute: "Buy IPTV Subscription Plans | CENLIX Pricing",
+  },
   description:
-    "Configure your CENLIX IPTV subscription. Select from 1, 3, 6, or 12 months with 1 to 4 simultaneous connections. Access 27,000+ live channels, 150,000+ movies, and 50,000+ series.",
+    "Choose flexible IPTV subscription plans from $14.99/mo. 1 to 4 connections, 27,000+ live channels, and instant setup on your compatible devices.",
   alternates: {
     canonical: "https://cenlix.com/pricing",
   },
 };
 
 export default function PricingPage() {
+  const pricingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": "https://cenlix.com/pricing#product",
+    name: "CENLIX IPTV Subscription",
+    description:
+      "Flexible IPTV subscription for United States customers with access to 27,000+ live channels, 150,000+ movies, and 50,000+ TV series.",
+    brand: {
+      "@type": "Brand",
+      name: "CENLIX",
+    },
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "USD",
+      lowPrice: "14.99",
+      highPrice: "68.99",
+      offerCount: "4",
+      offers: [
+        {
+          "@type": "Offer",
+          name: "1 Month IPTV Subscription (1 Connection)",
+          price: "14.99",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: "https://cenlix.com/pricing",
+        },
+        {
+          "@type": "Offer",
+          name: "3 Months IPTV Subscription (1 Connection)",
+          price: "33.99",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: "https://cenlix.com/pricing",
+        },
+        {
+          "@type": "Offer",
+          name: "6 Months IPTV Subscription (1 Connection)",
+          price: "51.99",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: "https://cenlix.com/pricing",
+        },
+        {
+          "@type": "Offer",
+          name: "12 Months IPTV Subscription (1 Connection)",
+          price: "68.99",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: "https://cenlix.com/pricing",
+        },
+      ],
+    },
+  };
   const comparisonMatrix = [
     {
       feature: "International Live TV Channels",
@@ -71,6 +126,10 @@ export default function PricingPage() {
 
   return (
     <div className="pt-24 bg-brand-bg">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingJsonLd) }}
+      />
       {/* Interactive Subscription Calculator */}
       <PricingSection isStandalonePage={true} />
 

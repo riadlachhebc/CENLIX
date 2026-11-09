@@ -4,9 +4,11 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Cancellation Policy",
+  title: {
+    absolute: "Cancellation Policy | CENLIX",
+  },
   description:
-    "CENLIX Cancellation Policy. Learn about subscription terms, non-renewal options, and straightforward cancellation policies.",
+    "CENLIX Cancellation Policy. Enjoy complete subscription freedom with no long-term contracts, zero exit penalties, and simple non-renewal.",
   alternates: {
     canonical: "https://cenlix.com/cancellation-policy",
   },

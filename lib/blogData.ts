@@ -1,5 +1,7 @@
 export interface BlogPost {
   slug: string;
+  metaTitle?: string;
+  metaDescription?: string;
   title: string;
   excerpt: string;
   category: "SUBSCRIPTIONS" | "GUIDES" | "DEVICES" | "STREAMING TIPS";
@@ -27,6 +29,8 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-choose-an-iptv-subscription-us",
+    metaTitle: "How to Choose an IPTV Subscription (US Guide) | CENLIX",
+    metaDescription: "A practical guide to choosing an IPTV subscription in the US: evaluate plan durations, connection allowances, and verified player compatibility.",
     title: "HOW TO CHOOSE AN IPTV SUBSCRIPTION: WHAT US CUSTOMERS SHOULD KNOW",
     excerpt:
       "A straightforward guide to evaluating IPTV subscription services in the United States, including plan structures, device compatibility, and what to verify before ordering.",
@@ -71,6 +75,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "iptv-on-fire-tv-compatible-playback-apps",
+    metaTitle: "IPTV on Fire TV: Best Compatible Player Apps | CENLIX",
+    metaDescription: "Discover the best compatible IPTV players for Amazon Fire TV Stick and Cube, including TiviMate and IPTV Smarters setup instructions.",
     title: "IPTV ON FIRE TV: A GUIDE TO COMPATIBLE PLAYBACK APPLICATIONS",
     excerpt:
       "Explore the most reliable playback applications available on Amazon Fire TV devices to use with your CENLIX IPTV subscription credentials.",
@@ -118,6 +124,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "what-is-an-electronic-program-guide-epg",
+    metaTitle: "What is an Electronic Program Guide (EPG)? | CENLIX",
+    metaDescription: "Learn what an Electronic Program Guide (EPG) is, how XMLTV TV schedule feeds work with your IPTV subscription, and how to keep it updated.",
     title: "WHAT IS AN ELECTRONIC PROGRAM GUIDE (EPG) IN IPTV?",
     excerpt:
       "Learn what an Electronic Program Guide (EPG) is, how schedule metadata reaches your device, and why it is an essential part of your IPTV viewing experience.",
@@ -157,6 +165,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "iptv-subscription-plans-monthly-vs-annual",
+    metaTitle: "Monthly vs Annual IPTV Subscription Plans | CENLIX",
+    metaDescription: "Compare 1, 3, 6, and 12-month IPTV subscription plans. Learn how to weigh commitment, savings, and multi-connection needs for your home.",
     title: "IPTV SUBSCRIPTION PLANS EXPLAINED: MONTHLY VS. LONGER-TERM OPTIONS",
     excerpt:
       "Compare 1-month, 3-month, 6-month, and 12-month IPTV subscription plans to determine which billing structure best aligns with your household budget.",
@@ -190,6 +200,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "improving-home-internet-connection-for-streaming",
+    metaTitle: "Improve Internet Connection for IPTV Streaming | CENLIX",
+    metaDescription: "Practical tips to optimize home Wi-Fi, reduce packet loss, and configure your network for smooth, buffer-free IPTV live sports streaming.",
     title: "HOW TO IMPROVE YOUR HOME INTERNET CONNECTION FOR SMOOTH STREAMING",
     excerpt:
       "Practical tips to optimize your Wi-Fi router, reduce packet loss, and ensure a buffer-free IPTV viewing experience on your connected televisions.",
@@ -223,6 +235,8 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "understanding-iptv-device-compatibility",
+    metaTitle: "IPTV Device Compatibility & Setup Guide | CENLIX",
+    metaDescription: "Check if your streaming hardware is compatible with IPTV. Covers Firestick, Android TV, Apple TV, Smart TVs, and supported player formats.",
     title: "UNDERSTANDING IPTV DEVICE COMPATIBILITY & SETUP OPTIONS",
     excerpt:
       "An overview of supported playback devices, operating systems, and how to verify whether your current television or streaming box is compatible with an IPTV subscription.",

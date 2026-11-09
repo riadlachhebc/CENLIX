@@ -18,9 +18,11 @@ import EntertainmentScreenMockup from "@/components/EntertainmentScreenMockup";
 import { SERVICE_CATALOG } from "@/lib/pricingData";
 
 export const metadata: Metadata = {
-  title: "Subscription Features & What's Included",
+  title: {
+    absolute: "IPTV Channels & Features | What's Included | CENLIX",
+  },
   description:
-    `Explore what is included in a CENLIX IPTV subscription: ${SERVICE_CATALOG.liveChannels} live channels, ${SERVICE_CATALOG.movies} movies, ${SERVICE_CATALOG.series} TV series, and Electronic Program Guide (EPG) access.`,
+    "Explore what is included in your CENLIX subscription: 27,000+ live channels, 150,000+ movies, 50,000+ series, and full Electronic Program Guide (EPG).",
   alternates: {
     canonical: "https://cenlix.com/features",
   },

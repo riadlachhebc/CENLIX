@@ -151,7 +151,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50 font-condensed tracking-wider">
-          <p>© {currentYear} CENLIX ENTERTAINMENT LLC. ALL RIGHTS RESERVED.</p>
+          <p>© {currentYear} CENLIX. ALL RIGHTS RESERVED.</p>
           <div className="flex items-center gap-4">
             <span>DESIGNED FOR US AUDIENCES</span>
             <span>•</span>

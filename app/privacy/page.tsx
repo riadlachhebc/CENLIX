@@ -4,9 +4,11 @@ import Link from "next/link";
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: {
+    absolute: "Privacy Policy | CENLIX",
+  },
   description:
-    "CENLIX Privacy Policy. Learn how we collect, safeguard, and respect your personal information under United States privacy standards.",
+    "CENLIX Privacy Policy. Learn how we safeguard your account information, respect CCPA rights, and uphold data privacy for US subscribers.",
   alternates: {
     canonical: "https://cenlix.com/privacy",
   },
@@ -45,7 +47,7 @@ export default function PrivacyPage() {
           <section className="space-y-3">
             <h2 className="font-display uppercase text-2xl text-brand-black">1. OVERVIEW & SCOPE</h2>
             <p className="text-sm sm:text-base text-brand-gray">
-              CENLIX Entertainment LLC (&ldquo;CENLIX&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy and is dedicated to protecting the personal data of users interacting with our streaming application, website (cenlix.com), and related services. This Privacy Policy details our data practices and outlines your rights under federal and state privacy statutes.
+              CENLIX (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) respects your privacy and is dedicated to protecting the personal data of users interacting with our streaming application, website (cenlix.com), and related services. This Privacy Policy details our data practices and outlines your rights under federal and state privacy statutes.
             </p>
           </section>
 

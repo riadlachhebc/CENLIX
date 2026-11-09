@@ -4,9 +4,11 @@ import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Refund Policy",
+  title: {
+    absolute: "Refund Policy | CENLIX",
+  },
   description:
-    "CENLIX Refund Policy. Information on subscription activation, technical support, and refund eligibility standards.",
+    "CENLIX Refund Policy. Understand our digital subscription activation policy, support-first assistance, and refund eligibility criteria.",
   alternates: {
     canonical: "https://cenlix.com/refund-policy",
   },

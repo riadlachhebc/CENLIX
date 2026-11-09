@@ -58,11 +58,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 text-white border border-white/15 text-xs font-condensed font-bold tracking-wider mb-4 uppercase">
                 CONFIRMED SUBSCRIPTION PLANS
               </span>
-              <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
-                YOUR ENTERTAINMENT.
-                <br />
-                <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
-              </h2>
+              {isStandalonePage ? (
+                <h1 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
+                  CHOOSE YOUR
+                  <br />
+                  <span className="text-brand-orange">IPTV SUBSCRIPTION PLAN.</span>
+                </h1>
+              ) : (
+                <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
+                  YOUR ENTERTAINMENT.
+                  <br />
+                  <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
+                </h2>
+              )}
               <p className="mt-4 text-white/70 text-sm sm:text-base font-sans max-w-2xl mx-auto leading-relaxed">
                 Choose how many simultaneous connections you need, then pick your subscription duration. Full catalog access included on all plans with instant automated activation.
               </p>

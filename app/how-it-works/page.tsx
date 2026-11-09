@@ -14,9 +14,11 @@ import {
 import WaveMesh from "@/components/WaveMesh";
 
 export const metadata: Metadata = {
-  title: "How It Works | 3 Simple Subscription Steps",
+  title: {
+    absolute: "How It Works | 3-Step IPTV Subscription Setup | CENLIX",
+  },
   description:
-    "Learn how to choose a CENLIX IPTV subscription, complete your order, and activate your service on compatible playback devices.",
+    "Get started with CENLIX in 3 simple steps: choose your plan, complete your order, and enter your credentials into your favorite compatible IPTV player.",
   alternates: {
     canonical: "https://cenlix.com/how-it-works",
   },

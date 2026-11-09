@@ -32,7 +32,7 @@ export const DeviceMockup: React.FC<{ className?: string }> = ({ className = "" 
             <span className="text-[10px] font-condensed tracking-wider text-brand-orange font-bold uppercase">
               CENLIX SUBSCRIPTION
             </span>
-            <h4 className="font-display uppercase text-sm tracking-wide">MOBILE PLAYBACK</h4>
+            <p className="font-display uppercase text-sm tracking-wide">MOBILE PLAYBACK</p>
           </div>
           <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
             <Search className="w-3 h-3 text-white/70" />

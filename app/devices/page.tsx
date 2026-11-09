@@ -12,9 +12,11 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Compatible Devices & Playback Setup Guides",
+  title: {
+    absolute: "IPTV Compatible Devices & Player Setup | CENLIX",
+  },
   description:
-    "Learn how to use your CENLIX IPTV subscription on Amazon Fire TV, Android TV, Google TV, Apple TV, Smart TVs, and mobile devices using compatible IPTV player applications.",
+    "Stream your CENLIX IPTV subscription on Amazon Fire TV, Android, Apple TV, and Smart TVs using compatible players like TiviMate and IPTV Smarters.",
   alternates: {
     canonical: "https://cenlix.com/devices",
   },

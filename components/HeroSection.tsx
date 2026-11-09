@@ -26,14 +26,14 @@ export const HeroSection: React.FC = () => {
 
         {/* Oversized Anton Condensed Headline */}
         <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.9] tracking-tight text-brand-black max-w-5xl">
-          YOUR FAVORITE ENTERTAINMENT.
+          PREMIUM IPTV
           <br />
-          <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
+          <span className="text-brand-orange">SUBSCRIPTIONS USA</span>
         </h1>
 
         {/* Supporting Copy */}
         <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-brand-gray max-w-2xl font-sans leading-relaxed">
-          Discover CENLIX, your destination for premium IPTV subscriptions. Explore available live television and on-demand entertainment through a straightforward subscription designed around your viewing preferences.
+          Access 27,000+ live channels, 150,000+ movies, and 50,000+ TV series on your compatible devices with transparent pricing and zero contracts.
         </p>
 
         {/* Catalog Metrics Highlights Bar */}

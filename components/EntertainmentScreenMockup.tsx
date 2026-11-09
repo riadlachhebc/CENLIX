@@ -64,9 +64,9 @@ export const EntertainmentScreenMockup: React.FC<{ className?: string }> = ({ cl
                 <span className="text-[10px] font-condensed text-brand-orange font-bold tracking-wider uppercase block">
                   NOW STREAMING VIA YOUR SUBSCRIPTION
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-white font-display uppercase tracking-wide">
+                <p className="text-sm sm:text-base font-bold text-white font-display uppercase tracking-wide">
                   PRIME EVENING ENTERTAINMENT BROADCAST
-                </h4>
+                </p>
               </div>
               <div className="text-right hidden sm:block">
                 <span className="text-xs text-brand-green font-mono font-bold">SMOOTH BITRATE</span>
@@ -139,9 +139,9 @@ export const EntertainmentScreenMockup: React.FC<{ className?: string }> = ({ cl
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-0.5">
-                      <h5 className="font-condensed font-bold tracking-wider text-xs text-white uppercase">
+                      <p className="font-condensed font-bold tracking-wider text-xs text-white uppercase">
                         {cat.title}
-                      </h5>
+                      </p>
                       <span className={`px-2 py-0.5 rounded text-[9px] font-condensed font-bold ${cat.badgeColor}`}>
                         {cat.badge}
                       </span>
