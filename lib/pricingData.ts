@@ -25,7 +25,7 @@ export const SERVICE_CATALOG = {
  * - 6 Months: $51.99
  * - 12 Months: $68.99
  *
- * Additional connection pricing (2, 3, 4) remains configurable (set to null until provided).
+ * Additional connection pricing (2, 3, 4) confirmed and active.
  * Displayed in USD with two decimal places.
  */
 export const subscriptionPricing: Record<
@@ -84,15 +84,15 @@ export const DURATION_OPTIONS: DurationOption[] = [
     termSuffix: "/ 1 mo",
     monthlyEquivalent: "$14.99/mo (Standard)",
     features: [
-      "Anti-Freeze Streaming Technology",
-      "27,000+ Live Channels in 4K & FHD",
+      "27,000+ Live Channels in HD & FHD",
       "150,000+ Movies & 50,000+ TV Series",
-      "99.9% High-Speed Server Uptime",
-      "TV Guide (EPG) Feed Included",
+      "Electronic Program Guide (EPG) Included",
       "All Major Live Sports & PPV Events",
-      "Xtream Codes API & M3U Playlist URLs",
+      "Xtream Codes API & M3U Playlist Formats",
       "Compatible with All Major Players & Devices",
-      "24/7 Dedicated Customer Support",
+      "Dedicated US Stream Routing",
+      "1 to 4 Simultaneous Connections Supported",
+      "Responsive Customer Support",
     ],
   },
   {
@@ -107,15 +107,15 @@ export const DURATION_OPTIONS: DurationOption[] = [
     savingsBadge: "Save 25%",
     badge: "QUARTERLY",
     features: [
-      "Anti-Freeze Streaming Technology",
-      "27,000+ Live Channels in 4K & FHD",
+      "27,000+ Live Channels in HD & FHD",
       "150,000+ Movies & 50,000+ TV Series",
-      "99.9% High-Speed Server Uptime",
-      "TV Guide (EPG) Feed Included",
+      "Electronic Program Guide (EPG) Included",
       "All Major Live Sports & PPV Events",
-      "7-Day Catch-Up TV Access",
-      "Xtream Codes API & M3U Playlist URLs",
-      "24/7 Dedicated Customer Support",
+      "Xtream Codes API & M3U Playlist Formats",
+      "Compatible with All Major Players & Devices",
+      "Dedicated US Stream Routing",
+      "1 to 4 Simultaneous Connections Supported",
+      "Responsive Customer Support",
     ],
   },
   {
@@ -130,15 +130,15 @@ export const DURATION_OPTIONS: DurationOption[] = [
     savingsBadge: "Save 42%",
     badge: "POPULAR",
     features: [
-      "Anti-Freeze Streaming Technology",
-      "27,000+ Live Channels in 4K & FHD",
+      "27,000+ Live Channels in HD & FHD",
       "150,000+ Movies & 50,000+ TV Series",
-      "99.9% High-Speed Server Uptime",
-      "TV Guide (EPG) Feed Included",
+      "Electronic Program Guide (EPG) Included",
       "All Major Live Sports & PPV Events",
-      "7-Day Catch-Up TV Access",
-      "High-Priority Server Routing",
-      "24/7 Dedicated Customer Support",
+      "Xtream Codes API & M3U Playlist Formats",
+      "Compatible with All Major Players & Devices",
+      "Dedicated US Stream Routing",
+      "1 to 4 Simultaneous Connections Supported",
+      "Priority Customer Support Assistance",
     ],
   },
   {
@@ -154,15 +154,15 @@ export const DURATION_OPTIONS: DurationOption[] = [
     badge: "BEST VALUE",
     highlight: true,
     features: [
-      "Anti-Freeze Streaming Technology",
-      "27,000+ Live Channels in 4K & FHD",
+      "27,000+ Live Channels in HD & FHD",
       "150,000+ Movies & 50,000+ TV Series",
-      "99.9% High-Speed Server Uptime",
-      "TV Guide (EPG) Feed Included",
+      "Electronic Program Guide (EPG) Included",
       "All Major Live Sports & PPV Events",
-      "7-Day Catch-Up TV Access",
-      "Full 12-Month Price Lock Guarantee",
-      "24/7 VIP Priority Support & Setup",
+      "Xtream Codes API & M3U Playlist Formats",
+      "Compatible with All Major Players & Devices",
+      "Dedicated US Stream Routing",
+      "1 to 4 Simultaneous Connections Supported",
+      "Priority Customer Support Assistance",
     ],
   },
 ];

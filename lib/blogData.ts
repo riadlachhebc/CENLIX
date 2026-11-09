@@ -5,6 +5,8 @@ export interface BlogPost {
   category: "SUBSCRIPTIONS" | "GUIDES" | "DEVICES" | "STREAMING TIPS";
   publishedAt: string;
   updatedAt: string;
+  publishedAtISO: string;
+  updatedAtISO: string;
   readTime: string;
   theme: "purple" | "green" | "orange" | "gold";
   content: {
@@ -31,6 +33,8 @@ export const blogPosts: BlogPost[] = [
     category: "SUBSCRIPTIONS",
     publishedAt: "November 4, 2026",
     updatedAt: "November 8, 2026",
+    publishedAtISO: "2026-11-04T00:00:00Z",
+    updatedAtISO: "2026-11-08T00:00:00Z",
     readTime: "5 MIN READ",
     theme: "purple",
     content: {
@@ -73,6 +77,8 @@ export const blogPosts: BlogPost[] = [
     category: "DEVICES",
     publishedAt: "October 29, 2026",
     updatedAt: "November 2, 2026",
+    publishedAtISO: "2026-10-29T00:00:00Z",
+    updatedAtISO: "2026-11-02T00:00:00Z",
     readTime: "6 MIN READ",
     theme: "orange",
     content: {
@@ -118,6 +124,8 @@ export const blogPosts: BlogPost[] = [
     category: "GUIDES",
     publishedAt: "October 22, 2026",
     updatedAt: "October 26, 2026",
+    publishedAtISO: "2026-10-22T00:00:00Z",
+    updatedAtISO: "2026-10-26T00:00:00Z",
     readTime: "4 MIN READ",
     theme: "green",
     content: {
@@ -155,6 +163,8 @@ export const blogPosts: BlogPost[] = [
     category: "SUBSCRIPTIONS",
     publishedAt: "October 15, 2026",
     updatedAt: "October 19, 2026",
+    publishedAtISO: "2026-10-15T00:00:00Z",
+    updatedAtISO: "2026-10-19T00:00:00Z",
     readTime: "5 MIN READ",
     theme: "gold",
     content: {
@@ -186,6 +196,8 @@ export const blogPosts: BlogPost[] = [
     category: "STREAMING TIPS",
     publishedAt: "October 10, 2026",
     updatedAt: "October 14, 2026",
+    publishedAtISO: "2026-10-10T00:00:00Z",
+    updatedAtISO: "2026-10-14T00:00:00Z",
     readTime: "5 MIN READ",
     theme: "purple",
     content: {
@@ -217,6 +229,8 @@ export const blogPosts: BlogPost[] = [
     category: "DEVICES",
     publishedAt: "October 4, 2026",
     updatedAt: "October 8, 2026",
+    publishedAtISO: "2026-10-04T00:00:00Z",
+    updatedAtISO: "2026-10-08T00:00:00Z",
     readTime: "6 MIN READ",
     theme: "green",
     content: {

@@ -3,35 +3,90 @@ import { blogPosts } from "@/lib/blogData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://cenlix.com";
-  const now = new Date();
+  const staticRevisionDate = new Date("2026-11-01T00:00:00Z");
 
-  // Static core routes
-  const staticRoutes = [
-    "",
-    "/features",
-    "/how-it-works",
-    "/devices",
-    "/pricing",
-    "/checkout",
-    "/blog",
-    "/faq",
-    "/contact",
-    "/privacy",
-    "/terms",
-    "/refund-policy",
-    "/cancellation-policy",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? ("daily" as const) : ("weekly" as const),
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+  // Core commercial and informational routes
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "daily",
+      priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/pricing`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/features`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/devices`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/how-it-works`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/faq`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    // Legal & compliance routes (low priority)
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/refund-policy`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/cancellation-policy`,
+      lastModified: staticRevisionDate,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+  ];
 
-  // Dynamic blog routes
-  const blogRoutes = blogPosts.map((post) => ({
+  // Dynamic knowledgebase articles
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt),
-    changeFrequency: "monthly" as const,
+    lastModified: new Date(post.updatedAtISO),
+    changeFrequency: "monthly",
     priority: 0.7,
   }));
 
