@@ -51,7 +51,7 @@ export default function DevicesPage() {
       theme: "green" as const,
       steps: [
         "Open the Google Play Store on your Android TV or Chromecast device.",
-        "Search for and install a compatible player app like TiviMate or OTT Navigator.",
+        "Search for and install a compatible player app such as TiviMate.",
         "Open the application and navigate to Settings > Playlists > Add Playlist.",
         "Input your CENLIX Xtream Codes API credentials or paste your M3U playlist URL.",
         "Wait for the channel lineup and EPG guide data to synchronize.",
@@ -140,7 +140,11 @@ export default function DevicesPage() {
               HOW PLAYBACK WORKS WITH YOUR SUBSCRIPTION
             </strong>
             <p>
-              CENLIX is an IPTV subscription provider. We do not own or develop proprietary playback players for every device. Instead, we provide standard Xtream Codes credentials and M3U playlist URLs that work with verified, popular IPTV player applications available for your streaming hardware.
+              CENLIX is an IPTV subscription provider. We do not own or develop proprietary playback players for every device. Instead, we provide standard Xtream Codes credentials and M3U playlist URLs that work with verified, popular IPTV player applications available for your streaming hardware.{" "}
+              <Link href="/blog/best-iptv-player-apps" className="text-brand-orange-dark font-semibold underline underline-offset-2">
+                Compare the best IPTV player apps for each device
+              </Link>
+              .
             </p>
           </div>
         </div>

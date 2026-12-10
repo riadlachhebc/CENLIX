@@ -57,7 +57,7 @@ export default function FreeTrialPage() {
     "**Your channels.** Find the channels and programs you watch most, and check that the on-screen guide (EPG) shows what's on. [What an EPG is](/blog/what-is-an-electronic-program-guide-epg).",
     "**Picture quality at busy times.** Watch in the evening on your main TV, not just on a phone at lunchtime.",
     "**Your internet speed.** Use the [IPTV speed calculator](/tools/iptv-speed-calculator) to see what your home needs, and test on the device you watch on.",
-    "**Your player app.** Make sure the guide, favorites and channel switching work the way you like. If you're choosing a login type, see [M3U vs Xtream Codes](/blog/m3u-vs-xtream-codes).",
+    "**Your player app.** Make sure the guide, favorites and channel switching work the way you like ([compare IPTV player apps](/blog/best-iptv-player-apps)). If you're choosing a login type, see [M3U vs Xtream Codes](/blog/m3u-vs-xtream-codes).",
     "**Movies and series.** Try starting, pausing and resuming something on demand.",
     "**Support.** If something doesn't work, contact us during the trial, or try the [troubleshooting guide](/blog/iptv-troubleshooting). It's a good test of how we'll help you later.",
   ];

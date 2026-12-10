@@ -67,7 +67,7 @@ export const homeFaqs: FaqItem[] = [
     category: "DEVICES",
     question: "DO I NEED A SEPARATE IPTV PLAYER APPLICATION?",
     answer:
-      "Yes. Because CENLIX is an IPTV subscription service rather than software, you access your service through a compatible IPTV playback application (such as TiviMate, IPTV Smarters, XCIPTV, or similar player apps) installed on your streaming device. Our [device setup guides](/devices) show you how to configure these applications, starting with the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
+      "Yes. Because CENLIX is an IPTV subscription service rather than software, you access your service through a compatible IPTV playback application (such as TiviMate, IPTV Smarters, XCIPTV, or similar player apps) installed on your streaming device. See [the best IPTV player apps for each device](/blog/best-iptv-player-apps). Our [device setup guides](/devices) show you how to configure these applications, starting with the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
   },
   {
     id: "simultaneous-devices",

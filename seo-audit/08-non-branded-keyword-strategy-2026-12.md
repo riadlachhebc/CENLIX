@@ -414,3 +414,50 @@ Applied after owner approval. Copy and metadata only: no layout redesign, and no
 - Catalog-based pages (4K, international, local channels).
 - Legality content (waits on C4).
 - Analytics decision.
+
+### 10.1 Best IPTV player apps guide (December 10, 2026)
+
+**New post:** `/blog/best-iptv-player-apps`
+- **Title:** "Best IPTV Player Apps for Firestick, TV & Phone | CENLIX"
+- **H1:** "The best IPTV player apps for Fire TV, Apple TV, Android and Windows"
+- About 1,750 words, with a comparison table, one section per device, a section on fake apps, and 6 cited sources.
+
+**Keywords targeted** (Semrush US, December 10, 2026; volume, then KD)
+
+| Keyword | Volume | KD |
+|---|---|---|
+| best iptv player | 880 | 20 |
+| best iptv app | 590 | 57 |
+| iptv smarters pro for firestick | 480 | 24 |
+| best iptv apps | 390 | n/a |
+| best iptv player for windows | 260–390 | 29–31 |
+| best iptv app for apple tv | 320 | 52 |
+| best iptv players | 260 | 28 |
+| best iptv app for firestick | 210 | 3–26 |
+
+The "best iptv app for firestick" figures differ between exports, so both values are given.
+
+**How the facts were checked.** Everything about the apps comes from their official store listings or sites, checked on December 10, 2026:
+- TiviMate on Google Play: developer Armobsoft FZE, M3U, Xtream Codes and Stalker Portal, "designed for Android TV", and "features only" upgrades.
+- UHF and IPTVX in the US App Store: prices, login types and minimum tvOS.
+- The Kodi wiki and the Kodi download page.
+- VideoLAN.
+
+**What the post avoids**
+- **No ranking of providers.** It doesn't rank IPTV providers and doesn't claim that CENLIX is the best.
+- **No affiliation.** It states that CENLIX has no affiliation with any of the apps.
+- **No unverified prices.** TiviMate's price isn't stated because Google Play doesn't show it.
+
+**Findings during the research**
+- **OTT Navigator** isn't in the US Google Play store; only its "OttNav Companion" app is listed. The `/devices` Android TV step no longer tells users to install it from Play. It is still named in the devices page's compatible-apps lists and in `DeviceSection.tsx`, because it remains compatible.
+- **IPTV Smarters Pro** (package `com.nst.iptvsmarterstvbox`) returns a 404 on US Google Play, and the US App Store lists several look-alike "Smarters" apps from different developers. The post explains this.
+- **Still to verify:** the Fire TV guide, `/devices` and the checkout's player list all still mention Smarters and XCIPTV.
+
+**Internal links to the new post** come from 9 pages:
+- `/devices` intro
+- the Fire TV guide's player section
+- the FAQ answer on compatible apps
+- `/free-trial` checklist
+- "Related guides" blocks and the homepage blog strip
+
+The Fire TV guide's claim that these are "the three most commonly used" players on Fire TV was unsupported. It now reads "three common choices".
