@@ -2,7 +2,6 @@ import { SERVICE_CATALOG } from "./pricingData";
 import {
   BUSINESS,
   paymentMethodsSentence,
-  trialRequestHref,
 } from "./businessFacts";
 
 export interface FaqItem {
@@ -40,14 +39,14 @@ export const homeFaqs: FaqItem[] = [
     category: "SUBSCRIPTION",
     question: "IS THERE A FREE TRIAL?",
     answer:
-      `Yes. You can request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} to test CENLIX on your own device, player app and internet connection before you pay. [Request a free trial](${trialRequestHref()}).`,
+      `Yes. You can request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} to test CENLIX on your own device, player app and internet connection before you pay. [See how the free trial works](/free-trial).`,
   },
   {
     id: "how-to-purchase",
     category: "BILLING",
     question: "HOW DO I PURCHASE A SUBSCRIPTION?",
     answer:
-      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then continue to checkout. Enter your contact details and pay. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
+      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then continue to the order page. Add your details and send your order on WhatsApp or by email; our team replies with payment instructions. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
   },
   {
     id: "activation-process",
@@ -89,7 +88,7 @@ export const homeFaqs: FaqItem[] = [
     category: "BILLING",
     question: "HOW DO RENEWALS AND CANCELLATIONS WORK?",
     answer:
-      "You have full control over your subscription. Subscriptions can be renewed at the end of each term (1, 3, 6, or 12 months), and you can cancel anytime without hidden fees or exit penalties. See the [cancellation policy](/cancellation-policy) and [refund policy](/refund-policy) for the full terms.",
+      "Plans don't renew automatically. You pay once for the term you choose (1, 3, 6, or 12 months), and your plan simply ends when the term is over, so there's nothing to cancel and no fees. To keep watching, place a new order before your plan ends. See the [cancellation policy](/cancellation-policy) and [refund policy](/refund-policy) for the full terms.",
   },
   {
     id: "us-availability",
@@ -109,7 +108,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "ACTIVATION",
       question: "HOW LONG DOES ACTIVATION TAKE AFTER ORDERING?",
       answer:
-        `Your login details and setup instructions are emailed to the address you gave at checkout, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. If nothing has arrived after that, check your spam folder, then [contact support](/contact) with the email address you ordered with.`,
+        `Your login details and setup instructions are emailed to the address you gave with your order, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. If nothing has arrived after that, check your spam folder, then [contact support](/contact) with the email address you ordered with.`,
     },
     {
       id: "setup-assistance",

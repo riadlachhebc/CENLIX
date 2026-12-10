@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo";
 // to /pricing and the support pages.
 export const metadata: Metadata = pageMetadata({
   path: "/checkout",
-  title: "Secure Subscription Checkout | CENLIX",
+  title: "Order Your Subscription | CENLIX",
   description:
-    "Review and complete your CENLIX IPTV subscription order. Your credentials are sent to your email address after your order is confirmed.",
+    "Choose your CENLIX plan and send your order. Our team replies with payment instructions, and your login is emailed after payment confirmation.",
   robots: {
     index: false,
     follow: true,

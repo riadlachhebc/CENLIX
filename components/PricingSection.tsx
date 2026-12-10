@@ -28,7 +28,6 @@ import {
 import {
   BUSINESS,
   paymentMethodsSentence,
-  trialRequestHref,
 } from "@/lib/businessFacts";
 
 interface PricingSectionProps {
@@ -74,9 +73,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 </h1>
               ) : (
                 <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
-                  YOUR ENTERTAINMENT.{" "}
+                  IPTV PLANS{" "}
                   <br />
-                  <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
+                  <span className="text-brand-orange">AND PRICES.</span>
                 </h2>
               )}
               <p className="mt-4 text-white/70 text-sm sm:text-base font-sans max-w-2xl mx-auto leading-relaxed">
@@ -279,7 +278,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Lock className="w-4 h-4 text-brand-green" />
-                  No Contracts • Cancel Anytime
+                  No Contracts • No Auto-Renewal
                 </span>
               </div>
               <p className="mt-4 text-[11px] text-white/60 font-sans max-w-2xl mx-auto">
@@ -288,7 +287,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               <p className="mt-3 text-xs text-white/80 font-sans">
                 Not sure yet?{" "}
                 <Link
-                  href={trialRequestHref()}
+                  href="/free-trial"
                   className="text-brand-orange font-semibold underline underline-offset-2 hover:text-white"
                 >
                   Request a free {BUSINESS.freeTrial.hours}-hour trial

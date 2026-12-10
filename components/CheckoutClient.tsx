@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
+  MessageCircle,
   CreditCard,
   ShieldCheck,
   CheckCircle2,
@@ -25,6 +26,33 @@ import {
   getSubscriptionPrice,
   SERVICE_CATALOG,
 } from "@/lib/pricingData";
+import {
+  BUSINESS,
+  capitalize,
+  orderChannel,
+  orderHref,
+  paymentMethodsSentence,
+} from "@/lib/businessFacts";
+
+const DEVICE_OPTIONS = [
+  { value: "firestick", label: "Amazon Fire TV / Firestick" },
+  { value: "android-tv", label: "Android TV / Google TV" },
+  { value: "apple-tv", label: "Apple TV (tvOS)" },
+  { value: "smart-tv", label: "Samsung / LG Smart TV" },
+  { value: "mobile", label: "iOS / Android Mobile" },
+  { value: "computer", label: "Windows / Mac Computer" },
+];
+
+const PLAYER_OPTIONS = [
+  { value: "tivimate", label: "TiviMate IPTV Player" },
+  { value: "smarters", label: "IPTV Smarters Pro" },
+  { value: "xciptv", label: "XCIPTV Player" },
+  { value: "iboplayer", label: "IBO Player (Smart TV)" },
+  { value: "other", label: "Other / Not sure" },
+];
+
+const labelFor = (options: { value: string; label: string }[], value: string) =>
+  options.find((o) => o.value === value)?.label ?? value;
 
 function CheckoutContent() {
   const searchParams = useSearchParams();
@@ -51,12 +79,17 @@ function CheckoutContent() {
     email: "",
     device: "firestick",
     playerApp: "tivimate",
+    payment: BUSINESS.paymentMethods[0] as string,
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [orderSubmitted, setOrderSubmitted] = useState(false);
-  const [orderReference, setOrderReference] = useState("");
+  // Set once the order message has been handed to WhatsApp or the email app.
+  // Nothing is stored or sent by this website itself.
+  const [handoff, setHandoff] = useState<{ href: string; message: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const channel = orderChannel();
+  const channelName = channel === "whatsapp" ? "WhatsApp" : "email";
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -81,14 +114,35 @@ function CheckoutContent() {
       return;
     }
     setErrors({});
-    setIsSubmitting(true);
 
-    setTimeout(() => {
-      const randomRef = "CNX-" + Math.floor(100000 + Math.random() * 900000);
-      setOrderReference(randomRef);
-      setIsSubmitting(false);
-      setOrderSubmitted(true);
-    }, 700);
+    const planLine = `${duration} ${duration === 1 ? "month" : "months"}, ${connections} ${
+      connections === 1 ? "connection" : "connections"
+    } (${priceInfo.priceFormatted})`;
+    const message = [
+      "Hi CENLIX, I'd like to order a subscription.",
+      "",
+      `Plan: ${planLine}`,
+      `Name: ${formData.fullName.trim()}`,
+      `Email for my login details: ${formData.email.trim()}`,
+      `Main device: ${labelFor(DEVICE_OPTIONS, formData.device)}`,
+      `Player app: ${labelFor(PLAYER_OPTIONS, formData.playerApp)}`,
+      `Preferred payment: ${capitalize(formData.payment)}`,
+    ].join("\n");
+    const href = orderHref(`CENLIX order: ${planLine}`, message);
+
+    setHandoff({ href, message });
+    window.scrollTo({ top: 0 });
+    window.open(href, channel === "whatsapp" ? "_blank" : "_self", "noopener");
+  };
+
+  const copyMessage = async () => {
+    if (!handoff) return;
+    try {
+      await navigator.clipboard.writeText(handoff.message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -104,64 +158,84 @@ function CheckoutContent() {
         </Link>
       </div>
 
-      {orderSubmitted ? (
-        /* Order Confirmation View */
-        <div className="rounded-4xl bg-white p-8 sm:p-14 border border-brand-black/5 shadow-card text-center max-w-2xl mx-auto animate-in fade-in duration-300">
-          <div className="w-16 h-16 rounded-full bg-brand-green/20 text-brand-black flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-8 h-8 text-brand-black" />
+      {handoff ? (
+        /* Order hand-off view: honest about what has (and hasn't) happened */
+        <div className="rounded-4xl bg-white p-8 sm:p-14 border border-brand-black/5 shadow-card text-center max-w-2xl mx-auto">
+          <div className="w-16 h-16 rounded-full bg-brand-green/20 flex items-center justify-center mx-auto mb-6">
+            <MessageCircle aria-hidden="true" className="w-8 h-8 text-brand-black" />
           </div>
 
-          <span className="text-xs font-condensed font-bold tracking-wider text-brand-orange uppercase block mb-1">
-            SUBSCRIPTION ORDER REGISTERED
-          </span>
           <h1 className="font-display uppercase text-3xl sm:text-5xl text-brand-black mb-3">
-            ORDER RECEIVED
+            SEND YOUR ORDER
           </h1>
-
-          <div className="p-4 rounded-2xl bg-brand-bg border border-brand-black/5 text-xs font-mono text-brand-gray mb-6">
-            ORDER REFERENCE: <strong className="text-brand-black">{orderReference}</strong>
-          </div>
-
           <p className="text-sm sm:text-base text-brand-gray font-sans leading-relaxed mb-6">
-            Thank you, <strong className="text-brand-black">{formData.fullName}</strong>. Your subscription request for{" "}
+            We&apos;ve opened {channel === "whatsapp" ? "WhatsApp" : "your email app"} with your order filled in.{" "}
             <strong className="text-brand-black">
-              {duration} {duration === 1 ? "Month" : "Months"} ({connections}{" "}
-              {connections === 1 ? "Connection" : "Connections"})
+              Your order isn&apos;t placed until you send that message.
             </strong>{" "}
-            has been registered at <strong className="text-brand-black">{priceInfo.priceFormatted}</strong>.
+            If nothing opened, use the button below or copy the message.
           </p>
 
-          {/* Next Steps Card */}
+          <pre className="p-4 rounded-2xl bg-brand-bg border border-brand-black/5 text-left text-xs sm:text-sm font-mono text-brand-black whitespace-pre-wrap mb-4">
+            {handoff.message}
+          </pre>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+            <a
+              href={handoff.href}
+              target={channel === "whatsapp" ? "_blank" : undefined}
+              rel={channel === "whatsapp" ? "noopener noreferrer" : undefined}
+              className="w-full sm:w-auto px-6 py-3 rounded-full gradient-orange-cta text-white font-condensed font-bold tracking-wider text-sm hover:brightness-110"
+            >
+              OPEN {channel === "whatsapp" ? "WHATSAPP" : "EMAIL"} AGAIN
+            </a>
+            <button
+              type="button"
+              onClick={copyMessage}
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-bg text-brand-black font-condensed font-bold tracking-wider text-sm border border-brand-black/10 hover:bg-white"
+            >
+              {copied ? "COPIED" : "COPY MESSAGE"}
+            </button>
+          </div>
+          {channel === "email" && (
+            <p className="-mt-4 mb-8 text-xs text-brand-gray font-sans">
+              Or email it to{" "}
+              <a href={`mailto:${BUSINESS.supportEmail}`} className="underline underline-offset-2 text-brand-black">
+                {BUSINESS.supportEmail}
+              </a>
+              .
+            </p>
+          )}
+
           <div className="p-6 rounded-3xl bg-brand-bg text-left border border-brand-black/5 space-y-3 mb-8">
-            <h4 className="font-condensed font-bold text-xs uppercase tracking-wider text-brand-black">
-              WHAT HAPPENS NEXT:
-            </h4>
+            <h2 className="font-condensed font-bold text-xs uppercase tracking-wider text-brand-black">
+              WHAT HAPPENS NEXT
+            </h2>
             <ol className="space-y-2 text-xs sm:text-sm font-sans text-brand-black/80 list-decimal pl-4">
+              <li>Send the message. Our team replies with payment instructions for your chosen method.</li>
               <li>
-                Your order is verified and subscription credentials (Xtream Codes API details and M3U playlist URL) are generated.
+                Once your payment is confirmed, your login details are emailed to{" "}
+                <strong className="text-brand-black">{formData.email}</strong>, typically within{" "}
+                {BUSINESS.credentialDeliveryMinutes} minutes.
               </li>
-              <li>
-                Credentials and playlist links will be dispatched directly to <strong className="text-brand-black">{formData.email}</strong>.
-              </li>
-              <li>
-                Follow the device setup instructions for your chosen device ({formData.device}) to begin streaming.
-              </li>
+              <li>Follow the setup steps for your device to start watching.</li>
             </ol>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/devices"
-              className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-black text-white font-condensed font-bold tracking-wider text-xs hover:bg-brand-orange transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-black text-white font-condensed font-bold tracking-wider text-xs hover:bg-brand-orange-dark transition-colors"
             >
               VIEW DEVICE SETUP GUIDES
             </Link>
-            <Link
-              href="/"
+            <button
+              type="button"
+              onClick={() => setHandoff(null)}
               className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-bg text-brand-black font-condensed font-bold tracking-wider text-xs hover:bg-white border border-brand-black/10 transition-colors"
             >
-              RETURN TO HOMEPAGE
-            </Link>
+              EDIT MY ORDER
+            </button>
           </div>
         </div>
       ) : (
@@ -172,10 +246,10 @@ function CheckoutContent() {
               SUBSCRIPTION CHECKOUT
             </span>
             <h1 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
-              REVIEW & COMPLETE YOUR ORDER
+              REVIEW & SEND YOUR ORDER
             </h1>
             <p className="mt-2 text-brand-gray text-sm sm:text-base font-sans">
-              Confirm your subscription configuration to receive your IPTV activation instructions.
+              Choose your plan and add your details. Your order is sent to our team on {channelName}, and we reply with payment instructions.
             </p>
           </div>
 
@@ -282,7 +356,7 @@ function CheckoutContent() {
                     SUBSCRIBER INFORMATION
                   </h3>
                   <p className="text-xs text-brand-gray font-sans">
-                    Your service credentials and playlist link will be sent to this email address.
+                    Your login details will be sent to this email address after payment.
                   </p>
                 </div>
 
@@ -358,12 +432,11 @@ function CheckoutContent() {
                       onChange={(e) => setFormData({ ...formData, device: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
                     >
-                      <option value="firestick">Amazon Fire TV / Firestick</option>
-                      <option value="android-tv">Android TV / Google TV</option>
-                      <option value="apple-tv">Apple TV (tvOS)</option>
-                      <option value="smart-tv">Samsung / LG Smart TV</option>
-                      <option value="mobile">iOS / Android Mobile</option>
-                      <option value="computer">Windows / Mac Computer</option>
+                      {DEVICE_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
@@ -377,29 +450,49 @@ function CheckoutContent() {
                       onChange={(e) => setFormData({ ...formData, playerApp: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
                     >
-                      <option value="tivimate">TiviMate IPTV Player</option>
-                      <option value="smarters">IPTV Smarters Pro</option>
-                      <option value="xciptv">XCIPTV Player</option>
-                      <option value="iboplayer">IBO Player (Smart TV)</option>
-                      <option value="other">Other / Not Sure (Provide All Formats)</option>
+                      {PLAYER_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
 
-                {/* Payment Gateway Integration Placeholder Box */}
-                <div className="p-5 rounded-2xl bg-brand-bg border border-brand-black/10 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-condensed font-bold tracking-wider text-brand-black uppercase flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-brand-orange" />
-                      PAYMENT METHOD SELECTION
-                    </span>
-                    <span className="px-2 py-0.5 rounded bg-brand-orange/15 text-brand-orange text-[10px] font-condensed font-bold uppercase">
-                      INTEGRATION PLACEHOLDER
-                    </span>
-                  </div>
+                {/* Payment method preference */}
+                <div>
+                  <label htmlFor="checkout-payment" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                    HOW YOU&apos;D LIKE TO PAY
+                  </label>
+                  <select
+                    id="checkout-payment"
+                    value={formData.payment}
+                    onChange={(e) => setFormData({ ...formData, payment: e.target.value })}
+                    className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
+                  >
+                    {BUSINESS.paymentMethods.map((m) => (
+                      <option key={m} value={m}>
+                        {capitalize(m)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-                  <p className="text-xs text-brand-gray font-sans leading-relaxed">
-                    Payment processing integration connects directly to your chosen merchant gateway (e.g., Stripe, PayPal, or crypto merchant).
+                <div className="p-5 rounded-2xl bg-brand-bg border border-brand-black/10 space-y-2 text-xs text-brand-gray font-sans leading-relaxed">
+                  <span className="text-xs font-condensed font-bold tracking-wider text-brand-black uppercase flex items-center gap-1.5">
+                    <Info aria-hidden="true" className="w-3.5 h-3.5 text-brand-orange-dark" />
+                    HOW PAYMENT WORKS
+                  </span>
+                  <p>
+                    You don&apos;t pay on this page. When you send your order, our team replies on {channelName} with payment instructions. We accept {paymentMethodsSentence()}.
+                  </p>
+                  <p>
+                    Each plan is a one-time payment for its term and{" "}
+                    <strong className="text-brand-black">doesn&apos;t renew automatically</strong>. See our{" "}
+                    <Link href="/refund-policy" className="underline underline-offset-2 text-brand-black">
+                      refund policy
+                    </Link>
+                    .
                   </p>
                 </div>
 
@@ -407,14 +500,11 @@ function CheckoutContent() {
                 {priceInfo.isAvailable ? (
                   <button
                     type="submit"
-                    disabled={isSubmitting}
                     className="w-full py-4 rounded-full font-condensed font-bold tracking-wider text-base text-white gradient-orange-cta shadow-glow hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
                   >
-                    {isSubmitting ? (
-                      <span>PROCESSING ORDER REQUEST...</span>
-                    ) : (
-                      <span>SUBMIT SUBSCRIPTION ORDER ({priceInfo.priceFormatted})</span>
-                    )}
+                    <span>
+                      SEND ORDER {channel === "whatsapp" ? "ON WHATSAPP" : "BY EMAIL"} ({priceInfo.priceFormatted})
+                    </span>
                   </button>
                 ) : (
                   <button
@@ -427,8 +517,10 @@ function CheckoutContent() {
                 )}
 
                 <div className="flex items-center justify-center gap-2 text-xs text-brand-gray font-sans">
-                  <ShieldCheck className="w-4 h-4 text-brand-green" />
-                  <span>Order fulfillment instructions sent upon confirmation.</span>
+                  <ShieldCheck aria-hidden="true" className="w-4 h-4 text-brand-black" />
+                  <span>
+                    Your details go straight to {channel === "whatsapp" ? "WhatsApp" : "your email app"}; this website doesn&apos;t store them.
+                  </span>
                 </div>
               </form>
             </div>

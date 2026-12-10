@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = pageMetadata({
   path: "/devices",
-  title: "IPTV Compatible Devices & Player Setup | CENLIX",
+  title: "IPTV Devices & Apps: Fire TV, Smart TV, Apple TV | CENLIX",
   description:
     "Check if your device works with CENLIX: Fire TV, Android TV, Apple TV, Samsung and LG TVs, phones and computers, with the player apps and setup steps for each.",
 });

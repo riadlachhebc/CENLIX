@@ -17,10 +17,38 @@ export const BUSINESS = {
   },
 
   /**
-   * TODO(owner): add the WhatsApp link, e.g. "https://wa.me/15551234567".
-   * While empty, trial buttons send visitors to the Contact page instead.
+   * TODO(owner): add the WhatsApp number in international format, digits only,
+   * e.g. "15551234567" for +1 555 123 4567.
+   * While empty, trial requests and orders fall back to a pre-filled email to
+   * supportEmail.
    */
-  whatsappUrl: "",
+  whatsappNumber: "",
+
+  /** Plans are paid once per term and do not renew automatically. */
+  renewal: "manual" as const,
+
+  /**
+   * Refunds are limited to these cases (confirmed: keep the existing policy).
+   * Service failures must be reported, and remain unresolved by support,
+   * within 72 hours of purchase.
+   */
+  refundCases: ["duplicate-charge", "unresolved-service-failure-72h"] as const,
+
+  /**
+   * TODO(owner): registered business name and US state, e.g. "CENLIX LLC (Wyoming)".
+   * Shown in the terms and privacy policy. Must be filled before launch.
+   */
+  legalEntity: "",
+
+  /**
+   * TODO(owner): set to true only after a lawyer has reviewed the privacy
+   * policy, terms, refund and cancellation policies. While false, each policy
+   * page shows a visible "draft pending legal review" notice.
+   */
+  policiesLegallyReviewed: false,
+
+  /** Date the policy pages were last revised. */
+  policiesUpdated: "December 10, 2026",
 
   connections: {
     /** What happens when more screens play than the plan allows. */
@@ -39,15 +67,39 @@ export const BUSINESS = {
   ],
 } as const;
 
-/** Where "request your free trial" buttons should point right now. */
-export function trialRequestHref(): string {
-  return BUSINESS.whatsappUrl || "/contact";
+/** wa.me link with an optional pre-filled message, or "" if no number is set. */
+export function whatsappLink(message?: string): string {
+  if (!BUSINESS.whatsappNumber) return "";
+  const base = `https://wa.me/${BUSINESS.whatsappNumber}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function trialRequestLabel(): string {
-  return BUSINESS.whatsappUrl
-    ? `Request your free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel}`
-    : `Request your free ${BUSINESS.freeTrial.hours}-hour trial`;
+/** Where "request your free trial" buttons should point right now. */
+export function trialRequestHref(): string {
+  const message = `Hi CENLIX, I'd like to request a free ${BUSINESS.freeTrial.hours}-hour trial.`;
+  // Email fallback, not /contact: the contact form doesn't deliver messages yet.
+  return (
+    whatsappLink(message) ||
+    `mailto:${BUSINESS.supportEmail}?subject=${encodeURIComponent("Free trial request")}&body=${encodeURIComponent(message)}`
+  );
+}
+
+/** How an order is sent until online payment is connected. */
+export function orderChannel(): "whatsapp" | "email" {
+  return BUSINESS.whatsappNumber ? "whatsapp" : "email";
+}
+
+/** Link that opens WhatsApp (or the email app) with the order pre-filled. */
+export function orderHref(subject: string, message: string): string {
+  return (
+    whatsappLink(message) ||
+    `mailto:${BUSINESS.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`
+  );
+}
+
+/** Legal entity line for policies, with a visible placeholder until set. */
+export function legalEntityName(): string {
+  return BUSINESS.legalEntity || "[LEGAL BUSINESS NAME AND STATE — REQUIRED BEFORE LAUNCH]";
 }
 
 /** "credit and debit cards, PayPal, Venmo, Cash App and cryptocurrency" */

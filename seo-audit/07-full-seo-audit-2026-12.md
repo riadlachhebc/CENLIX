@@ -835,3 +835,47 @@ These can't be done in the codebase, and none should start before the Phase 0 ga
 2. **Outreach for genuine mentions:** share the speed calculator and troubleshooting guide where they answer real questions in cord-cutting and device communities. Follow each community's self-promotion rules, disclose that you're CENLIX, and never use paid links, parasite placements or fake reviews.
 3. **Content QA:** test the Samsung/LG and Fire TV guides on real devices, add screenshots and a "tested on" note, and name the author.
 4. **P3 content** (#9 Apple TV/iPhone, #10 IPTV vs live-TV streaming services) once P1/P2 pages show impressions. #10 needs official, dated prices and legal review.
+
+---
+
+## Appendix F — Launch-gate work: honest ordering and policies (December 10, 2026)
+
+There is no Phase 4 in the roadmap. This round tackles two Phase 0 launch gates in code: **C2 (fake checkout)** and **H3 (inaccurate policies)**.
+
+**Owner decisions** (stored in `lib/businessFacts.ts`):
+- Orders are handed off on **WhatsApp**, and support replies with payment instructions. The number isn't set yet (`whatsappNumber`), so orders and trial requests **fall back to a pre-filled email** to support@cenlix.com.
+- **Manual renewal:** a one-time payment per term, with no automatic charges.
+- **Refund rules unchanged:** duplicate charges, and service failures reported and not resolved within 72 hours of purchase.
+- **No legal entity yet:** `legalEntity` is empty, so the policies show a visible "[LEGAL BUSINESS NAME AND STATE — REQUIRED BEFORE LAUNCH]" placeholder.
+
+**C2: checkout (`components/CheckoutClient.tsx`)**
+- Removed the fake "ORDER RECEIVED" screen and the random `CNX-` reference number.
+- Submitting now builds the order message (plan, price, name, email, device, player, preferred payment) and opens WhatsApp or a pre-filled email.
+- The next screen says plainly that **the order isn't placed until the message is sent**. It shows the message, with buttons to open it again or copy it, and explains the real next steps.
+- Added a "How you'd like to pay" choice and a "How payment works" note (no payment on the page, accepted methods, no auto-renewal, refund policy link). Removed the "integration placeholder" box.
+- The page states that this website doesn't store the details. Verified in the browser: the mailto subject and body are correct, and the website itself makes no network request.
+
+**H3: policies** (new shared `components/PolicyPage.tsx`):
+- **Privacy:** rewritten from the real data flows. No accounts, cookies, analytics or trackers (checked in the code). It covers order, trial and support messages over WhatsApp/email, payment-provider data, and streaming-service connection data. It removes the false app, password, telemetry, CDN and PCI claims.
+- **Terms:** ordering and payment, a term with no auto-renewal, the free trial, connections (the oldest stream stops; mid-plan upgrades through support), acceptable use, standard liability clauses and governing law (state placeholder).
+- **Refund:** the confirmed rules, what's excluded, "let us help first", and how to request a refund.
+- **Cancellation:** no auto-renewal, so nothing to cancel. Covers when a plan ends, renewing, stopping early and upgrading. Removes the nonexistent "log into your account / Manage Subscription" instructions.
+- Each page shows a **"Draft pending legal review"** notice while `policiesLegallyReviewed` is `false`.
+
+**Consistency:** the FAQ (purchase, renewals, delivery), How It Works step 2, the pricing "How you can pay" item and the "No Auto-Renewal" line in the pricing strip, plus the buyer's-checklist answers table, now match manual renewal and the order hand-off. Trial buttons no longer point to `/contact`, whose form still discards messages (C3).
+
+**Verification:** clean build of 35 routes, 0 broken links, one H1 per page, checkout remains `noindex, follow`.
+
+**Still open before launch**
+- Add the WhatsApp number (`whatsappNumber`, digits only).
+- Add the legal entity and the governing-law state; get the four policies reviewed by a lawyer, then set `policiesLegallyReviewed: true`.
+- Confirm what the streaming servers log (the privacy policy currently says active streams and IP addresses).
+- ~~C3: the contact form discards messages~~ **Fixed (see below).**
+- Remaining Phase 0 gates: rights documentation (C4), real logo and OG images (C5), About page (H5), deployment, DNS and Search Console.
+
+**C3: contact form fixed (`components/ContactClient.tsx`)**
+- Removed the fake "MESSAGE RECEIVED" screen. Submitting now builds the message (topic, name, email, device, message) and opens a pre-filled email to support@cenlix.com, or WhatsApp once `whatsappNumber` is set.
+- The next panel says the message reaches support **only once it's sent**, shows the message, and offers "open again", "copy" and "edit". It scrolls into view on small screens.
+- Added a "Free 24-hour trial request" topic. A WhatsApp contact row appears automatically once the number is set. The privacy policy now covers the contact page as well.
+- Tested in the browser: the mailto subject and body are correct, and the site makes no network request.
+- This is a no-backend solution. A real form backend (a server action or a form service with spam protection) remains optional. The email and WhatsApp hand-off can't silently lose a message, but it depends on the visitor completing the send.

@@ -1,4 +1,4 @@
-import { BUSINESS, paymentMethodsSentence, trialRequestHref } from "./businessFacts";
+import { BUSINESS, paymentMethodsSentence } from "./businessFacts";
 import { getSubscriptionPrice } from "./pricingData";
 
 /**
@@ -49,10 +49,10 @@ const fromPrice = getSubscriptionPrice(1, 1).priceFormatted;
 const posts: Omit<BlogPost, "readTime">[] = [
   {
     slug: "how-to-choose-an-iptv-subscription-us",
-    metaTitle: "How to Choose an IPTV Subscription: Buyer's Checklist | CENLIX",
+    metaTitle: "How to Choose the Best IPTV Service in the USA | CENLIX",
     metaDescription:
-      "A US buyer's checklist for IPTV subscriptions: trials, refund terms, connections, devices, safe payment methods and the red flags to avoid before you pay.",
-    title: "HOW TO CHOOSE AN IPTV SUBSCRIPTION: A US BUYER'S CHECKLIST",
+      "How to choose the best IPTV service for you in the USA: a checklist of trials, refund terms, connections, devices, safe payment and red flags to avoid.",
+    title: "HOW TO CHOOSE THE BEST IPTV SERVICE IN THE USA: A BUYER'S CHECKLIST",
     excerpt:
       "The questions to ask before you pay for any IPTV subscription: what you actually get, trial and refund terms, connections, devices, payment protection and the red flags that should make you walk away.",
     category: "SUBSCRIPTIONS",
@@ -143,12 +143,13 @@ const posts: Omit<BlogPost, "readTime">[] = [
             headers: ["Question", "CENLIX"],
             rows: [
               ["What do I receive?", "An Xtream Codes login and an M3U playlist URL by email, for use in a compatible player app."],
-              ["Is there a trial?", `Yes, a ${trial}. [Request a free trial](${trialRequestHref()}).`],
+              ["Is there a trial?", `Yes, a ${trial}. [Request a free trial](/free-trial).`],
               ["Plan lengths and prices", `1, 3, 6 or 12 months, from ${fromPrice}. [Every price is published](/pricing#price-grid).`],
               ["Connections", "1 to 4 simultaneous connections, priced openly."],
               ["How fast is delivery?", `Credentials are emailed ${delivery}.`],
               ["How can I pay?", `${paymentMethodsSentence().charAt(0).toUpperCase()}${paymentMethodsSentence().slice(1)}.`],
-              ["Refunds and cancellation", "[Refund policy](/refund-policy) and [cancellation policy](/cancellation-policy)."],
+              ["Does it renew automatically?", "No. You pay once per plan term, and we never charge you again without a new order."],
+              ["Refunds and cancellation", "Duplicate charges, and service problems we can't fix within 72 hours of purchase, are refunded. [Refund policy](/refund-policy) · [cancellation policy](/cancellation-policy)."],
               ["How do I contact you?", `By email at ${BUSINESS.supportEmail} or through our [contact page](/contact).`],
             ],
           },
@@ -156,7 +157,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       conclusion:
         "Choose a provider that answers these questions plainly and in writing, test it on your own setup before paying for a long plan, and pay in a way that protects you. If you'd like to try CENLIX against this checklist, start with a [free trial](" +
-        trialRequestHref() +
+        "/free-trial" +
         ") or [compare our plans](/pricing).",
     },
     sources: [
@@ -284,7 +285,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       conclusion:
         "Once your player is installed and your login is added, CENLIX works like any other channel lineup on your Fire TV remote. If you get stuck, see the [IPTV troubleshooting guide](/blog/iptv-troubleshooting) or [contact support](/contact) with your Fire TV model, your player app and what you see on screen. Don't have a login yet? [Request a free trial](" +
-        trialRequestHref() +
+        "/free-trial" +
         ") or [choose a plan](/pricing).",
     },
   },
@@ -482,7 +483,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       conclusion:
         "For most homes, a connection of 25 Mbps or more covers two Full HD screens with room to spare; 4K on several TVs needs far more. Test your speed where you watch, use Ethernet or 5GHz Wi-Fi where you can, and choose a connection count that matches the screens you'll use at once. The best way to be sure is to try it: [request a free trial](" +
-        trialRequestHref() +
+        "/free-trial" +
         ") or [see our plans](/pricing).",
     },
     sources: [
@@ -569,7 +570,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           ],
           callout: {
             type: "tip",
-            text: `Not sure how many you need? During the [${trial}](${trialRequestHref()}), try playing on all the screens you'd normally use at once.`,
+            text: `Not sure how many you need? During the [${trial}](/free-trial), try playing on all the screens you'd normally use at once.`,
           },
         },
       ],
@@ -736,7 +737,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       conclusion:
         "Install a player from your TV's own store, note its device ID, and add your CENLIX playlist on the developer's website. If the TV app is limited, a streaming stick is an easy fallback. Want to try it on your TV first? [Request a free trial](" +
-        trialRequestHref() +
+        "/free-trial" +
         "), or see [all compatible devices](/devices).",
     },
   },
@@ -785,7 +786,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
               ["Extra screens", "Often an extra box and fee per TV", "Install on any device; pay for how many play at once ([connections explained](/blog/simultaneous-connections-explained))"],
               ["Setup", "Installation or a self-install kit", "Install a player app and enter your login ([how it works](/how-it-works))"],
               ["Picture reliability", "Not affected by your home internet use", "Depends on your internet speed and Wi-Fi"],
-              ["Try before you commit", "Varies by provider", `CENLIX: [${trial}](${trialRequestHref()})`],
+              ["Try before you commit", "Varies by provider", `CENLIX: [${trial}](/free-trial)`],
             ],
           },
         },
@@ -823,7 +824,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       conclusion:
         "Cable is simple and doesn't depend on your Wi-Fi; IPTV is more flexible, works on the devices you own and has clearer pricing. The best way to decide is to test IPTV at home before you cancel anything. [Request a free trial](" +
-        trialRequestHref() +
+        "/free-trial" +
         ") or [compare CENLIX plans](/pricing).",
     },
     sources: [

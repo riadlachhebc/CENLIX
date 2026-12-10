@@ -10,12 +10,13 @@ import PricingSection from "@/components/PricingSection";
 import TrustSection from "@/components/TrustSection";
 import BlogSection from "@/components/BlogSection";
 import FaqSection from "@/components/FaqSection";
+import HomeIntro from "@/components/HomeIntro";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "CENLIX | Premium IPTV Subscription Service (USA)",
+  title: "IPTV Service & Subscription for the USA | CENLIX",
   description:
-    "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
+    "IPTV service for US viewers: live TV, movies and series on Fire TV, smart TVs and phones. Plans from $14.99 with 1–4 connections and a free 24-hour trial.",
 });
 
 export default function HomePage() {
@@ -23,6 +24,9 @@ export default function HomePage() {
     <>
       {/* 1. Hero Section */}
       <HeroSection />
+
+      {/* 1b. Plain-language introduction */}
+      <HomeIntro />
 
       {/* 2. Feature Showcase */}
       <FeatureGrid />
@@ -46,7 +50,7 @@ export default function HomePage() {
       <BlogSection />
 
       {/* 9. Interactive FAQ Accordion */}
-      <FaqSection />
+      <FaqSection title="IPTV SERVICE QUESTIONS." />
     </>
   );
 }

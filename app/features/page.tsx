@@ -21,7 +21,7 @@ import { SERVICE_CATALOG } from "@/lib/pricingData";
 
 export const metadata: Metadata = pageMetadata({
   path: "/features",
-  title: "IPTV Channels & Features | What's Included | CENLIX",
+  title: "USA IPTV Channels, Movies & Series Included | CENLIX",
   description:
     "Explore what is included in your CENLIX subscription: 27,000+ live channels, 150,000+ movies, 50,000+ series, and full Electronic Program Guide (EPG).",
 });

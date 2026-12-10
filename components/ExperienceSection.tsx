@@ -56,7 +56,7 @@ export const ExperienceSection: React.FC = () => {
             INCLUDED CONTENT CATALOG
           </span>
           <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none text-white">
-            DISCOVER YOUR ENTERTAINMENT OPTIONS.
+            LIVE TV, MOVIES AND SERIES IN ONE IPTV SERVICE.
           </h2>
           <p className="mt-4 text-white/60 text-base sm:text-lg font-sans">
             Explore {SERVICE_CATALOG.liveChannels} live channels, {SERVICE_CATALOG.movies} movies, and {SERVICE_CATALOG.series} TV series available through your CENLIX IPTV subscription.

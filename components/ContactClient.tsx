@@ -1,8 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Mail, Clock, MapPin, Send, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Mail, Clock, MapPin, Send, MessageCircle, ShieldCheck } from "lucide-react";
+import { BUSINESS, orderChannel, orderHref, whatsappLink } from "@/lib/businessFacts";
+
+const TOPIC_OPTIONS = [
+  { value: "general", label: "General Subscription Inquiry" },
+  { value: "trial", label: `Free ${BUSINESS.freeTrial.hours}-Hour Trial Request` },
+  { value: "activation", label: "Activation / Credential Questions" },
+  { value: "setup", label: "Device & Player Setup Assistance" },
+  { value: "billing", label: "Billing & Renewals" },
+];
+
+const DEVICE_OPTIONS = [
+  { value: "fire-tv", label: "Amazon Fire TV / Firestick" },
+  { value: "android-tv", label: "Android TV / Google TV" },
+  { value: "apple-tv", label: "Apple TV (tvOS)" },
+  { value: "smart-tv", label: "Samsung / LG Smart TV" },
+  { value: "mobile", label: "iPhone / iPad / Android" },
+  { value: "computer", label: "Computer / Other" },
+];
+
+const labelFor = (options: { value: string; label: string }[], value: string) =>
+  options.find((o) => o.value === value)?.label ?? value;
 
 export default function ContactClient() {
   const [formData, setFormData] = useState({
@@ -14,8 +35,20 @@ export default function ContactClient() {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  // Set once the message has been handed to the email app or WhatsApp.
+  // This website has no form backend: nothing is sent or stored by the site.
+  const [handoff, setHandoff] = useState<{ href: string; message: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const channel = orderChannel();
+  const whatsapp = whatsappLink();
+  const formCardRef = useRef<HTMLDivElement>(null);
+
+  // Bring the hand-off panel into view (on small screens the form sits below
+  // the contact details, so the top of the page isn't enough).
+  useEffect(() => {
+    if (handoff) formCardRef.current?.scrollIntoView({ block: "start" });
+  }, [handoff]);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -42,12 +75,31 @@ export default function ContactClient() {
     }
 
     setErrors({});
-    setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 700);
+    const topic = labelFor(TOPIC_OPTIONS, formData.subject);
+    const message = [
+      `Topic: ${topic}`,
+      `Name: ${formData.fullName.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      `Device: ${labelFor(DEVICE_OPTIONS, formData.deviceType)}`,
+      "",
+      formData.message.trim(),
+    ].join("\n");
+    const href = orderHref(`CENLIX support: ${topic}`, message);
+
+    setHandoff({ href, message });
+    setCopied(false);
+    window.open(href, channel === "whatsapp" ? "_blank" : "_self", "noopener");
+  };
+
+  const copyMessage = async () => {
+    if (!handoff) return;
+    try {
+      await navigator.clipboard.writeText(handoff.message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -104,6 +156,27 @@ export default function ContactClient() {
                   </div>
                 </div>
 
+                {whatsapp && (
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-brand-bg text-brand-green flex items-center justify-center shrink-0">
+                      <MessageCircle aria-hidden="true" className="w-5 h-5 text-brand-black" />
+                    </div>
+                    <div>
+                      <span className="text-xs font-condensed font-bold text-brand-gray uppercase block">
+                        WHATSAPP
+                      </span>
+                      <a
+                        href={whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-brand-black hover:text-brand-orange-dark transition-colors"
+                      >
+                        Message us on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-brand-bg text-brand-purple flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" />
@@ -156,33 +229,63 @@ export default function ContactClient() {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card">
-              {isSuccess ? (
-                <div className="py-12 text-center animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-full bg-brand-green/20 text-brand-black flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-8 h-8 text-brand-black" />
+            <div
+              ref={formCardRef}
+              className="rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card scroll-mt-28"
+            >
+              {handoff ? (
+                <div className="py-6 text-center">
+                  <div className="w-16 h-16 rounded-full bg-brand-green/20 flex items-center justify-center mx-auto mb-6">
+                    <MessageCircle aria-hidden="true" className="w-8 h-8 text-brand-black" />
                   </div>
                   <h2 className="font-display uppercase text-3xl sm:text-4xl text-brand-black">
-                    MESSAGE RECEIVED
+                    SEND YOUR MESSAGE
                   </h2>
                   <p className="mt-3 text-brand-gray text-base max-w-md mx-auto font-sans leading-relaxed">
-                    Thank you, <strong className="text-brand-black">{formData.fullName}</strong>. Your inquiry has been received. Our team will review your message and reply to <strong className="text-brand-black">{formData.email}</strong>.
+                    We&apos;ve opened {channel === "whatsapp" ? "WhatsApp" : "your email app"} with your message filled in.{" "}
+                    <strong className="text-brand-black">
+                      It reaches us only once you send it there.
+                    </strong>{" "}
+                    If nothing opened, use the button below or copy the message
+                    {channel === "email" && (
+                      <>
+                        {" "}and email it to{" "}
+                        <a href={`mailto:${BUSINESS.supportEmail}`} className="underline underline-offset-2 text-brand-black">
+                          {BUSINESS.supportEmail}
+                        </a>
+                      </>
+                    )}
+                    .
                   </p>
+
+                  <pre className="mt-6 p-4 rounded-2xl bg-brand-bg border border-brand-black/5 text-left text-xs sm:text-sm font-mono text-brand-black whitespace-pre-wrap">
+                    {handoff.message}
+                  </pre>
+
+                  <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a
+                      href={handoff.href}
+                      target={channel === "whatsapp" ? "_blank" : undefined}
+                      rel={channel === "whatsapp" ? "noopener noreferrer" : undefined}
+                      className="w-full sm:w-auto px-6 py-3 rounded-full gradient-orange-cta text-white font-condensed font-bold tracking-wider text-sm hover:brightness-110"
+                    >
+                      OPEN {channel === "whatsapp" ? "WHATSAPP" : "EMAIL"} AGAIN
+                    </a>
+                    <button
+                      type="button"
+                      onClick={copyMessage}
+                      className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-bg text-brand-black font-condensed font-bold tracking-wider text-sm border border-brand-black/10 hover:bg-white"
+                    >
+                      {copied ? "COPIED" : "COPY MESSAGE"}
+                    </button>
+                  </div>
+
                   <button
                     type="button"
-                    onClick={() => {
-                      setIsSuccess(false);
-                      setFormData({
-                        fullName: "",
-                        email: "",
-                        subject: "general",
-                        deviceType: "fire-tv",
-                        message: "",
-                      });
-                    }}
-                    className="mt-8 px-8 py-3.5 rounded-full bg-brand-black text-white font-condensed font-bold tracking-wider text-xs hover:bg-brand-orange transition-colors"
+                    onClick={() => setHandoff(null)}
+                    className="mt-6 text-xs font-condensed font-bold tracking-wider uppercase text-brand-black underline underline-offset-2 hover:text-brand-orange-dark"
                   >
-                    SEND ANOTHER MESSAGE
+                    EDIT MESSAGE
                   </button>
                 </div>
               ) : (
@@ -253,10 +356,11 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
                       >
-                        <option value="general">General Subscription Inquiry</option>
-                        <option value="activation">Activation / Credential Questions</option>
-                        <option value="setup">Device & Player Setup Assistance</option>
-                        <option value="billing">Billing & Renewals</option>
+                        {TOPIC_OPTIONS.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -270,12 +374,11 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
                       >
-                        <option value="fire-tv">Amazon Fire TV / Firestick</option>
-                        <option value="android-tv">Android TV / Google TV</option>
-                        <option value="apple-tv">Apple TV (tvOS)</option>
-                        <option value="smart-tv">Samsung / LG Smart TV</option>
-                        <option value="mobile">iPhone / iPad / Android</option>
-                        <option value="computer">Computer / Other</option>
+                        {DEVICE_OPTIONS.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
                   </div>
@@ -305,22 +408,21 @@ export default function ContactClient() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={isSubmitting}
                     className="w-full py-4 rounded-full font-condensed font-bold tracking-wider text-base text-white gradient-orange-cta shadow-glow hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
                   >
-                    {isSubmitting ? (
-                      <span>SENDING MESSAGE...</span>
-                    ) : (
-                      <>
-                        <span>SUBMIT INQUIRY</span>
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
+                    <span>{channel === "whatsapp" ? "SEND ON WHATSAPP" : "SEND BY EMAIL"}</span>
+                    <Send aria-hidden="true" className="w-4 h-4" />
                   </button>
 
                   <div className="flex items-center justify-center gap-2 text-xs text-brand-gray font-sans pt-2">
-                    <ShieldCheck className="w-4 h-4 text-brand-green" />
-                    <span>Your personal information is kept confidential.</span>
+                    <ShieldCheck aria-hidden="true" className="w-4 h-4 text-brand-black" />
+                    <span>
+                      This opens {channel === "whatsapp" ? "WhatsApp" : "your email app"} with your message ready to send; this website doesn&apos;t store it. See our{" "}
+                      <Link href="/privacy" className="underline underline-offset-2 text-brand-black">
+                        privacy policy
+                      </Link>
+                      .
+                    </span>
                   </div>
                 </form>
               )}

@@ -17,12 +17,11 @@ import RichText from "@/components/RichText";
 import {
   BUSINESS,
   paymentMethodsSentence,
-  trialRequestHref,
 } from "@/lib/businessFacts";
 
 export const metadata: Metadata = pageMetadata({
   path: "/how-it-works",
-  title: "How It Works | 3-Step IPTV Subscription Setup | CENLIX",
+  title: "How to Get an IPTV Subscription in 3 Steps | CENLIX",
   description:
     "Start CENLIX in 3 steps: choose a plan (or try it free for 24 hours), pay, and get your login by email in about 5 minutes. Then add it to your player app.",
 });
@@ -37,7 +36,7 @@ export default function HowItWorksPage() {
       details: [
         "Select from 1-month, 3-month, 6-month, or 12-month terms",
         "Choose 1 to 4 simultaneous connections for your household ([compare plans](/pricing))",
-        `Not sure yet? [Request a free ${BUSINESS.freeTrial.hours}-hour trial](${trialRequestHref()}) first`,
+        `Not sure yet? [Request a free ${BUSINESS.freeTrial.hours}-hour trial](/free-trial) first`,
       ],
       icon: CreditCard,
       color: "brand-orange",
@@ -47,8 +46,8 @@ export default function HowItWorksPage() {
     {
       num: "02",
       badge: "STEP TWO",
-      title: "COMPLETE YOUR ORDER",
-      desc: `Enter your details and pay with ${paymentMethodsSentence()}. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
+      title: "SEND YOUR ORDER AND PAY",
+      desc: `Add your details on the order page and send your order on WhatsApp or by email. Our team replies with payment instructions; we accept ${paymentMethodsSentence()}. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. You pay once per plan, and plans don't renew automatically.`,
       details: [
         "Enter your email address carefully: it's where your login is sent",
         "Tell us your main device and preferred player app so we can include the right setup notes",

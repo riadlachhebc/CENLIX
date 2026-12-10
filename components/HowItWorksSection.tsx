@@ -45,9 +45,9 @@ export const HowItWorksSection: React.FC = () => {
             ONBOARDING PROCESS
           </span>
           <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
-            YOUR SUBSCRIPTION.
+            HOW TO GET YOUR
             {" "}<br />
-            <span className="text-brand-orange">THREE SIMPLE STEPS.</span>
+            <span className="text-brand-orange">IPTV SUBSCRIPTION.</span>
           </h2>
           <p className="mt-4 text-brand-gray text-base sm:text-lg font-sans">
             Getting started with CENLIX is straightforward. Select your plan, complete your order, and configure your compatible device with our clear instructions.

@@ -1,85 +1,57 @@
 import React from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import PolicyPage, { PolicySection } from "@/components/PolicyPage";
+import { BUSINESS } from "@/lib/businessFacts";
 
 export const metadata: Metadata = pageMetadata({
   path: "/cancellation-policy",
   title: "Cancellation Policy | CENLIX",
   description:
-    "CENLIX Cancellation Policy. Enjoy complete subscription freedom with no long-term contracts, zero exit penalties, and simple non-renewal.",
+    "CENLIX plans don't renew automatically, so there's nothing to cancel: your plan simply ends with its term. How to renew, upgrade or stop early.",
 });
+
+/* Manual renewal confirmed by the owner (BUSINESS.renewal = "manual"). */
+const sections: PolicySection[] = [
+  {
+    heading: "1. NO AUTOMATIC RENEWAL",
+    body: [
+      "Every CENLIX plan is a one-time payment for the term you choose: 1, 3, 6 or 12 months. **Plans don't renew automatically, and we never charge you again unless you place a new order.** There's no subscription to cancel and no cancellation fee.",
+    ],
+  },
+  {
+    heading: "2. WHEN YOUR PLAN ENDS",
+    body: [
+      "Your login keeps working until the end of the term you paid for, then stops. You don't need to do anything.",
+    ],
+  },
+  {
+    heading: "3. RENEWING",
+    body: [
+      `To keep watching, place a new order before your plan ends from our [pricing page](/pricing), or contact us at ${BUSINESS.supportEmail}. Include the email address you ordered with.`,
+    ],
+  },
+  {
+    heading: "4. STOPPING EARLY",
+    body: [
+      "You can stop using CENLIX at any time. Unused time left on a plan isn't refunded, except as described in our [refund policy](/refund-policy).",
+    ],
+  },
+  {
+    heading: "5. CHANGING YOUR PLAN",
+    body: [
+      "Need more simultaneous connections partway through a plan? [Contact support](/contact) and we'll upgrade your plan; you pay the difference. [How many connections do you need?](/blog/simultaneous-connections-explained)",
+    ],
+  },
+];
 
 export default function CancellationPolicyPage() {
   return (
-    <div className="pt-32 pb-24 px-4 sm:px-6 lg:px-8 bg-brand-bg min-h-screen">
-      <div className="max-w-4xl mx-auto">
-        {/* Back Link */}
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-condensed font-bold tracking-wider text-brand-black/70 hover:text-brand-orange uppercase transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>BACK TO HOME</span>
-          </Link>
-        </div>
-
-        {/* Page Header */}
-        <div className="mb-12">
-          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-4">
-            SUBSCRIPTION MANAGEMENT
-          </span>
-          <h1 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none mb-4">
-            CANCELLATION POLICY
-          </h1>
-          <p className="text-sm font-mono text-brand-gray">
-            Last Updated: November 1, 2026 • Contract-Free IPTV Subscriptions
-          </p>
-        </div>
-
-        {/* Document Content Card */}
-        <div className="rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card font-sans text-brand-black/90 space-y-8 leading-relaxed">
-          <section className="space-y-3">
-            <h2 className="font-display uppercase text-2xl text-brand-black">1. SUBSCRIPTION TERM FREEDOM</h2>
-            <p className="text-sm sm:text-base text-brand-gray">
-              CENLIX subscriptions do not require long-term annual contracts. You choose your preferred plan duration (1, 3, 6, or 12 months) and have complete freedom to continue or discontinue service at the conclusion of each billing period.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display uppercase text-2xl text-brand-black">2. HOW TO CANCEL OR OPT OUT OF RENEWAL</h2>
-            <p className="text-sm sm:text-base text-brand-gray">
-              If your plan is set to automatic renewal, you can cancel renewal anytime:
-            </p>
-            <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-base text-brand-black">
-              <li>Log into your account or check your subscription receipt.</li>
-              <li>Select &ldquo;Manage Subscription&rdquo; or email our support desk at <strong>support@cenlix.com</strong> with your order reference.</li>
-              <li>Your cancellation will be confirmed promptly with no retention calls or obstacle questions.</li>
-            </ol>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display uppercase text-2xl text-brand-black">3. SERVICE CONTINUITY</h2>
-            <p className="text-sm sm:text-base text-brand-gray">
-              Upon cancellation of recurring billing, your subscription credentials remain active until the final day of your currently paid duration. No additional charges will occur.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-display uppercase text-2xl text-brand-black">4. ZERO EXIT FEES</h2>
-            <div className="p-5 rounded-2xl bg-brand-green/20 border border-brand-green/40 text-brand-black">
-              <strong className="block font-condensed font-bold tracking-wider uppercase text-brand-black text-sm mb-1">
-                NO PENALTIES OR EARLY TERMINATION CHARGES
-              </strong>
-              <p className="text-xs sm:text-sm text-brand-black/90">
-                CENLIX never charges cancellation fees, termination penalties, or equipment restocking fees.
-              </p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
+    <PolicyPage
+      eyebrow="CUSTOMER POLICIES"
+      title="CANCELLATION POLICY"
+      summary="**In short:** CENLIX plans don't renew automatically. Your plan ends at the end of the term you paid for, with nothing to cancel and no fees."
+      sections={sections}
+    />
   );
 }

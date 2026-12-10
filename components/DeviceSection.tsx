@@ -57,9 +57,9 @@ export const DeviceSection: React.FC = () => {
               PLAYBACK COMPATIBILITY
             </span>
             <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
-              YOUR ENTERTAINMENT.
+              IPTV ON FIRE TV, SMART TVS,
               {" "}<br />
-              <span className="text-brand-orange">YOUR DEVICES.</span>
+              <span className="text-brand-orange">APPLE TV AND PHONES.</span>
             </h2>
           </div>
           <p className="text-brand-gray text-base max-w-md font-sans">

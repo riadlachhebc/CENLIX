@@ -60,6 +60,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/free-trial" className="text-white/70 hover:text-white transition-colors">
+                  Free 24-Hour Trial
+                </Link>
+              </li>
+              <li>
                 <Link href="/features" className="text-white/70 hover:text-white transition-colors">
                   What&apos;s Included
                 </Link>

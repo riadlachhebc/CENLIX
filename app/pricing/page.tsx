@@ -16,21 +16,21 @@ import {
   BUSINESS,
   capitalize,
   paymentMethodsSentence,
-  trialRequestHref,
 } from "@/lib/businessFacts";
 import RichText from "@/components/RichText";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
-  title: "IPTV Subscription Plans & Pricing — From $14.99 | CENLIX",
+  title: "IPTV Subscription Plans & Prices: From $14.99 | CENLIX",
   description:
-    "Compare CENLIX IPTV plans: 1, 3, 6 or 12 months from $14.99, with 1 to 4 connections. Free 24-hour trial; credentials emailed within about 5 minutes.",
+    "IPTV subscription prices for 1, 3, 6 or 12 months with 1 to 4 connections. One-time payment, no auto-renewal, and a free 24-hour trial before you buy.",
 });
 
 export default function PricingPage() {
   // Offers are generated from the same data the plan cards render, so the
   // structured data always matches the visible 1-connection prices.
-  // NOTE: "InStock" is only accurate once checkout can take real payments.
+  // Orders are taken by WhatsApp/email with payment instructions from support,
+  // so the subscription can be bought today ("InStock").
   const pricingJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -113,7 +113,7 @@ export default function PricingPage() {
   const beforeYouBuy = [
     {
       title: "Try it free for 24 hours",
-      text: `Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test CENLIX on your own TV, player app and internet connection before you pay. [Request a free trial](${trialRequestHref()}).`,
+      text: `Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test CENLIX on your own TV, player app and internet connection before you pay. [Request a free trial](/free-trial).`,
     },
     {
       title: "Check your device",
@@ -129,7 +129,7 @@ export default function PricingPage() {
     },
     {
       title: "How you can pay",
-      text: `${capitalize(paymentMethodsSentence())}. All prices are in US dollars.`,
+      text: `${capitalize(paymentMethodsSentence())}. Send your order on WhatsApp or by email and our team replies with payment instructions. You pay once per plan: plans don't renew automatically.`,
     },
     {
       title: "What happens after you pay",

@@ -24,9 +24,9 @@ export const HeroSection: React.FC = () => {
 
         {/* Oversized Anton Condensed Headline */}
         <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.9] tracking-tight text-brand-black max-w-5xl">
-          PREMIUM IPTV
+          IPTV SERVICE
           {" "}<br />
-          <span className="text-brand-orange">SUBSCRIPTIONS USA</span>
+          <span className="text-brand-orange">FOR US VIEWERS</span>
         </h1>
 
         {/* Supporting Copy */}

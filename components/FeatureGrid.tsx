@@ -22,9 +22,9 @@ export const FeatureGrid: React.FC = () => {
               SUBSCRIPTION BENEFITS
             </span>
             <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
-              MORE ENTERTAINMENT.
+              WHAT&apos;S IN A CENLIX
               {" "}<br />
-              <span className="text-brand-orange">LESS COMPLICATION.</span>
+              <span className="text-brand-orange">IPTV SUBSCRIPTION.</span>
             </h2>
           </div>
           <p className="text-brand-gray text-base max-w-md font-sans">
