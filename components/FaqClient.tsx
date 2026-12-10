@@ -8,10 +8,14 @@ import { FaqAccordionItem } from "./FaqSection";
 
 const CATEGORIES = ["SUBSCRIPTION", "ACTIVATION", "DEVICES", "BILLING"] as const;
 
+// Search the visible answer text only, not link targets: "[anchor](/path)" -> "anchor".
+const visibleText = (text: string) =>
+  text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "");
+
 const matchesTerm = (item: FaqItem, term: string) =>
   !term ||
   item.question.toLowerCase().includes(term) ||
-  item.answer.toLowerCase().includes(term);
+  visibleText(item.answer).toLowerCase().includes(term);
 
 /**
  * FAQ directory. All categories, questions and answers are rendered into the

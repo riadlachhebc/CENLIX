@@ -5,6 +5,22 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Articles merged into stronger pages (Phase 2 content consolidation).
+  // Keep in sync with RETIRED_BLOG_SLUGS in lib/blogData.ts.
+  async redirects() {
+    return [
+      {
+        source: "/blog/iptv-subscription-plans-monthly-vs-annual",
+        destination: "/pricing",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/understanding-iptv-device-compatibility",
+        destination: "/devices",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

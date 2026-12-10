@@ -14,6 +14,9 @@ const config: Config = {
           black: "#101010",
           orange: "#FF4A27",
           "orange-hover": "#E53B18",
+          // Darker orange for small text and links on light backgrounds
+          // (4.9:1 on #F0F0EF, 5.6:1 on white; #FF4A27 is only 2.9:1).
+          "orange-dark": "#C2340F",
           purple: "#A77AFF",
           green: "#C8F34A",
           gray: "#686868",

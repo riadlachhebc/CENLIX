@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Plus, Minus, ArrowRight } from "lucide-react";
 import { homeFaqs, FaqItem } from "@/lib/faqData";
+import RichText from "./RichText";
 
 interface FaqSectionProps {
   items?: FaqItem[];
@@ -133,7 +134,9 @@ export const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
         hidden={!isOpen}
         className="px-6 sm:px-8 pb-6 pt-1 text-brand-gray text-sm sm:text-base font-sans leading-relaxed animate-in fade-in duration-200"
       >
-        <p>{item.answer}</p>
+        <p>
+          <RichText text={item.answer} />
+        </p>
       </div>
     </div>
   );

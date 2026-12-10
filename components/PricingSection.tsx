@@ -25,6 +25,11 @@ import {
   getSubscriptionPrice,
   SERVICE_CATALOG,
 } from "@/lib/pricingData";
+import {
+  BUSINESS,
+  paymentMethodsSentence,
+  trialRequestHref,
+} from "@/lib/businessFacts";
 
 interface PricingSectionProps {
   isStandalonePage?: boolean;
@@ -246,7 +251,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     {/* Bottom Card Note */}
                     <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-sans text-white/50">
                       <Zap className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                      <span>Credentials sent by email after order confirmation</span>
+                      <span>Credentials by email, typically within {BUSINESS.credentialDeliveryMinutes} minutes of payment</span>
                     </div>
                   </div>
                 );
@@ -278,7 +283,17 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 </span>
               </div>
               <p className="mt-4 text-[11px] text-white/60 font-sans max-w-2xl mx-auto">
-                * All CENLIX subscriptions include personal credentials for use on compatible third-party players (TiviMate, IPTV Smarters, etc.). Billed in USD. Credentials are emailed to you after your order is confirmed.
+                * All CENLIX subscriptions include personal credentials for use on compatible third-party players (TiviMate, IPTV Smarters, etc.). Billed in USD. We accept {paymentMethodsSentence()}. Credentials are emailed to you, typically within {BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.
+              </p>
+              <p className="mt-3 text-xs text-white/80 font-sans">
+                Not sure yet?{" "}
+                <Link
+                  href={trialRequestHref()}
+                  className="text-brand-orange font-semibold underline underline-offset-2 hover:text-white"
+                >
+                  Request a free {BUSINESS.freeTrial.hours}-hour trial
+                </Link>{" "}
+                before you choose a plan.
               </p>
             </div>
 

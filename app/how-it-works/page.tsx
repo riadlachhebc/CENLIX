@@ -13,12 +13,18 @@ import {
   Layers,
 } from "lucide-react";
 import WaveMesh from "@/components/WaveMesh";
+import RichText from "@/components/RichText";
+import {
+  BUSINESS,
+  paymentMethodsSentence,
+  trialRequestHref,
+} from "@/lib/businessFacts";
 
 export const metadata: Metadata = pageMetadata({
   path: "/how-it-works",
   title: "How It Works | 3-Step IPTV Subscription Setup | CENLIX",
   description:
-    "Get started with CENLIX in 3 simple steps: choose your plan, complete your order, and enter your credentials into your favorite compatible IPTV player.",
+    "Start CENLIX in 3 steps: choose a plan (or try it free for 24 hours), pay, and get your login by email in about 5 minutes. Then add it to your player app.",
 });
 
 export default function HowItWorksPage() {
@@ -27,11 +33,11 @@ export default function HowItWorksPage() {
       num: "01",
       badge: "STEP ONE",
       title: "CHOOSE YOUR PLAN",
-      desc: "Explore our available subscription options and select the plan that best suits your viewing preferences.",
+      desc: "Pick a plan length and the number of screens that need to play at the same time. Every plan includes the same catalog.",
       details: [
         "Select from 1-month, 3-month, 6-month, or 12-month terms",
-        "Clear pricing with no long-term contracts",
-        "Choose the connection count that matches your household",
+        "Choose 1 to 4 simultaneous connections for your household ([compare plans](/pricing))",
+        `Not sure yet? [Request a free ${BUSINESS.freeTrial.hours}-hour trial](${trialRequestHref()}) first`,
       ],
       icon: CreditCard,
       color: "brand-orange",
@@ -42,11 +48,11 @@ export default function HowItWorksPage() {
       num: "02",
       badge: "STEP TWO",
       title: "COMPLETE YOUR ORDER",
-      desc: "Complete your subscription securely and provide the required information to receive your activation instructions.",
+      desc: `Enter your details and pay with ${paymentMethodsSentence()}. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
       details: [
-        "Enter your contact email address accurately during checkout",
-        "Select your primary device and preferred player app",
-        "Receive your order confirmation and preparation update",
+        "Enter your email address carefully: it's where your login is sent",
+        "Tell us your main device and preferred player app so we can include the right setup notes",
+        `Check your inbox (and spam folder) for your credentials within about ${BUSINESS.credentialDeliveryMinutes} minutes`,
       ],
       icon: Mail,
       color: "brand-purple",
@@ -59,9 +65,9 @@ export default function HowItWorksPage() {
       title: "ACTIVATE AND ENJOY",
       desc: "Follow the setup instructions for your compatible device and start enjoying the content included in your subscription.",
       details: [
-        "Open your preferred compatible IPTV player (e.g. TiviMate, IPTV Smarters)",
-        "Input your assigned Xtream Codes credentials or M3U playlist URL",
-        "Load the EPG guide and start watching your favorite broadcasts",
+        "Install a compatible IPTV player such as TiviMate or IPTV Smarters ([device setup guides](/devices))",
+        "Enter your Xtream Codes login or M3U playlist URL ([which one should you use?](/blog/m3u-vs-xtream-codes))",
+        "Let the program guide (EPG) load, then start watching",
       ],
       icon: Tv,
       color: "brand-green",
@@ -84,7 +90,7 @@ export default function HowItWorksPage() {
             <span className="text-brand-orange">THREE SIMPLE STEPS.</span>
           </h1>
           <p className="mt-6 text-brand-gray text-base sm:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
-            Follow this clear three-step journey to select your subscription, complete your order, and activate your entertainment on compatible devices.
+            Choose a plan, pay, and get your login by email in about {BUSINESS.credentialDeliveryMinutes} minutes. Then add it to a player app on your TV, phone or computer.
           </p>
         </div>
 
@@ -123,7 +129,9 @@ export default function HowItWorksPage() {
                     {step.details.map((item, dIdx) => (
                       <div key={dIdx} className="flex items-center gap-2.5 text-sm font-sans text-brand-black/85">
                         <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0" />
-                        <span>{item}</span>
+                        <span>
+                          <RichText text={item} />
+                        </span>
                       </div>
                     ))}
                   </div>

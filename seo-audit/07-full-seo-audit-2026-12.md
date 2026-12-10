@@ -767,3 +767,39 @@ Uncommitted working-tree changes on `seo-optimization`. Verified with `next buil
 1. Font-swap CLS. Use `display: "optional"` for Anton (no swap; the fallback font shows on slow first loads) or accept it. This is a brand-appearance decision.
 2. Remaining contrast failures are brand orange `#FF4A27` / purple `#A77AFF` as small text on light backgrounds. Fixing them needs a darker accessible text shade of the brand colors, also a design decision.
 3. Every Phase 0 gate in §15 is still open.
+
+---
+
+## Appendix D — Phase 2 implementation log (December 10, 2026)
+
+**Business facts confirmed by the owner** (stored once in `lib/businessFacts.ts`; every page reads from there):
+- Credentials are emailed typically within **5 minutes** of payment confirmation.
+- **Free 24-hour trial**, requested on WhatsApp. The WhatsApp link isn't set yet (`whatsappUrl` is empty), so trial buttons point to `/contact` until it's added.
+- Payment methods: credit and debit cards, PayPal, Venmo, Cash App, cryptocurrency.
+- The 2–4 connection prices in `lib/pricingData.ts` are correct.
+
+**Changes**
+
+| Area | Change |
+|---|---|
+| `/pricing` | New "Before you buy" block (trial, devices, speed, player app, payment methods, delivery time, refund and cancellation links). Full price grid for every duration and connection count. "Which plan length?" section that absorbs the retired monthly-vs-annual article. Meta description now states the trial and delivery time. |
+| Pricing cards | Delivery time, payment methods and a free-trial link replace the vague "after order confirmation" copy. |
+| `/how-it-works` | Steps rewritten with the confirmed delivery time, payment methods and trial; contextual links to `/pricing`, `/devices` and the M3U guide. |
+| `/devices` | "Before you start" block; new Phones, tablets & computers card (absorbs the retired compatibility article, including VLC steps); Fire TV card links to the Fire TV guide; Fire TV install step corrected (TiviMate isn't in the Amazon Appstore). |
+| `/faq` | New: free trial, internet speed, channel or guide not working. Rewritten: purchase, delivery time, payment methods, setup help. Answers link to the relevant page or guide. Search ignores link targets. |
+| Guides | Rebuilt: buyer's checklist (≈1,200 words) and Fire TV setup guide (≈1,250 words). New: `/blog/m3u-vs-xtream-codes` (≈900 words) and `/blog/iptv-internet-speed-requirements` (≈800 words). EPG and Wi-Fi articles get links and small corrections. Speed and payment-protection figures are cited (Netflix Help Center, FCC, FTC). |
+| Article template | Supports bullet lists, tables, code samples, in-text links, a sources list and an "Updated" date. Callouts are labelled by type. "Summary" is now an H2. Read time is calculated from the word count. |
+| Consolidation | `/blog/iptv-subscription-plans-monthly-vs-annual` → 301 to `/pricing`; `/blog/understanding-iptv-device-compatibility` → 301 to `/devices`. |
+| Linking map | `/` devices → Fire TV guide; `/features` EPG → EPG guide; `/features` formats → M3U guide and `/devices`; guides cross-link to each other, `/pricing`, `/devices`, `/contact` and the policies. |
+| Accessibility | New `brand-orange-dark` (#C2340F) for links and small text on light backgrounds (4.9:1). Brand orange itself is unchanged. |
+
+**Verification** (local production build): 0 broken internal links, both 301s confirmed, every guide is linked from 3 or more pages, one H1 per page, all meta descriptions 138–159 characters. Lighthouse mobile: `/pricing` 94 / 96 / 100 / 100; Fire TV guide 87 / 96 / 100 / 100. The remaining contrast failures are the existing brand orange (#FF4A27) on white or pale backgrounds, and the guide's CLS 0.119 is the known Anton font swap. Both are open design decisions.
+
+**Build note:** A stale `.next` cache produced HTML and CSS with mismatched next/font class names (body text fell back to Times New Roman). A clean build fixes it. Always deploy from a clean build.
+
+**Still open (needs the owner)**
+- The WhatsApp trial link (`lib/businessFacts.ts` → `whatsappUrl`).
+- A named author and real screenshots for the guides. The Fire TV steps are written from public documentation, not tested on a device in this session.
+- Unverified catalog and feature claims, unchanged from C4/H4: "All Major Live Sports & PPV Events", "Dedicated US Stream Routing", "Priority Assistance", catalog sizes. The buyer's checklist warns readers about vague claims, so these should be documented or removed before launch.
+- The Samsung/LG player list (IBO Player, Smart IPTV, Nanomid) still needs checking against the current TV app stores.
+- Phase 0 gates: working checkout and fulfilment, contact form backend, policies rewritten (including auto-renewal), About page, real logo and OG image, deployment, Search Console.

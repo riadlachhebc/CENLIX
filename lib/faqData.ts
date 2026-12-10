@@ -1,7 +1,13 @@
 import { SERVICE_CATALOG } from "./pricingData";
+import {
+  BUSINESS,
+  paymentMethodsSentence,
+  trialRequestHref,
+} from "./businessFacts";
 
 export interface FaqItem {
   id: string;
+  /** May contain Markdown-style links: [anchor](/path). Rendered by RichText. */
   category: "SUBSCRIPTION" | "ACTIVATION" | "DEVICES" | "BILLING";
   question: string;
   answer: string;
@@ -27,14 +33,21 @@ export const homeFaqs: FaqItem[] = [
     category: "SUBSCRIPTION",
     question: "WHICH SUBSCRIPTION DURATIONS & CONNECTIONS ARE AVAILABLE?",
     answer:
-      "We offer four subscription durations: 1 Month, 3 Months, 6 Months, and 12 Months. You can select between 1, 2, 3, or 4 simultaneous connections depending on how many devices you want to stream at the same time in your household.",
+      "We offer four subscription durations: 1 Month, 3 Months, 6 Months, and 12 Months. You can select between 1, 2, 3, or 4 simultaneous connections depending on how many devices you want to stream at the same time in your household. [See every price](/pricing#price-grid).",
+  },
+  {
+    id: "free-trial",
+    category: "SUBSCRIPTION",
+    question: "IS THERE A FREE TRIAL?",
+    answer:
+      `Yes. You can request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} to test CENLIX on your own device, player app and internet connection before you pay. [Request a free trial](${trialRequestHref()}).`,
   },
   {
     id: "how-to-purchase",
     category: "BILLING",
     question: "HOW DO I PURCHASE A SUBSCRIPTION?",
     answer:
-      "Use our interactive Subscription Calculator on the Pricing page to choose your preferred duration (1, 3, 6, or 12 months) and simultaneous connections (1 to 4). Click Continue to Checkout, enter your contact information, and submit your order request. Once your order is processed, your activation details are dispatched to your email.",
+      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then continue to checkout. Enter your contact details and pay. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
   },
   {
     id: "activation-process",
@@ -48,14 +61,14 @@ export const homeFaqs: FaqItem[] = [
     category: "DEVICES",
     question: "WHICH DEVICES ARE COMPATIBLE?",
     answer:
-      "CENLIX subscriptions work across popular streaming devices including Amazon Fire TV Sticks, Android TV, Google TV, Apple TV, compatible Samsung and LG Smart TVs, iOS and Android mobile devices, and Windows and Mac computers.",
+      "CENLIX subscriptions work across popular streaming devices including Amazon Fire TV Sticks, Android TV, Google TV, Apple TV, compatible Samsung and LG Smart TVs, iOS and Android mobile devices, and Windows and Mac computers. [See setup steps for each device](/devices).",
   },
   {
     id: "separate-player-app",
     category: "DEVICES",
     question: "DO I NEED A SEPARATE IPTV PLAYER APPLICATION?",
     answer:
-      "Yes. Because CENLIX is an IPTV subscription service rather than software, you access your service through a compatible IPTV playback application (such as TiviMate, IPTV Smarters, XCIPTV, or similar player apps) installed on your streaming device. Our setup guides show you how to configure these applications.",
+      "Yes. Because CENLIX is an IPTV subscription service rather than software, you access your service through a compatible IPTV playback application (such as TiviMate, IPTV Smarters, XCIPTV, or similar player apps) installed on your streaming device. Our [device setup guides](/devices) show you how to configure these applications, starting with the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
   },
   {
     id: "simultaneous-devices",
@@ -69,14 +82,14 @@ export const homeFaqs: FaqItem[] = [
     category: "ACTIVATION",
     question: "HOW CAN I CONTACT CUSTOMER SUPPORT?",
     answer:
-      "Our customer support team can assist with subscription inquiries, activation instructions, and supported device setup through our Contact page or by emailing support@cenlix.com.",
+      "Our customer support team can assist with subscription inquiries, activation instructions, and supported device setup through our [Contact page](/contact) or by emailing support@cenlix.com.",
   },
   {
     id: "renewals-and-cancellations",
     category: "BILLING",
     question: "HOW DO RENEWALS AND CANCELLATIONS WORK?",
     answer:
-      "You have full control over your subscription. Subscriptions can be renewed at the end of each term (1, 3, 6, or 12 months), and you can cancel anytime without hidden fees or exit penalties.",
+      "You have full control over your subscription. Subscriptions can be renewed at the end of each term (1, 3, 6, or 12 months), and you can cancel anytime without hidden fees or exit penalties. See the [cancellation policy](/cancellation-policy) and [refund policy](/refund-policy) for the full terms.",
   },
   {
     id: "us-availability",
@@ -96,14 +109,21 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "ACTIVATION",
       question: "HOW LONG DOES ACTIVATION TAKE AFTER ORDERING?",
       answer:
-        "After your order is confirmed, your account credentials and setup instructions are prepared and emailed to the address provided during checkout.",
+        `Your login details and setup instructions are emailed to the address you gave at checkout, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. If nothing has arrived after that, check your spam folder, then [contact support](/contact) with the email address you ordered with.`,
     },
     {
       id: "setup-assistance",
       category: "ACTIVATION",
       question: "WHAT IF I NEED HELP ENTERING MY CREDENTIALS?",
       answer:
-        "We provide detailed setup documentation for all major playback players. If you need additional assistance, our support team is available to guide you through the setup process.",
+        "Start with the [setup steps for your device](/devices). If you're still stuck, [contact support](/contact) and tell us your device, your player app and what you see on screen.",
+    },
+    {
+      id: "channel-not-working",
+      category: "ACTIVATION",
+      question: "WHAT IF A CHANNEL OR THE PROGRAM GUIDE ISN'T WORKING?",
+      answer:
+        "First restart your player app and refresh your playlist and program guide (EPG) from its settings. If one channel still won't play, [contact support](/contact) with the channel name, your device, your player app and the time it happened, so we can check it. [Learn how the program guide works](/blog/what-is-an-electronic-program-guide-epg).",
     },
   ],
   DEVICES: [
@@ -120,7 +140,14 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "DEVICES",
       question: "DOES CENLIX PROVIDE M3U PLAYLISTS AND XTREAM CODES?",
       answer:
-        "Yes. We support standard Xtream Codes API credentials (Server URL, Username, and Password) as well as M3U playlist URLs for maximum player compatibility.",
+        "Yes. We support standard Xtream Codes API credentials (Server URL, Username, and Password) as well as M3U playlist URLs for maximum player compatibility. [Which one should you use?](/blog/m3u-vs-xtream-codes)",
+    },
+    {
+      id: "internet-speed",
+      category: "DEVICES",
+      question: "WHAT INTERNET SPEED DO I NEED?",
+      answer:
+        "It depends on picture quality and how many screens play at once: each stream needs its own bandwidth. A wired or 5GHz Wi-Fi connection also helps more than many people expect. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
     },
   ],
   BILLING: [
@@ -130,7 +157,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "BILLING",
       question: "WHAT PAYMENT OPTIONS DO YOU ACCEPT?",
       answer:
-        "We accept major credit and debit cards, as well as secure digital payment options specified on our checkout page.",
+        `We accept ${paymentMethodsSentence()}. All prices are in US dollars.`,
     },
     {
       id: "contract-commitment",

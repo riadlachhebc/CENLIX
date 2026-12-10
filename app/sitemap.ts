@@ -4,48 +4,50 @@ import { blogPosts } from "@/lib/blogData";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://cenlix.com";
   const staticRevisionDate = new Date("2026-11-01T00:00:00Z");
+  // Pages whose content changed in the Phase 2 content update.
+  const contentUpdateDate = new Date("2026-12-10T00:00:00Z");
 
   // Core commercial and informational routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/pricing`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/features`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/devices`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/how-it-works`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/faq`,
-      lastModified: staticRevisionDate,
+      lastModified: contentUpdateDate,
       changeFrequency: "weekly",
       priority: 0.7,
     },

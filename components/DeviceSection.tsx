@@ -1,4 +1,5 @@
 import React from "react";
+import RichText from "./RichText";
 import Link from "next/link";
 import {
   Tv,
@@ -15,7 +16,7 @@ export const DeviceSection: React.FC = () => {
     {
       name: "AMAZON FIRE TV",
       category: "Streaming Media Stick / Cube",
-      desc: "Access your subscription on Fire TV Stick or Cube devices using compatible IPTV player applications such as TiviMate or IPTV Smarters.",
+      desc: "Access your subscription on Fire TV Stick or Cube devices using compatible IPTV player applications such as TiviMate or IPTV Smarters. [Set up CENLIX on Fire TV](/blog/iptv-on-fire-tv-compatible-playback-apps).",
       icon: Tv,
       badge: "REMOTE-CONTROL FRIENDLY",
       playbackApps: ["TiviMate IPTV Player", "IPTV Smarters Pro", "XCIPTV Player"],
@@ -86,7 +87,7 @@ export const DeviceSection: React.FC = () => {
                     {device.name}
                   </h3>
                   <p className="text-brand-gray text-xs sm:text-sm font-sans leading-relaxed mb-6">
-                    {device.desc}
+                    <RichText text={device.desc} />
                   </p>
                 </div>
 

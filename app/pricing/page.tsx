@@ -6,13 +6,25 @@ import { Check, ShieldCheck, ArrowRight, Tv, Film, Clapperboard } from "lucide-r
 import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { allCategorizedFaqs } from "@/lib/faqData";
-import { SERVICE_CATALOG, DURATION_OPTIONS } from "@/lib/pricingData";
+import {
+  SERVICE_CATALOG,
+  DURATION_OPTIONS,
+  CONNECTION_OPTIONS,
+  getSubscriptionPrice,
+} from "@/lib/pricingData";
+import {
+  BUSINESS,
+  capitalize,
+  paymentMethodsSentence,
+  trialRequestHref,
+} from "@/lib/businessFacts";
+import RichText from "@/components/RichText";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
   title: "IPTV Subscription Plans & Pricing — From $14.99 | CENLIX",
   description:
-    "Compare CENLIX IPTV subscription plans: 1, 3, 6 or 12 months from $14.99, with 1 to 4 simultaneous connections. See what's included before you buy.",
+    "Compare CENLIX IPTV plans: 1, 3, 6 or 12 months from $14.99, with 1 to 4 connections. Free 24-hour trial; credentials emailed within about 5 minutes.",
 });
 
 export default function PricingPage() {
@@ -98,6 +110,56 @@ export default function PricingPage() {
     },
   ];
 
+  const beforeYouBuy = [
+    {
+      title: "Try it free for 24 hours",
+      text: `Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test CENLIX on your own TV, player app and internet connection before you pay. [Request a free trial](${trialRequestHref()}).`,
+    },
+    {
+      title: "Check your device",
+      text: "CENLIX works through third-party player apps on Fire TV, Android TV, Apple TV, Samsung and LG TVs, phones and computers. [Check your device is supported](/devices).",
+    },
+    {
+      title: "Check your internet speed",
+      text: "Each simultaneous stream needs its own bandwidth, so a 4-connection household needs more than a single TV. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
+    },
+    {
+      title: "You'll need a player app",
+      text: "CENLIX is a subscription, not an app. You enter your login into a player such as TiviMate or IPTV Smarters. [Compare M3U and Xtream Codes logins](/blog/m3u-vs-xtream-codes).",
+    },
+    {
+      title: "How you can pay",
+      text: `${capitalize(paymentMethodsSentence())}. All prices are in US dollars.`,
+    },
+    {
+      title: "What happens after you pay",
+      text: `Your credentials are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. [See what happens after you order](/how-it-works).`,
+    },
+    {
+      title: "Refunds and cancellation",
+      text: "Read the terms before you choose a longer plan. [Refund policy](/refund-policy) · [Cancellation policy](/cancellation-policy).",
+    },
+  ];
+
+  const planLengthGuide = [
+    {
+      months: 1,
+      text: "Lowest upfront cost and the shortest commitment. A good choice after your free trial if you want a full month on your own devices first.",
+    },
+    {
+      months: 3,
+      text: "A lower monthly cost than paying month to month, without committing to a full year.",
+    },
+    {
+      months: 6,
+      text: "Covers half a year in one payment, at a lower monthly cost than the 3-month plan.",
+    },
+    {
+      months: 12,
+      text: "The lowest cost per month. You pay for the full year upfront, so read the refund policy first.",
+    },
+  ];
+
   return (
     <div className="pt-24 bg-brand-bg">
       <script
@@ -106,6 +168,151 @@ export default function PricingPage() {
       />
       {/* Interactive Subscription Calculator */}
       <PricingSection isStandalonePage={true} />
+
+      {/* Before you buy */}
+      <section
+        aria-labelledby="before-you-buy"
+        className="pt-20 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+      >
+        <div className="text-center mb-12">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-3">
+            NO SURPRISES
+          </span>
+          <h2
+            id="before-you-buy"
+            className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none"
+          >
+            BEFORE YOU BUY
+          </h2>
+          <p className="mt-4 text-brand-gray text-base font-sans max-w-2xl mx-auto">
+            Everything worth knowing before you choose a plan, in one place.
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {beforeYouBuy.map((item) => (
+            <li
+              key={item.title}
+              className="rounded-3xl bg-white border border-brand-black/5 shadow-card p-6 flex items-start gap-4"
+            >
+              <Check aria-hidden="true" className="w-5 h-5 text-brand-orange-dark shrink-0 mt-1" />
+              <div>
+                <h3 className="font-condensed font-bold uppercase tracking-wider text-brand-black text-base">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-brand-gray font-sans leading-relaxed">
+                  <RichText text={item.text} />
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Full price grid: every duration x connection count */}
+      <section
+        aria-labelledby="price-grid"
+        className="pt-20 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+      >
+        <div className="text-center mb-12">
+          <span className="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-condensed font-bold tracking-wider mb-3">
+            ALL PRICES
+          </span>
+          <h2
+            id="price-grid"
+            className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none"
+          >
+            PRICES BY CONNECTIONS
+          </h2>
+          <p className="mt-4 text-brand-gray text-base font-sans max-w-2xl mx-auto">
+            A connection is one stream playing at a time. You can install your player on as many devices as you like; the connection count limits how many play at once.
+          </p>
+        </div>
+        <div className="rounded-4xl bg-white border border-brand-black/5 shadow-card overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm font-sans border-collapse">
+              <caption className="sr-only">
+                CENLIX subscription prices in US dollars by plan length and number of simultaneous connections
+              </caption>
+              <thead>
+                <tr className="border-b border-brand-black/10 bg-brand-bg font-condensed tracking-wider text-xs uppercase text-brand-black/70">
+                  <th scope="col" className="py-5 px-6 font-bold">PLAN LENGTH</th>
+                  {CONNECTION_OPTIONS.map((c) => (
+                    <th key={c.count} scope="col" className="py-5 px-4 font-bold text-center">
+                      {c.label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-brand-black/5">
+                {DURATION_OPTIONS.map((plan) => (
+                  <tr key={plan.months}>
+                    <th scope="row" className="py-4 px-6 font-medium text-brand-black">
+                      {plan.months} {plan.months === 1 ? "month" : "months"}
+                    </th>
+                    {CONNECTION_OPTIONS.map((c) => {
+                      const price = getSubscriptionPrice(plan.months, c.count);
+                      return (
+                        <td key={c.count} className="py-4 px-4 text-center">
+                          <span className="block font-mono font-bold text-brand-black">
+                            {price.priceFormatted}
+                          </span>
+                          {plan.months > 1 && price.pricePerMonth && (
+                            <span className="block text-xs text-brand-gray">
+                              {price.pricePerMonth}
+                            </span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Which plan length? (absorbs the former monthly-vs-annual article) */}
+      <section
+        id="which-plan-length"
+        aria-labelledby="plan-length"
+        className="pt-20 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+      >
+        <div className="text-center mb-12">
+          <h2
+            id="plan-length"
+            className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none"
+          >
+            WHICH PLAN LENGTH?
+          </h2>
+          <p className="mt-4 text-brand-gray text-base font-sans max-w-2xl mx-auto">
+            Every plan length includes the same catalog and features. Longer plans cost less per month but are paid upfront.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {planLengthGuide.map((g) => {
+            const price = getSubscriptionPrice(g.months as 1 | 3 | 6 | 12, 1);
+            return (
+              <div
+                key={g.months}
+                className="rounded-3xl bg-white border border-brand-black/5 shadow-card p-6"
+              >
+                <h3 className="font-display uppercase text-2xl text-brand-black">
+                  {g.months} {g.months === 1 ? "MONTH" : "MONTHS"}
+                </h3>
+                <p className="mt-1 font-mono text-sm font-bold text-brand-orange-dark">
+                  {price.priceFormatted}
+                  {g.months > 1 ? ` · ${price.pricePerMonth}` : " /mo"}
+                </p>
+                <p className="mt-3 text-sm text-brand-gray font-sans leading-relaxed">{g.text}</p>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-4 text-xs text-brand-gray font-sans text-center">
+          Prices shown for 1 connection. See the table above for 2 to 4 connections.
+        </p>
+      </section>
 
       {/* Complete Feature Comparison Table */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">

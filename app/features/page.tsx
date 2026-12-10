@@ -1,4 +1,5 @@
 import React from "react";
+import RichText from "@/components/RichText";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -44,7 +45,7 @@ export default function FeaturesPage() {
       id: "epg-feed",
       badge: "PROGRAM GUIDE",
       title: "ELECTRONIC PROGRAM GUIDE (EPG)",
-      desc: "Every subscription includes access to our Electronic Program Guide feed, providing upcoming schedule metadata, air times, and program descriptions directly to your playback player.",
+      desc: "Every subscription includes access to our Electronic Program Guide feed, providing upcoming schedule metadata, air times, and program descriptions directly to your playback player. [Learn how the program guide works](/blog/what-is-an-electronic-program-guide-epg).",
       specs: [
         "XMLTV and Xtream EPG feed support",
         "Daily automated schedule updates",
@@ -70,12 +71,12 @@ export default function FeaturesPage() {
       id: "universal-formats",
       badge: "APP COMPATIBILITY",
       title: "XTREAM CODES & M3U COMPATIBILITY",
-      desc: "Your subscription credentials are provided in standard industry formats, ensuring broad compatibility with popular third-party IPTV media players across all major streaming devices.",
+      desc: "Your subscription credentials are provided in standard industry formats, ensuring broad compatibility with popular third-party IPTV media players across all major streaming devices. [M3U vs Xtream Codes: which should you use?](/blog/m3u-vs-xtream-codes)",
       specs: [
         "Xtream Codes API credentials (Server URL, Username, Password)",
         "Standard M3U playlist URL support",
         "Compatible with TiviMate, IPTV Smarters, XCIPTV, and more",
-        "Clear step-by-step setup guides for every supported player",
+        "[Step-by-step setup guides](/devices) for popular players",
       ],
       theme: "dark" as const,
     },
@@ -122,7 +123,7 @@ export default function FeaturesPage() {
                   {feat.title}
                 </h2>
                 <p className="text-brand-gray text-base font-sans leading-relaxed mb-6">
-                  {feat.desc}
+                  <RichText text={feat.desc} />
                 </p>
 
                 {/* Specs list */}
@@ -130,7 +131,9 @@ export default function FeaturesPage() {
                   {feat.specs.map((spec, sIdx) => (
                     <div key={sIdx} className="flex items-start gap-2 text-xs sm:text-sm text-brand-black/80 font-sans">
                       <CheckCircle2 className="w-4 h-4 text-brand-orange shrink-0 mt-0.5" />
-                      <span>{spec}</span>
+                      <span>
+                        <RichText text={spec} />
+                      </span>
                     </div>
                   ))}
                 </div>

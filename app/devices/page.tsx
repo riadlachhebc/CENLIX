@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import RichText from "@/components/RichText";
 import Link from "next/link";
 import {
   Tv,
@@ -16,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/devices",
   title: "IPTV Compatible Devices & Player Setup | CENLIX",
   description:
-    "Stream your CENLIX IPTV subscription on Amazon Fire TV, Android, Apple TV, and Smart TVs using compatible players like TiviMate and IPTV Smarters.",
+    "Check if your device works with CENLIX: Fire TV, Android TV, Apple TV, Samsung and LG TVs, phones and computers, with the player apps and setup steps for each.",
 });
 
 export default function DevicesPage() {
@@ -28,8 +29,12 @@ export default function DevicesPage() {
       icon: Tv,
       compatibleApps: "TiviMate, IPTV Smarters Pro, XCIPTV Player",
       theme: "orange" as const,
+      guide: {
+        href: "/blog/iptv-on-fire-tv-compatible-playback-apps",
+        label: "Full Fire TV setup guide",
+      },
       steps: [
-        "Download your chosen compatible IPTV player (e.g. IPTV Smarters Pro or TiviMate) from the Amazon Appstore or trusted sources.",
+        "Search the Amazon Appstore for your player first. Some players, including TiviMate, aren't listed there and have to be installed with the Downloader app.",
         "Launch the player application on your Fire TV.",
         "Select the option to log in using Xtream Codes API or M3U Playlist.",
         "Enter the Server URL, Username, and Password sent in your CENLIX activation email.",
@@ -85,6 +90,22 @@ export default function DevicesPage() {
       ],
       features: ["AirPlay casting support", "Touch and Siri Remote support", "Mobile portability"],
     },
+    {
+      id: "phones-computers",
+      name: "PHONES, TABLETS & COMPUTERS",
+      category: "Android, iOS, Windows & macOS",
+      icon: Laptop,
+      compatibleApps: "IPTV Smarters (phones and tablets), VLC media player (M3U playlists on Windows and macOS)",
+      theme: "green" as const,
+      steps: [
+        "On an Android phone or tablet, install a player from Google Play. On an iPhone or iPad, use the App Store.",
+        "Add your CENLIX login as an Xtream Codes account, or paste your M3U playlist URL.",
+        "On a Windows or Mac computer, open VLC and choose Media > Open Network Stream (Windows) or File > Open Network (macOS).",
+        "Paste your M3U playlist URL and open it. VLC shows channels as a playlist rather than a TV guide.",
+        "Remember that each device playing at the same time uses one of your connections.",
+      ],
+      features: ["Watch away from your main TV", "Works on the devices you already own", "M3U playlist support in VLC"],
+    },
   ];
 
   return (
@@ -120,6 +141,30 @@ export default function DevicesPage() {
           </div>
         </div>
 
+        {/* Before you start */}
+        <section aria-labelledby="before-you-start" className="mb-14">
+          <h2
+            id="before-you-start"
+            className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-6"
+          >
+            BEFORE YOU START
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              "**A player app.** CENLIX is a subscription, not an app: you add your login to a third-party IPTV player on each device.",
+              "**Your login type.** You'll receive an Xtream Codes login and an M3U playlist URL. [Which one should you use?](/blog/m3u-vs-xtream-codes)",
+              "**Enough bandwidth.** Every screen playing at once needs its own share of your connection. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
+            ].map((text) => (
+              <li
+                key={text}
+                className="rounded-3xl bg-white border border-brand-black/5 shadow-card p-6 text-sm text-brand-gray font-sans leading-relaxed"
+              >
+                <RichText text={text} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Device Guides Grid */}
         <div className="space-y-12" id="setup">
           {deviceGuides.map((guide) => {
@@ -143,6 +188,15 @@ export default function DevicesPage() {
                   <p className="text-xs text-brand-gray font-sans mb-6">
                     <strong>Recommended Compatible Apps:</strong> {guide.compatibleApps}
                   </p>
+                  {"guide" in guide && guide.guide && (
+                    <Link
+                      href={guide.guide.href}
+                      className="inline-flex items-center gap-1.5 mb-6 text-sm font-semibold text-brand-orange-dark underline underline-offset-2 hover:text-brand-black"
+                    >
+                      {guide.guide.label}
+                      <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
 
                   <div className="space-y-2 pt-4 border-t border-brand-black/5">
                     <span className="text-xs font-condensed font-bold tracking-wider text-brand-black/60 uppercase block mb-1">
@@ -184,9 +238,9 @@ export default function DevicesPage() {
             <span className="text-xs font-condensed font-bold tracking-wider text-brand-green uppercase">
               SETUP ASSISTANCE
             </span>
-            <h3 className="font-display uppercase text-3xl sm:text-4xl text-white mt-1">
+            <h2 className="font-display uppercase text-3xl sm:text-4xl text-white mt-1">
               NEED HELP CONFIGURING YOUR DEVICE?
-            </h3>
+            </h2>
             <p className="text-white/60 text-sm sm:text-base font-sans mt-2 max-w-xl">
               Our customer support team is available to assist with player app recommendations and entering your subscription credentials.
             </p>

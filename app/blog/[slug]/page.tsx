@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { blogPosts, BlogPost } from "@/lib/blogData";
 import WaveMesh from "@/components/WaveMesh";
+import RichText from "@/components/RichText";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 interface BlogPostPageProps {
@@ -47,6 +48,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     },
   });
 }
+
+const CALLOUT_LABEL = { tip: "TIP", important: "IMPORTANT", note: "NOTE" } as const;
 
 export default function BlogPostPage({ params }: BlogPostPageProps) {
   const post = blogPosts.find((p) => p.slug === params.slug);
@@ -168,8 +171,14 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
           <div className="flex items-center gap-4 text-brand-gray">
             <span className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-brand-orange" />
-              {post.publishedAt}
+              <Calendar aria-hidden="true" className="w-3.5 h-3.5 text-brand-orange" />
+              {post.updatedAt !== post.publishedAt ? (
+                <>
+                  Updated <time dateTime={post.updatedAtISO}>{post.updatedAt}</time>
+                </>
+              ) : (
+                <time dateTime={post.publishedAtISO}>{post.publishedAt}</time>
+              )}
             </span>
             <span>•</span>
             <span className="flex items-center gap-1.5">
@@ -198,7 +207,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="space-y-10 text-brand-black font-sans leading-relaxed">
           {/* Intro paragraph */}
           <p className="text-lg sm:text-xl font-normal text-brand-black/90 leading-relaxed">
-            {post.content.intro}
+            <RichText text={post.content.intro} />
           </p>
 
           {/* Sections */}
@@ -210,33 +219,102 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
               {section.body.map((para, pIdx) => (
                 <p key={pIdx} className="text-base text-brand-gray leading-relaxed">
-                  {para}
+                  <RichText text={para} />
                 </p>
               ))}
 
+              {section.list && (
+                <ul className="list-disc pl-6 space-y-2 text-base text-brand-gray leading-relaxed marker:text-brand-orange">
+                  {section.list.map((item, iIdx) => (
+                    <li key={iIdx}>
+                      <RichText text={item} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {section.code && (
+                <figure className="my-4">
+                  <figcaption className="text-xs font-condensed font-bold tracking-wider uppercase text-brand-black/70 mb-1.5">
+                    {section.code.label}
+                  </figcaption>
+                  <pre className="rounded-2xl bg-[#101010] text-white/90 text-xs sm:text-sm font-mono p-4 sm:p-5 overflow-x-auto whitespace-pre">
+                    <code>{section.code.text}</code>
+                  </pre>
+                </figure>
+              )}
+
+              {section.table && (
+                <div className="my-6">
+                  <div className="rounded-3xl bg-white border border-brand-black/5 shadow-sm overflow-x-auto">
+                    <table className="w-full text-left text-sm border-collapse">
+                      <caption className="sr-only">{section.table.caption}</caption>
+                      <thead>
+                        <tr className="bg-brand-bg border-b border-brand-black/10 font-condensed text-xs uppercase tracking-wider text-brand-black/80">
+                          {section.table.headers.map((h, hIdx) => (
+                            <th key={hIdx} scope="col" className="py-3.5 px-4 font-bold">
+                              {h}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-brand-black/5">
+                        {section.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="align-top">
+                            {row.map((cell, cIdx) =>
+                              cIdx === 0 ? (
+                                <th key={cIdx} scope="row" className="py-3.5 px-4 font-semibold text-brand-black">
+                                  <RichText text={cell} />
+                                </th>
+                              ) : (
+                                <td key={cIdx} className="py-3.5 px-4 text-brand-gray">
+                                  <RichText text={cell} />
+                                </td>
+                              )
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {section.table.note && (
+                    <p className="mt-2 text-xs text-brand-gray leading-relaxed">
+                      <RichText text={section.table.note} />
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Numbered steps if present */}
               {section.steps && (
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-brand-black/5 shadow-sm space-y-3.5 my-6">
+                <ol className="bg-white rounded-3xl p-6 sm:p-8 border border-brand-black/5 shadow-sm space-y-3.5 my-6">
                   {section.steps.map((stepText, stepIdx) => (
-                    <div key={stepIdx} className="flex items-start gap-3.5 text-sm sm:text-base">
-                      <span className="w-6 h-6 rounded-full bg-brand-black text-white text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <li key={stepIdx} className="flex items-start gap-3.5 text-sm sm:text-base">
+                      <span
+                        aria-hidden="true"
+                        className="w-6 h-6 rounded-full bg-brand-black text-white text-xs font-mono font-bold flex items-center justify-center shrink-0 mt-0.5"
+                      >
                         {stepIdx + 1}
                       </span>
-                      <span className="text-brand-black">{stepText}</span>
-                    </div>
+                      <span className="text-brand-black">
+                        <RichText text={stepText} />
+                      </span>
+                    </li>
                   ))}
-                </div>
+                </ol>
               )}
 
               {/* Callout box if present */}
               {section.callout && (
                 <div className="p-5 rounded-2xl bg-brand-orange/10 border border-brand-orange/30 text-brand-black flex items-start gap-3 my-4">
-                  <Info className="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+                  <Info aria-hidden="true" className="w-5 h-5 text-brand-orange-dark shrink-0 mt-0.5" />
                   <div className="text-xs sm:text-sm">
-                    <strong className="uppercase font-condensed font-bold tracking-wider block mb-0.5 text-brand-orange">
-                      IMPORTANT NOTE:
+                    <strong className="uppercase font-condensed font-bold tracking-wider block mb-0.5 text-brand-black">
+                      {CALLOUT_LABEL[section.callout.type]}
                     </strong>
-                    <span>{section.callout.text}</span>
+                    <span>
+                      <RichText text={section.callout.text} />
+                    </span>
                   </div>
                 </div>
               )}
@@ -245,9 +323,34 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
           {/* Conclusion */}
           <div className="pt-6 border-t border-brand-black/10">
-            <h3 className="font-display uppercase text-2xl text-brand-black mb-2">SUMMARY</h3>
-            <p className="text-base text-brand-gray leading-relaxed">{post.content.conclusion}</p>
+            <h2 className="font-display uppercase text-2xl text-brand-black mb-2">SUMMARY</h2>
+            <p className="text-base text-brand-gray leading-relaxed">
+              <RichText text={post.content.conclusion} />
+            </p>
           </div>
+
+          {post.sources && post.sources.length > 0 && (
+            <div className="pt-6 border-t border-brand-black/10">
+              <h2 className="font-condensed font-bold uppercase tracking-wider text-sm text-brand-black mb-2">
+                SOURCES
+              </h2>
+              <ul className="space-y-1.5 text-sm text-brand-gray">
+                {post.sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 hover:text-brand-black"
+                    >
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-brand-gray">Sources checked on {post.updatedAt}.</p>
+            </div>
+          )}
         </div>
 
         {/* Other Posts Section */}
@@ -280,7 +383,8 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                     className="text-brand-orange font-bold hover:underline inline-flex items-center gap-1"
                   >
                     <span>READ GUIDE</span>
-                    <ArrowRight className="w-3 h-3" />
+                    <span className="sr-only">: {op.title.toLowerCase()}</span>
+                    <ArrowRight aria-hidden="true" className="w-3 h-3" />
                   </Link>
                 </div>
               </div>
