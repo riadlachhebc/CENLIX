@@ -1,18 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Cancellation Policy | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/cancellation-policy",
+  title: "Cancellation Policy | CENLIX",
   description:
     "CENLIX Cancellation Policy. Enjoy complete subscription freedom with no long-term contracts, zero exit penalties, and simple non-renewal.",
-  alternates: {
-    canonical: "https://cenlix.com/cancellation-policy",
-  },
-};
+});
 
 export default function CancellationPolicyPage() {
   return (

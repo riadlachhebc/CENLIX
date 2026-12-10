@@ -46,7 +46,7 @@ export const HowItWorksSection: React.FC = () => {
           </span>
           <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
             YOUR SUBSCRIPTION.
-            <br />
+            {" "}<br />
             <span className="text-brand-orange">THREE SIMPLE STEPS.</span>
           </h2>
           <p className="mt-4 text-brand-gray text-base sm:text-lg font-sans">

@@ -59,9 +59,9 @@ export default function ContactClient() {
             CUSTOMER ASSISTANCE
           </span>
           <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
-            HOW CAN WE
+            CONTACT{" "}
             <br />
-            <span className="text-brand-orange">ASSIST YOU?</span>
+            <span className="text-brand-orange">CENLIX SUPPORT.</span>
           </h1>
           <p className="mt-4 text-brand-gray text-base sm:text-lg font-sans">
             Have questions about subscription plans, order status, or device setup instructions? Contact our customer support team.
@@ -78,9 +78,9 @@ export default function ContactClient() {
                 <span className="text-xs font-condensed font-bold tracking-wider text-brand-orange uppercase block mb-1">
                   DIRECT CONTACT
                 </span>
-                <h3 className="font-display uppercase text-2xl text-brand-black">
+                <h2 className="font-display uppercase text-2xl text-brand-black">
                   CENLIX SUPPORT
-                </h3>
+                </h2>
                 <p className="text-xs text-brand-gray font-sans mt-1">
                   We reply to inquiries in the order received.
                 </p>
@@ -139,9 +139,9 @@ export default function ContactClient() {
               <span className="text-xs font-condensed font-bold tracking-wider text-brand-green uppercase">
                 SETUP ASSISTANCE
               </span>
-              <h4 className="font-display uppercase text-2xl text-white mt-1">
+              <h2 className="font-display uppercase text-2xl text-white mt-1">
                 LOOKING FOR DEVICE SETUP STEPS?
-              </h4>
+              </h2>
               <p className="text-white/70 text-xs sm:text-sm font-sans mt-2">
                 Check our setup guides for Amazon Fire TV, Android TV, Smart TVs, and Apple devices.
               </p>
@@ -162,9 +162,9 @@ export default function ContactClient() {
                   <div className="w-16 h-16 rounded-full bg-brand-green/20 text-brand-black flex items-center justify-center mx-auto mb-6">
                     <CheckCircle2 className="w-8 h-8 text-brand-black" />
                   </div>
-                  <h3 className="font-display uppercase text-3xl sm:text-4xl text-brand-black">
+                  <h2 className="font-display uppercase text-3xl sm:text-4xl text-brand-black">
                     MESSAGE RECEIVED
-                  </h3>
+                  </h2>
                   <p className="mt-3 text-brand-gray text-base max-w-md mx-auto font-sans leading-relaxed">
                     Thank you, <strong className="text-brand-black">{formData.fullName}</strong>. Your inquiry has been received. Our team will review your message and reply to <strong className="text-brand-black">{formData.email}</strong>.
                   </p>
@@ -191,18 +191,19 @@ export default function ContactClient() {
                     <span className="text-xs font-condensed font-bold tracking-wider text-brand-orange uppercase block mb-1">
                       SUPPORT INQUIRY
                     </span>
-                    <h3 className="font-display uppercase text-3xl text-brand-black mb-6">
+                    <h2 className="font-display uppercase text-3xl text-brand-black mb-6">
                       SEND US A MESSAGE
-                    </h3>
+                    </h2>
                   </div>
 
                   {/* Name & Email Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                      <label htmlFor="contact-name" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                         FULL NAME *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         placeholder="John Doe"
                         value={formData.fullName}
@@ -219,10 +220,11 @@ export default function ContactClient() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                      <label htmlFor="contact-email" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                         EMAIL ADDRESS *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         placeholder="john@example.com"
                         value={formData.email}
@@ -242,10 +244,11 @@ export default function ContactClient() {
                   {/* Subject & Device Selector Row */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                      <label htmlFor="contact-topic" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                         INQUIRY TOPIC
                       </label>
                       <select
+                        id="contact-topic"
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
@@ -258,10 +261,11 @@ export default function ContactClient() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                      <label htmlFor="contact-device" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                         PRIMARY DEVICE
                       </label>
                       <select
+                        id="contact-device"
                         value={formData.deviceType}
                         onChange={(e) => setFormData({ ...formData, deviceType: e.target.value })}
                         className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
@@ -278,10 +282,11 @@ export default function ContactClient() {
 
                   {/* Message Field */}
                   <div>
-                    <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                    <label htmlFor="contact-message" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                       DETAILED MESSAGE *
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={5}
                       placeholder="Please describe your question or issue in detail..."
                       value={formData.message}

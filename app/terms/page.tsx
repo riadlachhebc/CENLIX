@@ -1,18 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Terms and Conditions | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/terms",
+  title: "Terms and Conditions | CENLIX",
   description:
     "CENLIX Terms and Conditions. Review our subscription agreement, simultaneous connection rules, and acceptable usage policies.",
-  alternates: {
-    canonical: "https://cenlix.com/terms",
-  },
-};
+});
 
 export default function TermsPage() {
   return (

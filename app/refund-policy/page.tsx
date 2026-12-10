@@ -1,18 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Refund Policy | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/refund-policy",
+  title: "Refund Policy | CENLIX",
   description:
     "CENLIX Refund Policy. Understand our digital subscription activation policy, support-first assistance, and refund eligibility criteria.",
-  alternates: {
-    canonical: "https://cenlix.com/refund-policy",
-  },
-};
+});
 
 export default function RefundPolicyPage() {
   return (

@@ -31,7 +31,7 @@ export default function BlogClient() {
           </span>
           <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
             IPTV GUIDES &
-            <br />
+            {" "}<br />
             <span className="text-brand-orange">STREAMING TUTORIALS</span>
           </h1>
           <p className="mt-4 text-brand-gray text-base sm:text-lg font-sans max-w-xl mx-auto">

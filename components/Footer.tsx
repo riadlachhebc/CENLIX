@@ -15,9 +15,9 @@ export const Footer: React.FC = () => {
             <span className="inline-block px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-condensed font-bold tracking-wider mb-3">
               READY FOR STRAIGHTFORWARD TELEVISION?
             </span>
-            <h3 className="font-display uppercase text-3xl md:text-5xl text-white tracking-wide">
+            <p className="font-display uppercase text-3xl md:text-5xl text-white tracking-wide">
               YOUR ENTERTAINMENT. ONE SUBSCRIPTION.
-            </h3>
+            </p>
             <p className="text-white/60 text-sm md:text-base mt-2 font-sans">
               Choose your plan and explore available live television, sports, and on-demand entertainment on your compatible screens.
             </p>
@@ -50,9 +50,9 @@ export const Footer: React.FC = () => {
 
           {/* Subscription Service Links */}
           <div className="space-y-3">
-            <h4 className="font-condensed font-bold uppercase tracking-wider text-sm text-white/40">
+            <p className="font-condensed font-bold uppercase tracking-wider text-sm text-white/60">
               SUBSCRIPTIONS
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm font-sans">
               <li>
                 <Link href="/pricing" className="text-white/70 hover:text-white transition-colors">
@@ -84,9 +84,9 @@ export const Footer: React.FC = () => {
 
           {/* Resources & Content */}
           <div className="space-y-3">
-            <h4 className="font-condensed font-bold uppercase tracking-wider text-sm text-white/40">
+            <p className="font-condensed font-bold uppercase tracking-wider text-sm text-white/60">
               RESOURCES & GUIDES
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm font-sans">
               <li>
                 <Link href="/blog" className="text-white/70 hover:text-white transition-colors">
@@ -103,20 +103,14 @@ export const Footer: React.FC = () => {
                   Device Setup Guides
                 </Link>
               </li>
-              <li>
-                <span className="inline-flex items-center gap-1.5 text-brand-green text-xs font-mono">
-                  <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
-                  Service Operational
-                </span>
-              </li>
             </ul>
           </div>
 
           {/* Legal & Compliance */}
           <div className="space-y-3">
-            <h4 className="font-condensed font-bold uppercase tracking-wider text-sm text-white/40">
+            <p className="font-condensed font-bold uppercase tracking-wider text-sm text-white/60">
               LEGAL & POLICIES
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm font-sans">
               <li>
                 <Link href="/privacy" className="text-white/70 hover:text-white transition-colors">
@@ -143,7 +137,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Regulatory & Disclaimer Notice */}
-        <div className="py-6 border-b border-white/5 text-xs text-white/40 font-sans leading-relaxed">
+        <div className="py-6 border-b border-white/5 text-xs text-white/60 font-sans leading-relaxed">
           <p>
             <strong>Disclaimer:</strong> CENLIX is an IPTV subscription provider operating in the United States. CENLIX does not own or develop third-party media player applications. All third-party trademarks, product names, and company logos referenced are the property of their respective owners and used solely for compatibility and descriptive purposes. Service availability and broadcast feeds are subject to applicable licensing and distribution agreements.
           </p>

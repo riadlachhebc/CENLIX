@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   CreditCard,
@@ -13,16 +14,12 @@ import {
 } from "lucide-react";
 import WaveMesh from "@/components/WaveMesh";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "How It Works | 3-Step IPTV Subscription Setup | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/how-it-works",
+  title: "How It Works | 3-Step IPTV Subscription Setup | CENLIX",
   description:
     "Get started with CENLIX in 3 simple steps: choose your plan, complete your order, and enter your credentials into your favorite compatible IPTV player.",
-  alternates: {
-    canonical: "https://cenlix.com/how-it-works",
-  },
-};
+});
 
 export default function HowItWorksPage() {
   const steps = [
@@ -53,8 +50,8 @@ export default function HowItWorksPage() {
       ],
       icon: Mail,
       color: "brand-purple",
-      ctaText: "GO TO CHECKOUT",
-      ctaHref: "/checkout",
+      ctaText: "COMPARE PLANS",
+      ctaHref: "/pricing",
     },
     {
       num: "03",
@@ -82,7 +79,7 @@ export default function HowItWorksPage() {
             SUBSCRIPTION ONBOARDING
           </span>
           <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
-            YOUR SUBSCRIPTION.
+            HOW CENLIX WORKS:{" "}
             <br />
             <span className="text-brand-orange">THREE SIMPLE STEPS.</span>
           </h1>

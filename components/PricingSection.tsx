@@ -35,6 +35,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 }) => {
   // Default to 1 Connection (confirmed live base pricing active across all 4 plans)
   const [selectedConnections, setSelectedConnections] = useState<ConnectionCount>(1);
+  // On /pricing the section owns the H1, so plan names are H2s; on the homepage
+  // the section title is an H2, so plan names are H3s.
+  const PlanHeading = isStandalonePage ? "h2" : "h3";
 
   return (
     <section
@@ -60,19 +63,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               </span>
               {isStandalonePage ? (
                 <h1 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
-                  CHOOSE YOUR
+                  IPTV SUBSCRIPTION{" "}
                   <br />
-                  <span className="text-brand-orange">IPTV SUBSCRIPTION PLAN.</span>
+                  <span className="text-brand-orange">PLANS & PRICING.</span>
                 </h1>
               ) : (
                 <h2 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl text-white tracking-tight leading-none">
-                  YOUR ENTERTAINMENT.
+                  YOUR ENTERTAINMENT.{" "}
                   <br />
                   <span className="text-brand-orange">ONE SUBSCRIPTION.</span>
                 </h2>
               )}
               <p className="mt-4 text-white/70 text-sm sm:text-base font-sans max-w-2xl mx-auto leading-relaxed">
-                Choose how many simultaneous connections you need, then pick your subscription duration. Full catalog access included on all plans with instant automated activation.
+                Choose how many simultaneous connections you need, then pick your subscription duration. Every plan includes the same catalog access; only the duration and number of connections change the price.
               </p>
             </div>
 
@@ -138,16 +141,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     {isHero && (
                       <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-orange text-white text-[11px] font-condensed font-bold uppercase tracking-wider shadow-glow flex items-center gap-1.5 whitespace-nowrap z-10">
                         <Star className="w-3 h-3 fill-white" />
-                        <span>MOST POPULAR CHOICE</span>
+                        <span>BEST VALUE</span>
                       </div>
                     )}
 
                     <div>
                       {/* Plan Header */}
                       <div className="text-center mb-4">
-                        <h3 className="font-display uppercase text-2xl sm:text-3xl text-white tracking-wide">
+                        <PlanHeading className="font-display uppercase text-2xl sm:text-3xl text-white tracking-wide">
                           {plan.planName}
-                        </h3>
+                        </PlanHeading>
                         <span className="text-xs font-condensed uppercase tracking-wider text-white/50 block mt-0.5">
                           {selectedConnections}{" "}
                           {selectedConnections === 1 ? "Connection" : "Connections"}
@@ -215,7 +218,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           <button
                             type="button"
                             disabled
-                            className="w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-xs text-white/40 bg-white/5 border border-white/10 cursor-not-allowed select-none"
+                            className="w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-xs text-white/60 bg-white/5 border border-white/10 cursor-not-allowed select-none"
                           >
                             PRICE COMING SOON
                           </button>
@@ -243,7 +246,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                     {/* Bottom Card Note */}
                     <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-sans text-white/50">
                       <Zap className="w-3.5 h-3.5 text-brand-orange shrink-0" />
-                      <span>Instant Setup in ~5 Minutes</span>
+                      <span>Credentials sent by email after order confirmation</span>
                     </div>
                   </div>
                 );
@@ -274,8 +277,8 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                   No Contracts • Cancel Anytime
                 </span>
               </div>
-              <p className="mt-4 text-[11px] text-white/40 font-sans max-w-2xl mx-auto">
-                * All CENLIX subscriptions include personal credentials for use on compatible third-party players (TiviMate, IPTV Smarters, etc.). Billed in USD. Instant automated delivery to your email upon checkout.
+              <p className="mt-4 text-[11px] text-white/60 font-sans max-w-2xl mx-auto">
+                * All CENLIX subscriptions include personal credentials for use on compatible third-party players (TiviMate, IPTV Smarters, etc.). Billed in USD. Credentials are emailed to you after your order is confirmed.
               </p>
             </div>
 

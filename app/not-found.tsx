@@ -24,7 +24,7 @@ export default function NotFound() {
               PAGE NOT FOUND
             </h2>
             <p className="text-white/70 text-sm sm:text-base font-sans max-w-lg mx-auto mb-10 leading-relaxed">
-              The page you are looking for does not exist or may have been relocated. Choose an option below to return to our verified subscription resources.
+              The page you are looking for does not exist or may have been relocated. Choose an option below to find subscription plans, setup guides, and support.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

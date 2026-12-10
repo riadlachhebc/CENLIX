@@ -64,7 +64,7 @@ export const DeviceMockup: React.FC<{ className?: string }> = ({ className = "" 
 
         {/* Compatible player category list */}
         <div className="flex flex-col gap-1.5">
-          <span className="text-[9px] font-condensed font-bold tracking-wider text-white/40 uppercase">
+          <span className="text-[9px] font-condensed font-bold tracking-wider text-white/60 uppercase">
             PLAYBACK CATEGORIES
           </span>
           {[
@@ -80,7 +80,7 @@ export const DeviceMockup: React.FC<{ className?: string }> = ({ className = "" 
                 <div className="w-1.5 h-1.5 rounded-full bg-brand-green" />
                 <div>
                   <div className="font-condensed font-bold text-[11px] text-white">{ch.name}</div>
-                  <div className="text-[9px] text-white/40">{ch.cat}</div>
+                  <div className="text-[9px] text-white/60">{ch.cat}</div>
                 </div>
               </div>
               <span className="text-[9px] font-mono text-brand-orange font-bold">

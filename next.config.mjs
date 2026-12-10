@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
     unoptimized: true,
   },
@@ -20,6 +21,13 @@ const nextConfig = {
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
+          },
+          {
+            // Ignored by browsers over plain HTTP (e.g. localhost); applies once
+            // served over HTTPS. No includeSubDomains/preload until every
+            // subdomain is confirmed to serve HTTPS.
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000",
           },
           {
             key: "Permissions-Policy",

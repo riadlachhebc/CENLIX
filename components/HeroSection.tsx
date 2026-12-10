@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Tv, Film, Clapperboard } from "lucide-react";
@@ -27,7 +25,7 @@ export const HeroSection: React.FC = () => {
         {/* Oversized Anton Condensed Headline */}
         <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.9] tracking-tight text-brand-black max-w-5xl">
           PREMIUM IPTV
-          <br />
+          {" "}<br />
           <span className="text-brand-orange">SUBSCRIPTIONS USA</span>
         </h1>
 

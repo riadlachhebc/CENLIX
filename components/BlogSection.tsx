@@ -18,7 +18,7 @@ export const BlogSection: React.FC = () => {
             </span>
             <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
               IPTV INSIGHTS &
-              <br />
+              {" "}<br />
               <span className="text-brand-orange">SETUP GUIDES.</span>
             </h2>
           </div>

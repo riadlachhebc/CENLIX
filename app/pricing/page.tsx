@@ -1,31 +1,31 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { Check, ShieldCheck, ArrowRight, Tv, Film, Clapperboard } from "lucide-react";
 import PricingSection from "@/components/PricingSection";
 import FaqSection from "@/components/FaqSection";
 import { allCategorizedFaqs } from "@/lib/faqData";
-import { SERVICE_CATALOG } from "@/lib/pricingData";
+import { SERVICE_CATALOG, DURATION_OPTIONS } from "@/lib/pricingData";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Buy IPTV Subscription Plans | CENLIX Pricing",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/pricing",
+  title: "IPTV Subscription Plans & Pricing — From $14.99 | CENLIX",
   description:
-    "Choose flexible IPTV subscription plans from $14.99/mo. 1 to 4 connections, 27,000+ live channels, and instant setup on your compatible devices.",
-  alternates: {
-    canonical: "https://cenlix.com/pricing",
-  },
-};
+    "Compare CENLIX IPTV subscription plans: 1, 3, 6 or 12 months from $14.99, with 1 to 4 simultaneous connections. See what's included before you buy.",
+});
 
 export default function PricingPage() {
+  // Offers are generated from the same data the plan cards render, so the
+  // structured data always matches the visible 1-connection prices.
+  // NOTE: "InStock" is only accurate once checkout can take real payments.
   const pricingJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": "https://cenlix.com/pricing#product",
+    "@id": `${SITE_URL}/pricing#product`,
     name: "CENLIX IPTV Subscription",
     description:
-      "Flexible IPTV subscription for United States customers with access to 27,000+ live channels, 150,000+ movies, and 50,000+ TV series.",
+      "IPTV subscription for United States customers with access to 27,000+ live channels, 150,000+ movies, and 50,000+ TV series. Available in 1, 3, 6 and 12 month durations with 1 to 4 simultaneous connections.",
     brand: {
       "@type": "Brand",
       name: "CENLIX",
@@ -33,43 +33,17 @@ export default function PricingPage() {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "USD",
-      lowPrice: "14.99",
-      highPrice: "68.99",
-      offerCount: "4",
-      offers: [
-        {
-          "@type": "Offer",
-          name: "1 Month IPTV Subscription (1 Connection)",
-          price: "14.99",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: "https://cenlix.com/pricing",
-        },
-        {
-          "@type": "Offer",
-          name: "3 Months IPTV Subscription (1 Connection)",
-          price: "33.99",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: "https://cenlix.com/pricing",
-        },
-        {
-          "@type": "Offer",
-          name: "6 Months IPTV Subscription (1 Connection)",
-          price: "51.99",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: "https://cenlix.com/pricing",
-        },
-        {
-          "@type": "Offer",
-          name: "12 Months IPTV Subscription (1 Connection)",
-          price: "68.99",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: "https://cenlix.com/pricing",
-        },
-      ],
+      lowPrice: Math.min(...DURATION_OPTIONS.map((p) => p.basePrice)),
+      highPrice: Math.max(...DURATION_OPTIONS.map((p) => p.basePrice)),
+      offerCount: DURATION_OPTIONS.length,
+      offers: DURATION_OPTIONS.map((plan) => ({
+        "@type": "Offer",
+        name: `${plan.months} ${plan.months === 1 ? "Month" : "Months"} IPTV Subscription (1 Connection)`,
+        price: plan.basePrice,
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/pricing#plans`,
+      })),
     },
   };
   const comparisonMatrix = [
@@ -143,7 +117,7 @@ export default function PricingPage() {
             SUBSCRIPTION MATRIX
           </h2>
           <p className="mt-4 text-brand-gray text-base font-sans">
-            Review the verified catalog numbers and service features across all subscription durations.
+            Review the catalog and service features included with every subscription duration.
           </p>
         </div>
 
@@ -156,7 +130,7 @@ export default function PricingPage() {
                   <th className="py-5 px-4 font-bold text-center">1 MONTH</th>
                   <th className="py-5 px-4 font-bold text-center">3 MONTHS</th>
                   <th className="py-5 px-4 font-bold text-center">
-                    6 MONTHS (POPULAR)
+                    6 MONTHS
                   </th>
                   <th className="py-5 px-4 font-bold text-center bg-brand-orange/10 text-brand-orange">
                     12 MONTHS (BEST VALUE)

@@ -39,16 +39,6 @@ export const metadata: Metadata = {
   },
   description:
     "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
-  keywords: [
-    "CENLIX",
-    "IPTV subscription",
-    "US IPTV service",
-    "live television subscription",
-    "sports programming",
-    "on-demand IPTV",
-    "compatible IPTV plans",
-    "Firestick IPTV",
-  ],
   authors: [{ name: "CENLIX", url: "https://cenlix.com" }],
   creator: "CENLIX",
   publisher: "CENLIX",
@@ -59,13 +49,9 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  alternates: {
-    canonical: "https://cenlix.com",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://cenlix.com",
     title: "CENLIX | Premium IPTV Subscription Service (USA)",
     description:
       "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
@@ -142,7 +128,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable}`}>
+    <html lang="en-US" className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable}`}>
       <head>
         <script
           type="application/ld+json"

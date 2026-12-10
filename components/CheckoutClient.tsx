@@ -304,10 +304,11 @@ function CheckoutContent() {
 
                 {/* Full Name */}
                 <div>
-                  <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                  <label htmlFor="checkout-name" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                     FULL NAME *
                   </label>
                   <input
+                    id="checkout-name"
                     type="text"
                     placeholder="Jane Smith"
                     value={formData.fullName}
@@ -325,10 +326,11 @@ function CheckoutContent() {
 
                 {/* Email Address */}
                 <div>
-                  <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                  <label htmlFor="checkout-email" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                     EMAIL ADDRESS (FOR ACTIVATION CREDENTIALS) *
                   </label>
                   <input
+                    id="checkout-email"
                     type="email"
                     placeholder="jane@example.com"
                     value={formData.email}
@@ -347,10 +349,11 @@ function CheckoutContent() {
                 {/* Device & Player Selector */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                    <label htmlFor="checkout-device" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                       PRIMARY PLAYBACK DEVICE
                     </label>
                     <select
+                      id="checkout-device"
                       value={formData.device}
                       onChange={(e) => setFormData({ ...formData, device: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"
@@ -365,10 +368,11 @@ function CheckoutContent() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
+                    <label htmlFor="checkout-player" className="block text-xs font-condensed font-bold tracking-wider text-brand-black uppercase mb-1.5">
                       PREFERRED PLAYBACK APP
                     </label>
                     <select
+                      id="checkout-player"
                       value={formData.playerApp}
                       onChange={(e) => setFormData({ ...formData, playerApp: e.target.value })}
                       className="w-full px-4 py-3 rounded-2xl bg-brand-bg border border-brand-black/10 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-orange"

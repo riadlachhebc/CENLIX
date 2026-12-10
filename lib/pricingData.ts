@@ -104,7 +104,7 @@ export const DURATION_OPTIONS: DurationOption[] = [
     fullLabel: "3 MONTHS — $33.99",
     termSuffix: "/ 3 mo",
     monthlyEquivalent: "Equivalent to $11.33/mo",
-    savingsBadge: "Save 25%",
+    savingsBadge: "Save 24%",
     badge: "QUARTERLY",
     features: [
       "27,000+ Live Channels in HD & FHD",
@@ -128,7 +128,6 @@ export const DURATION_OPTIONS: DurationOption[] = [
     termSuffix: "/ 6 mo",
     monthlyEquivalent: "Equivalent to $8.67/mo",
     savingsBadge: "Save 42%",
-    badge: "POPULAR",
     features: [
       "27,000+ Live Channels in HD & FHD",
       "150,000+ Movies & 50,000+ TV Series",
@@ -184,7 +183,7 @@ export const CONNECTION_OPTIONS: ConnectionOption[] = [
   {
     count: 2,
     label: "2 Connections",
-    badge: "Popular",
+    badge: "Duo",
     description: "Stream on 2 devices at the same time",
   },
   {

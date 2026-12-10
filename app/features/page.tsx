@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   Tv,
@@ -17,16 +18,12 @@ import WaveMesh from "@/components/WaveMesh";
 import EntertainmentScreenMockup from "@/components/EntertainmentScreenMockup";
 import { SERVICE_CATALOG } from "@/lib/pricingData";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "IPTV Channels & Features | What's Included | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/features",
+  title: "IPTV Channels & Features | What's Included | CENLIX",
   description:
     "Explore what is included in your CENLIX subscription: 27,000+ live channels, 150,000+ movies, 50,000+ series, and full Electronic Program Guide (EPG).",
-  alternates: {
-    canonical: "https://cenlix.com/features",
-  },
-};
+});
 
 export default function FeaturesPage() {
   const deepFeatures = [
@@ -93,9 +90,9 @@ export default function FeaturesPage() {
             SUBSCRIPTION CAPABILITIES
           </span>
           <h1 className="font-display uppercase text-5xl sm:text-7xl md:text-8xl text-brand-black tracking-tight leading-none">
-            WHAT IS INCLUDED IN
+            WHAT&apos;S INCLUDED IN{" "}
             <br />
-            <span className="text-brand-orange">YOUR SUBSCRIPTION.</span>
+            <span className="text-brand-orange">YOUR CENLIX SUBSCRIPTION.</span>
           </h1>
           <p className="mt-6 text-brand-gray text-base sm:text-xl font-sans max-w-2xl mx-auto leading-relaxed">
             Discover the {SERVICE_CATALOG.liveChannels} live channels, {SERVICE_CATALOG.movies} movies, and {SERVICE_CATALOG.series} TV series provided with your CENLIX IPTV subscription.
@@ -188,27 +185,27 @@ export default function FeaturesPage() {
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Catalog Breadth</td>
                   <td className="py-4 px-4 text-brand-green font-bold">27K+ Live TV • 150K+ Movies • 50K+ Series</td>
-                  <td className="py-4 px-4 text-white/40">Limited bundle packages</td>
+                  <td className="py-4 px-4 text-white/60">Limited bundle packages</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Hardware Requirement</td>
                   <td className="py-4 px-4 text-brand-green font-bold">Your Existing Streaming Devices</td>
-                  <td className="py-4 px-4 text-white/40">Proprietary Leased Set-Top Box</td>
+                  <td className="py-4 px-4 text-white/60">Proprietary Leased Set-Top Box</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Contract Commitment</td>
                   <td className="py-4 px-4 text-brand-green font-bold">1, 3, 6, or 12 Month Term Choice</td>
-                  <td className="py-4 px-4 text-white/40">12 - 24 Month Rigid Agreements</td>
+                  <td className="py-4 px-4 text-white/60">12 - 24 Month Rigid Agreements</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Simultaneous Connections</td>
                   <td className="py-4 px-4 text-brand-green font-bold">1 to 4 Configurable Connections</td>
-                  <td className="py-4 px-4 text-white/40">Extra box fees per TV ($10-25/mo)</td>
+                  <td className="py-4 px-4 text-white/60">Extra box fees per TV ($10-25/mo)</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Electronic Program Guide (EPG)</td>
                   <td className="py-4 px-4 text-brand-green font-bold">Included in Every Plan</td>
-                  <td className="py-4 px-4 text-white/40">Often Requires Extra Guide Fee</td>
+                  <td className="py-4 px-4 text-white/60">Often Requires Extra Guide Fee</td>
                 </tr>
               </tbody>
             </table>

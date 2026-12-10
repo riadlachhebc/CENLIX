@@ -23,7 +23,7 @@ export const FeatureGrid: React.FC = () => {
             </span>
             <h2 className="font-display uppercase text-4xl sm:text-6xl text-brand-black tracking-tight leading-none">
               MORE ENTERTAINMENT.
-              <br />
+              {" "}<br />
               <span className="text-brand-orange">LESS COMPLICATION.</span>
             </h2>
           </div>
@@ -62,6 +62,7 @@ export const FeatureGrid: React.FC = () => {
               </div>
               <Link
                 href="/pricing"
+                aria-label="View subscription plans for live TV"
                 className="w-10 h-10 rounded-full bg-brand-black text-white flex items-center justify-center group-hover:bg-brand-orange transition-colors"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -96,6 +97,7 @@ export const FeatureGrid: React.FC = () => {
               </span>
               <Link
                 href="/pricing"
+                aria-label="View subscription plans for on-demand content"
                 className="w-10 h-10 rounded-full bg-brand-black text-white flex items-center justify-center group-hover:bg-brand-purple transition-colors"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -130,6 +132,7 @@ export const FeatureGrid: React.FC = () => {
               </span>
               <Link
                 href="/pricing"
+                aria-label="View subscription plans"
                 className="w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center group-hover:bg-brand-green group-hover:text-black transition-colors"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -164,6 +167,7 @@ export const FeatureGrid: React.FC = () => {
               </span>
               <Link
                 href="/devices"
+                aria-label="See compatible devices"
                 className="w-10 h-10 rounded-full bg-brand-black text-white flex items-center justify-center group-hover:bg-brand-orange transition-colors"
               >
                 <ArrowRight className="w-4 h-4" />
@@ -194,6 +198,7 @@ export const FeatureGrid: React.FC = () => {
               </span>
               <Link
                 href="/how-it-works"
+                aria-label="See how activation works"
                 className="w-10 h-10 rounded-full bg-brand-black text-white flex items-center justify-center group-hover:bg-brand-purple transition-colors"
               >
                 <ArrowRight className="w-4 h-4" />

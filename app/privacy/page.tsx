@@ -1,18 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ShieldCheck, Lock, Eye, FileText, ArrowLeft } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Privacy Policy | CENLIX",
-  },
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
+  title: "Privacy Policy | CENLIX",
   description:
     "CENLIX Privacy Policy. Learn how we safeguard your account information, respect CCPA rights, and uphold data privacy for US subscribers.",
-  alternates: {
-    canonical: "https://cenlix.com/privacy",
-  },
-};
+});
 
 export default function PrivacyPage() {
   return (
