@@ -35,7 +35,7 @@ export const DeviceSection: React.FC = () => {
       desc: "Compatible Samsung Tizen and LG webOS Smart TVs can access the service through supported third-party player apps available in TV app stores.",
       icon: Tv,
       badge: "LIVING ROOM SCREEN",
-      playbackApps: ["IBO Player", "Smart IPTV", "Nanomid Player"],
+      playbackApps: ["IBO Player Pro", "Other players in your TV's app store"],
     },
     {
       name: "APPLE DEVICES",

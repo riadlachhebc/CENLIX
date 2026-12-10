@@ -803,3 +803,35 @@ Uncommitted working-tree changes on `seo-optimization`. Verified with `next buil
 - Unverified catalog and feature claims, unchanged from C4/H4: "All Major Live Sports & PPV Events", "Dedicated US Stream Routing", "Priority Assistance", catalog sizes. The buyer's checklist warns readers about vague claims, so these should be documented or removed before launch.
 - The Samsung/LG player list (IBO Player, Smart IPTV, Nanomid) still needs checking against the current TV app stores.
 - Phase 0 gates: working checkout and fulfilment, contact form backend, policies rewritten (including auto-renewal), About page, real logo and OG image, deployment, Search Console.
+
+---
+
+## Appendix E — Phase 3 implementation log (December 10, 2026)
+
+**Business facts confirmed by the owner** (added to `lib/businessFacts.ts`):
+- When more screens play than the plan allows, the **oldest stream stops**.
+- Customers can **add connections mid-plan through support**, paying the difference.
+- The IPTV vs cable guide **names no cable providers**.
+
+**New content**
+
+| Page | Words | Notes |
+|---|---|---|
+| `/tools/iptv-speed-calculator` (linkable free resource) | ≈350 + tool | Screens per quality → recommended Mbps (FCC figures), optional 25% margin (labelled as our rule of thumb), measured-speed check, connection count and price. Linked from the footer on every page. |
+| `/blog/simultaneous-connections-explained` (#8) | ≈750 | Definition, over-limit behaviour, household examples, 1-month price per connection (generated from `pricingData`), mid-plan upgrades. |
+| `/blog/iptv-troubleshooting` (#5) | ≈850 | Quick fixes, a 9-row symptom → cause → fix table, clearing cache per platform, what to send support. Linked from the footer. |
+| `/blog/iptv-on-samsung-lg-smart-tv` (#7) | ≈850 | General device-ID activation flow. App availability is deliberately hedged and no activation-portal URLs are given, because public sources disagree on store availability and official domains. |
+| `/blog/iptv-vs-cable` (#6) | ≈880 | Delivery, pricing model (cites the FCC all-in pricing rule), comparison table, where IPTV wins, **where cable still wins**, and how to switch. No provider names or price figures. |
+
+**Corrections:** the Devices page and homepage no longer recommend "Smart IPTV" and "Nanomid Player" for Samsung/LG. Several sources report Smart IPTV was removed from the Samsung store, and Nanomid couldn't be verified. The Samsung/LG steps now describe the activation fee and device-ID flow accurately.
+
+**Linking:** the new pages are linked from `/pricing` (connections guide, calculator), `/devices` (Samsung/LG guide, calculator, troubleshooting), `/features` (cable guide), the FAQ (connections, troubleshooting, calculator, plus a new "add connections mid-plan" question) and the existing guides. The footer links the calculator and troubleshooting guide.
+
+**Verification** (clean local production build): 35 static routes, 27 crawled pages, 0 broken links, 1 H1 per page, titles ≤ 62 characters, descriptions 138–159 characters. Lighthouse mobile: calculator 95 / 96 / 100 / 100 (CLS 0); IPTV vs cable 90 / 96 / 100 / 100. The only contrast failures are the existing brand orange. The calculator was tested interactively: 2 × Full HD + 1 × 4K = 41 Mbps, or 52 with the margin, so 3 connections from $34.99.
+
+### Off-site Phase 3 tasks (owner; need the live site)
+These can't be done in the codebase, and none should start before the Phase 0 gates are closed:
+1. **Search Console (monthly):** indexed vs submitted pages; branded impressions and CTR; queries per page (watch `/pricing` vs the connections guide, and the speed guide vs the calculator, for cannibalization); Core Web Vitals field data once available; refresh any page with impressions but CTR under about 2%.
+2. **Outreach for genuine mentions:** share the speed calculator and troubleshooting guide where they answer real questions in cord-cutting and device communities. Follow each community's self-promotion rules, disclose that you're CENLIX, and never use paid links, parasite placements or fake reviews.
+3. **Content QA:** test the Samsung/LG and Fire TV guides on real devices, add screenshots and a "tested on" note, and name the author.
+4. **P3 content** (#9 Apple TV/iPhone, #10 IPTV vs live-TV streaming services) once P1/P2 pages show impressions. #10 needs official, dated prices and legal review.

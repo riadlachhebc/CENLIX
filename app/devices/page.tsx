@@ -63,14 +63,18 @@ export default function DevicesPage() {
       name: "SAMSUNG & LG SMART TVS",
       category: "Tizen OS & webOS Displays",
       icon: Tv,
-      compatibleApps: "IBO Player, Smart IPTV, Nanomid Player",
+      compatibleApps: "IBO Player Pro and other IPTV players in your TV's app store (availability varies by model and year)",
       theme: "purple" as const,
+      guide: {
+        href: "/blog/iptv-on-samsung-lg-smart-tv",
+        label: "Full Samsung & LG setup guide",
+      },
       steps: [
-        "Open the Samsung App Hub or LG Content Store on your television.",
-        "Search for and install a supported player app such as IBO Player.",
-        "Note the Device ID and Device Key displayed on your TV screen.",
-        "Upload your CENLIX M3U playlist URL via the app's online management portal.",
-        "Reload the app on your television to access your subscription feeds.",
+        "Open Apps on your Samsung TV, or the LG Content Store (Apps on newer models) on your LG TV.",
+        "Search for and install an IPTV player such as IBO Player Pro. Many TV players charge a small one-time activation fee to their developer after a trial.",
+        "Note the device ID (often labelled MAC address) and any device key shown on your TV screen.",
+        "On a phone or computer, go to the playlist address shown in the app and add your CENLIX playlist using that device ID.",
+        "Restart the app on your TV to load your channels and program guide.",
       ],
       features: ["No additional cables or dongles", "Television remote control support", "Direct TV screen playback"],
     },
@@ -153,7 +157,7 @@ export default function DevicesPage() {
             {[
               "**A player app.** CENLIX is a subscription, not an app: you add your login to a third-party IPTV player on each device.",
               "**Your login type.** You'll receive an Xtream Codes login and an M3U playlist URL. [Which one should you use?](/blog/m3u-vs-xtream-codes)",
-              "**Enough bandwidth.** Every screen playing at once needs its own share of your connection. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
+              "**Enough bandwidth.** Every screen playing at once needs its own share of your connection. [Work it out with the speed calculator](/tools/iptv-speed-calculator).",
             ].map((text) => (
               <li
                 key={text}
@@ -242,7 +246,11 @@ export default function DevicesPage() {
               NEED HELP CONFIGURING YOUR DEVICE?
             </h2>
             <p className="text-white/60 text-sm sm:text-base font-sans mt-2 max-w-xl">
-              Our customer support team is available to assist with player app recommendations and entering your subscription credentials.
+              Our customer support team is available to assist with player app recommendations and entering your subscription credentials. Many problems can be fixed in minutes with our{" "}
+              <Link href="/blog/iptv-troubleshooting" className="text-white underline underline-offset-2 hover:text-brand-green">
+                IPTV troubleshooting guide
+              </Link>
+              .
             </p>
           </div>
           <Link

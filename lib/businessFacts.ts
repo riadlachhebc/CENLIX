@@ -22,6 +22,13 @@ export const BUSINESS = {
    */
   whatsappUrl: "",
 
+  connections: {
+    /** What happens when more screens play than the plan allows. */
+    overLimitBehavior: "oldest-stream-stops" as const,
+    /** Customers can add connections mid-plan by contacting support and paying the difference. */
+    upgradeMidPlan: "via-support" as const,
+  },
+
   /** Written in sentence case so they read correctly mid-sentence. */
   paymentMethods: [
     "credit and debit cards",

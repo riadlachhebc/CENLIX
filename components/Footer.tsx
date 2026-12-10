@@ -103,6 +103,16 @@ export const Footer: React.FC = () => {
                   Device Setup Guides
                 </Link>
               </li>
+              <li>
+                <Link href="/tools/iptv-speed-calculator" className="text-white/70 hover:text-white transition-colors">
+                  IPTV Speed Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog/iptv-troubleshooting" className="text-white/70 hover:text-white transition-colors">
+                  Troubleshooting Guide
+                </Link>
+              </li>
             </ul>
           </div>
 

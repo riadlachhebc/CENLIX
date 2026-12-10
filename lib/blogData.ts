@@ -100,7 +100,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "5. CHOOSE THE RIGHT NUMBER OF CONNECTIONS",
           body: [
             "A connection is one stream playing at a time. You can usually install your player on as many devices as you like; the connection count limits how many play at once.",
-            "Count the screens that are likely to be in use at the same moment, not the devices you own. A household with a living-room TV and a bedroom TV that are often on together needs 2 connections, even if there are also phones and a tablet that are only used occasionally.",
+            "Count the screens that are likely to be in use at the same moment, not the devices you own. A household with a living-room TV and a bedroom TV that are often on together needs 2 connections, even if there are also phones and a tablet that are only used occasionally. [Simultaneous connections explained](/blog/simultaneous-connections-explained).",
           ],
         },
         {
@@ -111,7 +111,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           list: [
             "Device and app: [compatible devices and setup steps](/devices).",
             "Login type: [M3U vs Xtream Codes, and which to use](/blog/m3u-vs-xtream-codes).",
-            "Bandwidth: [IPTV internet speed requirements](/blog/iptv-internet-speed-requirements).",
+            "Bandwidth: [IPTV internet speed requirements](/blog/iptv-internet-speed-requirements), or try the [IPTV speed calculator](/tools/iptv-speed-calculator).",
           ],
         },
         {
@@ -276,14 +276,14 @@ const posts: Omit<BlogPost, "readTime">[] = [
               ["Login failed or invalid credentials", "A typo in the server address, username or password", "Re-enter the details exactly, including http:// and the port. Check capital letters and remove spaces at the end."],
               ["Buffering or freezing", "Weak Wi-Fi, a busy network or not enough bandwidth", "Restart the Fire TV and router, move to 5GHz Wi-Fi or a wired Ethernet adapter, and [check your internet speed](/blog/iptv-internet-speed-requirements)."],
               ["Program guide is empty", "The EPG hasn't downloaded yet", "Wait a few minutes, then refresh the EPG from the player's settings."],
-              ["A stream stops when someone else starts watching", "More screens are playing than your plan allows", "Stop playback on another device, or [add connections](/pricing#price-grid)."],
+              ["A stream stops when someone else starts watching", "More screens are playing than your plan allows", "When you go over your connection count, the oldest stream stops. Close a player nobody is watching, or [add connections](/blog/simultaneous-connections-explained)."],
               ["Downloader isn't listed under Install unknown apps", "Downloader hasn't been opened yet, or a Fire OS glitch", "Open Downloader once, then check again. Restarting the Fire TV can also help."],
             ],
           },
         },
       ],
       conclusion:
-        "Once your player is installed and your login is added, CENLIX works like any other channel lineup on your Fire TV remote. If you get stuck, [contact support](/contact) with your Fire TV model, your player app and what you see on screen. Don't have a login yet? [Request a free trial](" +
+        "Once your player is installed and your login is added, CENLIX works like any other channel lineup on your Fire TV remote. If you get stuck, see the [IPTV troubleshooting guide](/blog/iptv-troubleshooting) or [contact support](/contact) with your Fire TV model, your player app and what you see on screen. Don't have a login yet? [Request a free trial](" +
         trialRequestHref() +
         ") or [choose a plan](/pricing).",
     },
@@ -433,7 +433,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "ADDING IT UP FOR SEVERAL SCREENS",
           body: [
-            "Each simultaneous connection is a separate stream, so the speeds add up. This table uses the upper end of the FCC guidelines as a planning figure:",
+            "Each simultaneous connection is a separate stream, so the speeds add up. This table uses the upper end of the FCC guidelines as a planning figure. For your exact mix of screens, use the [IPTV speed calculator](/tools/iptv-speed-calculator).",
           ],
           table: {
             caption: "Planning figures for simultaneous streams",
@@ -475,8 +475,8 @@ const posts: Omit<BlogPost, "readTime">[] = [
           ],
           list: [
             "**One channel buffers, others don't:** the problem is likely with that channel. [Contact support](/contact) with the channel name and the time.",
-            "**A stream stops when someone else starts watching:** you may be over your connection count. [Compare connection prices](/pricing#price-grid).",
-            "**Everything buffers on one device only:** restart the device and the player app, and clear the app's cache if it offers that option.",
+            "**A stream stops when someone else starts watching:** you're probably over your connection count, which stops the oldest stream. [Simultaneous connections explained](/blog/simultaneous-connections-explained).",
+            "**Everything buffers on one device only:** restart the device and the player app, and clear the app's cache if it offers that option. See the [IPTV troubleshooting guide](/blog/iptv-troubleshooting).",
           ],
         },
       ],
@@ -488,6 +488,347 @@ const posts: Omit<BlogPost, "readTime">[] = [
     sources: [
       { label: "Netflix Help Center: Internet connection speed recommendations", url: "https://help.netflix.com/en/node/306" },
       { label: "FCC: Broadband Speed Guide", url: "https://www.fcc.gov/consumers/guides/broadband-speed-guide" },
+    ],
+  },
+  {
+    slug: "simultaneous-connections-explained",
+    metaTitle: "IPTV Simultaneous Connections Explained: How Many? | CENLIX",
+    metaDescription:
+      "What a simultaneous connection is in IPTV, how many your household needs, what happens if you go over, and how to add more connections to a CENLIX plan.",
+    title: "WHAT ARE SIMULTANEOUS CONNECTIONS IN IPTV? HOW MANY DO YOU NEED?",
+    excerpt:
+      "A connection is one stream playing at a time, not one device. Here's how to count what your household needs, what happens when you go over, and how to change your plan.",
+    category: "SUBSCRIPTIONS",
+    publishedAt: "December 10, 2026",
+    updatedAt: "December 10, 2026",
+    publishedAtISO: "2026-12-10T00:00:00Z",
+    updatedAtISO: "2026-12-10T00:00:00Z",
+    theme: "orange",
+    content: {
+      intro:
+        "Choosing the number of connections is the one decision that changes the price of a CENLIX plan more than its length. Pick too few and streams cut out when the family is watching; pick too many and you pay for screens you never use. This guide explains how connections work and how to count the right number.",
+      sections: [
+        {
+          heading: "WHAT A CONNECTION IS",
+          body: [
+            "A simultaneous connection is **one stream playing at the same time**. It isn't a device limit. You can install your player app and add your CENLIX login on as many TVs, phones and tablets as you like. The connection count only limits how many of them can play at once.",
+            "A paused or closed player doesn't use a connection. A player left running on a channel in an empty room does, so close the app when nobody is watching.",
+          ],
+        },
+        {
+          heading: "WHAT HAPPENS IF YOU GO OVER",
+          body: [
+            "If more screens start playing than your plan allows, the newest stream plays and the **oldest stream stops**. So if you have 2 connections and a third TV starts a channel, whichever of the first two started earliest will cut out.",
+            "If streams keep stopping for no obvious reason, check that a TV or phone hasn't been left playing in another room. If nobody else in your home is watching, someone outside it may be using your login. [Contact support](/contact) and keep your login private, as explained in [M3U vs Xtream Codes](/blog/m3u-vs-xtream-codes).",
+          ],
+        },
+        {
+          heading: "HOW MANY DO YOU NEED?",
+          body: [
+            "Count the screens that are likely to be playing **at the same moment** during your busiest time of day, usually the evening. Ignore devices that are only used now and then, unless they're used at the same time as the others.",
+          ],
+          table: {
+            caption: "Example households and connection counts",
+            headers: ["Household", "Busiest moment", "Connections"],
+            rows: [
+              ["One person", "One TV or one phone at a time", "1"],
+              ["Couple with one TV", "Living-room TV, plus occasional phone viewing while the TV is on", "1 or 2"],
+              ["Family of three", "Living-room TV and a bedroom TV in the evening; phones used at other times", "2"],
+              ["Family of four with teenagers", "Two TVs and one or two phones or tablets in the evening", "3 or 4"],
+            ],
+          },
+        },
+        {
+          heading: "WHAT EACH CONNECTION COUNT COSTS",
+          body: [
+            "Here are the 1-month prices for each connection count. Longer plans cost less per month; [see every price](/pricing#price-grid).",
+          ],
+          table: {
+            caption: "CENLIX 1-month price by number of connections",
+            headers: ["Connections", "1-month price", "Price per connection"],
+            rows: ([1, 2, 3, 4] as const).map((n) => {
+              const p = getSubscriptionPrice(1, n);
+              return [
+                `${n}`,
+                p.priceFormatted,
+                p.price ? `$${(p.price / n).toFixed(2)}` : "—",
+              ];
+            }),
+          },
+        },
+        {
+          heading: "BANDWIDTH ADDS UP TOO",
+          body: [
+            "Every connection is a separate stream, so your internet connection must carry all of them at once. Two Full HD streams need roughly twice the bandwidth of one. Use the [IPTV speed calculator](/tools/iptv-speed-calculator) to check your home can handle the number of connections you're considering.",
+          ],
+        },
+        {
+          heading: "CHANGING YOUR CONNECTION COUNT",
+          body: [
+            "You don't have to get it right first time. If you need more connections partway through a plan, [contact support](/contact) and we'll upgrade your plan; you pay the difference.",
+          ],
+          callout: {
+            type: "tip",
+            text: `Not sure how many you need? During the [${trial}](${trialRequestHref()}), try playing on all the screens you'd normally use at once.`,
+          },
+        },
+      ],
+      conclusion:
+        "Count the screens playing at your busiest moment, not the devices you own; close players nobody is watching; and check your bandwidth covers every stream. When you know your number, [compare plans by connections](/pricing#price-grid).",
+    },
+  },
+  {
+    slug: "iptv-troubleshooting",
+    metaTitle: "IPTV Buffering & Freezing: Troubleshooting Guide | CENLIX",
+    metaDescription:
+      "Fix IPTV buffering, freezing, login errors, a missing program guide and audio problems with a step-by-step checklist for Fire TV, Android TV and smart TVs.",
+    title: "IPTV BUFFERING, FREEZING AND LOGIN ERRORS: TROUBLESHOOTING GUIDE",
+    excerpt:
+      "A symptom-by-symptom checklist for the most common IPTV problems, from buffering and black screens to login errors and an empty program guide, plus what to send support if you're still stuck.",
+    category: "STREAMING TIPS",
+    publishedAt: "December 10, 2026",
+    updatedAt: "December 10, 2026",
+    publishedAtISO: "2026-12-10T00:00:00Z",
+    updatedAtISO: "2026-12-10T00:00:00Z",
+    theme: "purple",
+    content: {
+      intro:
+        "Most IPTV problems come down to four things: the home network, the player app, the login details or the number of screens playing. Work through this guide in order. Start with the quick fixes, then find your symptom in the table.",
+      sections: [
+        {
+          heading: "START WITH THE QUICK FIXES",
+          body: ["These solve a surprising number of problems. Try them before anything else:"],
+          steps: [
+            "Close the player app completely and open it again.",
+            "Restart your streaming device. On a smart TV, turn it off at the wall for a minute so it fully restarts.",
+            "Restart your router and wait until the internet light is steady.",
+            "In your player's settings, refresh or reload your playlist and the program guide (EPG).",
+            "Check that no other screen in your home is playing, in case you're over your connection count.",
+          ],
+        },
+        {
+          heading: "FIND YOUR SYMPTOM",
+          body: [],
+          table: {
+            caption: "IPTV symptoms, likely causes and fixes",
+            headers: ["Symptom", "Likely cause", "What to try"],
+            rows: [
+              ["Every channel buffers", "Not enough bandwidth, weak Wi-Fi or a busy network", "Run a speed test on the device, move to 5GHz Wi-Fi or Ethernet, and pause big downloads. Check your needs with the [speed calculator](/tools/iptv-speed-calculator)."],
+              ["One channel buffers or won't play", "A problem with that channel", "Try it again in a few minutes. If it still fails, [contact support](/contact) with the channel name and time."],
+              ["Stream stops when someone else starts watching", "You're over your connection count, so the oldest stream stops", "Close players nobody is watching, or [add connections](/blog/simultaneous-connections-explained)."],
+              ["\"Login failed\" or \"invalid credentials\"", "A typo in the server address, username or password", "Re-enter the details exactly as in your email, including http:// and the port number. Check capital letters and spaces."],
+              ["Black screen with sound, or sound with no picture", "The player's video decoder settings", "In the player's settings, switch between hardware and software decoding, or try a different built-in player."],
+              ["Audio out of sync", "Decoder or device audio settings", "Change the player's decoder setting, and on a soundbar or receiver, check for an audio delay setting."],
+              ["Program guide empty", "The EPG hasn't loaded", "Wait a few minutes after logging in, then refresh the EPG. On an M3U setup, [try an Xtream Codes login](/blog/m3u-vs-xtream-codes)."],
+              ["Guide shows the wrong times", "Time zone or EPG offset", "Check the device's time zone, then the player's EPG time shift setting."],
+              ["App crashes or freezes", "Out-of-date app or full storage", "Update the player app, clear its cache, and free up storage on the device."],
+            ],
+          },
+        },
+        {
+          heading: "CLEARING AN APP'S CACHE",
+          body: ["A full cache can make a player slow or unstable. Clearing it doesn't remove your login on most players, but have your details handy just in case."],
+          list: [
+            "**Fire TV:** Settings > Applications > Manage Installed Applications > your player > Clear cache.",
+            "**Android TV and Google TV:** Settings > Apps > your player > Clear cache.",
+            "**Samsung and LG TVs:** most TV apps don't have a clear-cache option. Fully restart the TV, or delete and reinstall the app, then add your login again.",
+          ],
+        },
+        {
+          heading: "FIXING BUFFERING FOR GOOD",
+          body: [
+            "If buffering keeps coming back in the evenings, the network is the usual cause. A wired Ethernet connection is the most reliable fix; 5GHz Wi-Fi with the router in the open is the next best. Read [IPTV internet speed requirements](/blog/iptv-internet-speed-requirements) and [how to improve your home Wi-Fi](/blog/improving-home-internet-connection-for-streaming) for the details.",
+          ],
+        },
+        {
+          heading: "WHEN TO CONTACT SUPPORT",
+          body: [
+            "If the quick fixes and the table don't help, [contact support](/contact). Including these details lets us help you much faster:",
+          ],
+          list: [
+            "The email address you ordered with.",
+            "Your device (for example, Fire TV Stick 4K) and your player app.",
+            "What you see: the exact error message, or a photo of the screen.",
+            "Which channels or titles are affected, and when it happened.",
+            "Your speed test result from the device you watch on.",
+          ],
+        },
+      ],
+      conclusion:
+        "Start with the quick fixes, match your symptom to the table, and get your network right for lasting results. Setting up a device for the first time? See the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps) or the [Samsung and LG guide](/blog/iptv-on-samsung-lg-smart-tv).",
+    },
+  },
+  {
+    slug: "iptv-on-samsung-lg-smart-tv",
+    metaTitle: "How to Set Up IPTV on Samsung & LG Smart TVs | CENLIX",
+    metaDescription:
+      "Set up IPTV on a Samsung or LG smart TV: how TV player apps work, the device ID and key activation, adding your playlist, and the limits of TV apps.",
+    title: "HOW TO SET UP IPTV ON SAMSUNG AND LG SMART TVS",
+    excerpt:
+      "Samsung and LG TVs can play IPTV without an extra box, but their player apps work differently from Fire TV or Android. Here's how activation works, how to add your CENLIX login and when a streaming stick is the better choice.",
+    category: "DEVICES",
+    publishedAt: "December 10, 2026",
+    updatedAt: "December 10, 2026",
+    publishedAtISO: "2026-12-10T00:00:00Z",
+    updatedAtISO: "2026-12-10T00:00:00Z",
+    theme: "gold",
+    content: {
+      intro:
+        "Samsung TVs run Tizen and LG TVs run webOS. Neither runs Android apps, so the players you may know from Fire TV, such as TiviMate, aren't available on them. Instead you use a player from the TV's own app store. Most of these work in a similar way: the app shows a device ID on screen, and you add your playlist through the app developer's website rather than typing it with the remote.",
+      sections: [
+        {
+          heading: "BEFORE YOU START",
+          body: [],
+          list: [
+            "Your CENLIX login from your activation email: an M3U playlist URL and an Xtream Codes login.",
+            "A phone or computer, to add your playlist on the player's website.",
+            "Your TV connected to the internet, ideally with an Ethernet cable.",
+          ],
+          callout: {
+            type: "important",
+            text: "Which players are in the Samsung and LG stores varies by TV model, model year and country, and changes over time. Some well-known players have been removed from TV app stores in the past. Search your TV's store to see what's available on your model before you choose a plan.",
+          },
+        },
+        {
+          heading: "STEP 1: INSTALL A PLAYER FROM YOUR TV'S APP STORE",
+          body: [
+            "On a Samsung TV, open Apps from the home screen. On an LG TV, open the LG Content Store (called Apps on newer models). Search for \"IPTV\" or for a specific player such as IBO Player Pro, and install it.",
+            "Many smart TV players offer a free trial, then charge a small one-time activation fee per TV. That fee is paid to the app's developer and is separate from your CENLIX subscription. Check the developer's current price before you pay.",
+          ],
+        },
+        {
+          heading: "STEP 2: NOTE THE DEVICE ID AND KEY",
+          body: [
+            "Open the player. Its first screen usually shows a device ID (often labelled MAC address) and, for some apps, a device key. Write both down exactly as shown; they're often case-sensitive.",
+          ],
+        },
+        {
+          heading: "STEP 3: ADD YOUR CENLIX PLAYLIST ON THE PLAYER'S WEBSITE",
+          body: ["The player's start screen also shows the web address for managing playlists."],
+          steps: [
+            "On your phone or computer, go to the playlist address shown on your TV screen. Type it exactly as shown, rather than searching for it, so you reach the developer's real site.",
+            "Enter the device ID and key from your TV.",
+            "Add your CENLIX M3U playlist URL, or your Xtream Codes details if the site offers that option. Give the playlist a name such as CENLIX.",
+            "Save, then go back to the TV and restart the player app.",
+            "Wait for the channel list and program guide to load.",
+          ],
+          callout: {
+            type: "note",
+            text: "If the player supports Xtream Codes, use it: you'll get separate Movies and Series sections and an automatic program guide. [See the difference](/blog/m3u-vs-xtream-codes).",
+          },
+        },
+        {
+          heading: "THE LIMITS OF TV APPS",
+          body: [
+            "TV player apps are convenient, but they're usually more limited than players on Fire TV or Android TV. Menus can be slower, settings fewer, and some apps need a paid activation on every TV. TV processors also vary a lot by model year, so older TVs may struggle with 4K streams.",
+            "If your TV's player feels slow or unreliable, a streaming stick plugged into a spare HDMI port is often the simplest upgrade. See the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
+          ],
+        },
+        {
+          heading: "TROUBLESHOOTING ON SAMSUNG AND LG",
+          body: [],
+          list: [
+            "**Playlist not showing:** restart the app after saving the playlist on the website, and check you used the right device ID.",
+            "**App runs slowly:** fully restart the TV by turning it off at the wall for a minute.",
+            "**Buffering:** use Ethernet if you can; TV Wi-Fi is often weaker than a streaming stick's. [More fixes](/blog/iptv-troubleshooting).",
+          ],
+        },
+      ],
+      conclusion:
+        "Install a player from your TV's own store, note its device ID, and add your CENLIX playlist on the developer's website. If the TV app is limited, a streaming stick is an easy fallback. Want to try it on your TV first? [Request a free trial](" +
+        trialRequestHref() +
+        "), or see [all compatible devices](/devices).",
+    },
+  },
+  {
+    slug: "iptv-vs-cable",
+    metaTitle: "IPTV vs Cable TV: Cost, Equipment & Contracts | CENLIX",
+    metaDescription:
+      "IPTV vs cable TV compared: how each is delivered and priced, equipment, contracts, reliability and who should stay with cable. A fair look for cord-cutters.",
+    title: "IPTV VS CABLE TV: COST, EQUIPMENT AND FLEXIBILITY COMPARED",
+    excerpt:
+      "How IPTV and cable TV differ in delivery, pricing, equipment, contracts and reliability, and an honest look at who is better off staying with cable.",
+    category: "GUIDES",
+    publishedAt: "December 10, 2026",
+    updatedAt: "December 10, 2026",
+    publishedAtISO: "2026-12-10T00:00:00Z",
+    updatedAtISO: "2026-12-10T00:00:00Z",
+    theme: "green",
+    content: {
+      intro:
+        "Cable TV and IPTV can show you the same kind of live channels, but they reach your TV differently, are priced differently and suit different households. This guide compares them on the points that matter when you're deciding whether to cut the cord, including the cases where cable is still the better choice.",
+      sections: [
+        {
+          heading: "HOW EACH ONE REACHES YOUR TV",
+          body: [
+            "**Cable TV** is delivered over your cable provider's own network, usually to a set-top box the provider supplies. The provider manages the whole path, from its network to the box under your TV.",
+            "**IPTV** is delivered over your ordinary home internet connection to an app on a device you choose: a streaming stick, a smart TV, a phone or a computer. You can use it anywhere you have a good internet connection, but the quality depends on that connection.",
+          ],
+        },
+        {
+          heading: "HOW THE PRICING WORKS",
+          body: [
+            "Cable bills have traditionally included more than the advertised package price: charges for broadcast and regional sports programming, equipment rental for each box, and taxes. Since December 2024 (March 2025 for smaller operators), an FCC rule has required cable and satellite providers to show the all-in price of video programming, including those programming fees, as one prominent line in ads and on bills. Equipment rental, taxes and some other charges can still be listed separately, so check them when you compare.",
+            `An IPTV subscription like CENLIX has one published price, set by the plan length and the number of screens. CENLIX plans start at ${fromPrice} for 1 month, and [every price is listed](/pricing#price-grid). You'll also need a broadband connection, which many cable customers already pay for.`,
+          ],
+        },
+        {
+          heading: "SIDE-BY-SIDE COMPARISON",
+          body: [],
+          table: {
+            caption: "IPTV compared with cable TV",
+            headers: ["", "Cable TV", "IPTV (such as CENLIX)"],
+            rows: [
+              ["Delivery", "Provider's cable network to a set-top box", "Your home internet to an app on your device"],
+              ["Equipment", "Provider's box, often rented per TV", "A device you own: streaming stick, smart TV, phone or computer"],
+              ["Contracts", "Varies; promotional prices can require a term", "CENLIX: choose 1, 3, 6 or 12 months, no long-term contract"],
+              ["Extra screens", "Often an extra box and fee per TV", "Install on any device; pay for how many play at once ([connections explained](/blog/simultaneous-connections-explained))"],
+              ["Setup", "Installation or a self-install kit", "Install a player app and enter your login ([how it works](/how-it-works))"],
+              ["Picture reliability", "Not affected by your home internet use", "Depends on your internet speed and Wi-Fi"],
+              ["Try before you commit", "Varies by provider", `CENLIX: [${trial}](${trialRequestHref()})`],
+            ],
+          },
+        },
+        {
+          heading: "WHERE IPTV WINS",
+          body: [],
+          list: [
+            "**Flexibility:** short plans and no equipment to return when you leave.",
+            "**Devices:** watch on the TVs, phones and computers you already own. See [compatible devices](/devices).",
+            "**Price clarity:** one published price per plan, with no box rental.",
+            "**On-demand catalog:** CENLIX plans include movies and series alongside live channels. See [what's included](/features).",
+          ],
+        },
+        {
+          heading: "WHERE CABLE STILL WINS",
+          body: ["IPTV isn't for everyone. You may be better off staying with cable if:"],
+          list: [
+            "Your home internet is slow, unreliable or has a low data cap. Check with the [IPTV speed calculator](/tools/iptv-speed-calculator).",
+            "You rely on a provider-installed system and in-home technician visits.",
+            "You want one company responsible for everything from the network to the box.",
+            "You need specific local or regional channels: check that any service you consider carries them before you switch.",
+          ],
+        },
+        {
+          heading: "HOW TO SWITCH SENSIBLY",
+          steps: [
+            "Check your internet speed on the TV you watch most.",
+            "Try IPTV on your own devices while you still have cable, using a free trial or a 1-month plan.",
+            "Make a list of the channels you actually watch and confirm they work for you during the trial.",
+            "Check your cable contract for early-termination fees and the date you can leave without one.",
+            "Return any rented cable equipment when you cancel, and keep the receipt.",
+          ],
+          body: [],
+        },
+      ],
+      conclusion:
+        "Cable is simple and doesn't depend on your Wi-Fi; IPTV is more flexible, works on the devices you own and has clearer pricing. The best way to decide is to test IPTV at home before you cancel anything. [Request a free trial](" +
+        trialRequestHref() +
+        ") or [compare CENLIX plans](/pricing).",
+    },
+    sources: [
+      { label: "FCC: FCC votes to require cable and satellite TV providers to show the all-in price", url: "https://docs.fcc.gov/public/attachments/DOC-401215A1.pdf" },
+      { label: "FCC: All-in pricing for cable and satellite television service (order)", url: "https://docs.fcc.gov/public/attachments/DOC-400679A1.pdf" },
     ],
   },
   {
@@ -577,7 +918,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "A few simple adjustments to your home network can noticeably improve stream stability across your household devices. If one device still buffers, see the troubleshooting table in our [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
+        "A few simple adjustments to your home network can noticeably improve stream stability across your household devices. If one device still buffers, work through the [IPTV troubleshooting guide](/blog/iptv-troubleshooting).",
     },
   },
 ];

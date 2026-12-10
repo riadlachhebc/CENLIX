@@ -121,7 +121,7 @@ export default function PricingPage() {
     },
     {
       title: "Check your internet speed",
-      text: "Each simultaneous stream needs its own bandwidth, so a 4-connection household needs more than a single TV. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
+      text: "Each simultaneous stream needs its own bandwidth, so a 4-connection household needs more than a single TV. [Check with the IPTV speed calculator](/tools/iptv-speed-calculator).",
     },
     {
       title: "You'll need a player app",
@@ -224,7 +224,10 @@ export default function PricingPage() {
             PRICES BY CONNECTIONS
           </h2>
           <p className="mt-4 text-brand-gray text-base font-sans max-w-2xl mx-auto">
-            A connection is one stream playing at a time. You can install your player on as many devices as you like; the connection count limits how many play at once.
+            A connection is one stream playing at a time. You can install your player on as many devices as you like; the connection count limits how many play at once.{" "}
+            <Link href="/blog/simultaneous-connections-explained" className="text-brand-orange-dark underline underline-offset-2 hover:text-brand-black">
+              How many connections do you need?
+            </Link>
           </p>
         </div>
         <div className="rounded-4xl bg-white border border-brand-black/5 shadow-card overflow-hidden">

@@ -171,7 +171,11 @@ export default function FeaturesPage() {
               IPTV SUBSCRIPTION VS. TRADITIONAL CABLE
             </h3>
             <p className="text-white/60 text-sm mt-2 font-sans">
-              Why US viewers choose an IPTV subscription service over legacy cable contracts.
+              Why US viewers choose an IPTV subscription service over legacy cable contracts.{" "}
+              <Link href="/blog/iptv-vs-cable" className="text-white underline underline-offset-2 hover:text-brand-green">
+                Read the full IPTV vs. cable comparison
+              </Link>
+              .
             </p>
           </div>
 

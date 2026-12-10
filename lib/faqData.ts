@@ -75,7 +75,7 @@ export const homeFaqs: FaqItem[] = [
     category: "SUBSCRIPTION",
     question: "HOW MANY DEVICES CAN I USE SIMULTANEOUSLY?",
     answer:
-      "You can select 1, 2, 3, or 4 simultaneous connections when ordering your subscription. Simultaneous connections determine how many devices can stream at the exact same time. You can configure multiple devices with your credentials, but simultaneous playback is limited to your selected connection plan.",
+      "You can select 1, 2, 3, or 4 simultaneous connections when ordering your subscription. Simultaneous connections determine how many devices can stream at the exact same time. You can configure multiple devices with your credentials, but simultaneous playback is limited to your selected connection plan: if one more screen starts playing, the oldest stream stops. [How many connections do you need?](/blog/simultaneous-connections-explained)",
   },
   {
     id: "customer-support",
@@ -123,7 +123,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "ACTIVATION",
       question: "WHAT IF A CHANNEL OR THE PROGRAM GUIDE ISN'T WORKING?",
       answer:
-        "First restart your player app and refresh your playlist and program guide (EPG) from its settings. If one channel still won't play, [contact support](/contact) with the channel name, your device, your player app and the time it happened, so we can check it. [Learn how the program guide works](/blog/what-is-an-electronic-program-guide-epg).",
+        "First restart your player app and refresh your playlist and program guide (EPG) from its settings. If one channel still won't play, [contact support](/contact) with the channel name, your device, your player app and the time it happened, so we can check it. For other problems, see the [IPTV troubleshooting guide](/blog/iptv-troubleshooting).",
     },
   ],
   DEVICES: [
@@ -147,7 +147,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "DEVICES",
       question: "WHAT INTERNET SPEED DO I NEED?",
       answer:
-        "It depends on picture quality and how many screens play at once: each stream needs its own bandwidth. A wired or 5GHz Wi-Fi connection also helps more than many people expect. [See the internet speed you'll need](/blog/iptv-internet-speed-requirements).",
+        "It depends on picture quality and how many screens play at once: each stream needs its own bandwidth. A wired or 5GHz Wi-Fi connection also helps more than many people expect. [Work out the speed you need with our calculator](/tools/iptv-speed-calculator).",
     },
   ],
   BILLING: [
@@ -158,6 +158,13 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       question: "WHAT PAYMENT OPTIONS DO YOU ACCEPT?",
       answer:
         `We accept ${paymentMethodsSentence()}. All prices are in US dollars.`,
+    },
+    {
+      id: "add-connections",
+      category: "BILLING",
+      question: "CAN I ADD CONNECTIONS PARTWAY THROUGH MY PLAN?",
+      answer:
+        "Yes. [Contact support](/contact) and we'll upgrade your plan to more simultaneous connections; you pay the difference.",
     },
     {
       id: "contract-commitment",
