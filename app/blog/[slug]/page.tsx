@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { blogPosts, BlogPost } from "@/lib/blogData";
 import BlogCover from "@/components/BlogCover";
+import BlogFigure from "@/components/BlogFigure";
 import RichText from "@/components/RichText";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -216,6 +217,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 </p>
               ))}
 
+              {section.figure && (
+                <BlogFigure
+                  id={section.figure.id}
+                  alt={section.figure.alt}
+                  caption={section.figure.caption}
+                  theme={post.theme}
+                />
+              )}
+
               {section.list && (
                 <ul className="list-disc pl-6 space-y-2 text-base text-brand-gray leading-relaxed marker:text-brand-orange">
                   {section.list.map((item, iIdx) => (
@@ -313,6 +323,25 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </div>
           ))}
+
+          {/* Frequently asked questions */}
+          {post.content.faqs && post.content.faqs.length > 0 && (
+            <section aria-labelledby="article-faq" className="pt-4 space-y-4">
+              <h2 id="article-faq" className="font-display uppercase text-2xl sm:text-3xl text-brand-black tracking-wide">
+                FREQUENTLY ASKED QUESTIONS
+              </h2>
+              <div className="space-y-3">
+                {post.content.faqs.map((f) => (
+                  <div key={f.q} className="rounded-2xl bg-white border border-brand-black/5 shadow-sm p-5 sm:p-6">
+                    <h3 className="font-condensed font-bold text-lg text-brand-black leading-snug">{f.q}</h3>
+                    <p className="mt-1.5 text-base text-brand-gray leading-relaxed">
+                      <RichText text={f.a} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Conclusion */}
           <div className="pt-6 border-t border-brand-black/10">

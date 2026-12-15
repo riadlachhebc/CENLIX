@@ -479,3 +479,47 @@ The 1-month plan ($14.99 to $44.99) is no longer sold. A free 24-hour trial card
 - Percentages are rounded down, so they never overstate the saving.
 
 **Copy and other features.** Product schema, checkout, the speed calculator, three blog posts, the FAQ, terms, cancellation policy, features and How It Works now say 3, 6 or 12 months.
+
+### 10.3 Article expansion and diagrams (December 15, 2026)
+
+All 11 articles were reviewed for length, keyword coverage and missing subtopics. Each was expanded, and each now has 3 explanatory SVG diagrams (33 in total) and an FAQ block. `updatedAt` is now December 15, 2026 on every post.
+
+**Why.** The two thinnest posts, EPG (about 450 words including page chrome) and home Wi-Fi (about 370), were thin content. Most others answered the main question but missed the long-tail questions in the Semrush exports, for example "iptv not working on firestick", "best iptv app for samsung tv", "iptv with epg", "xtream iptv service", "iptv with multiple connections", "cheap iptv service" and "do i need a vpn for iptv".
+
+**Article body word counts after the change** (body text inside `<article>`, measured on the production build; before-figures are whole-page crawl counts, so they aren't directly comparable):
+
+| Article | Before (page) | After (body) | New sections, in short |
+|---|---|---|---|
+| Buyer's checklist | 1,292 | 2,191 | Checklist overview, how to run a trial, questions to send a provider, comparing prices fairly |
+| Player apps | 1,757 | 2,234 | Best free players, adding a login to any player |
+| Fire TV | 1,282 | 1,981 | Three-step overview, Fire OS vs Vega OS, "IPTV not working on Firestick", keeping Fire TV fast |
+| M3U vs Xtream | 904 | 1,588 | URL anatomy, Xtream details from an M3U URL, Stalker Portal, login problems table, more players |
+| Internet speed | 850 | 1,376 | Worked household example, data use per hour, upload and ping, VPN note |
+| Connections | 756 | 1,092 | Price-per-screen chart, when multi-connection plans are worth it, household-only terms |
+| Troubleshooting | 848 | 1,299 | Narrowing down the problem, why IPTV buffers, "not working at all" checks |
+| Samsung & LG | 847 | 1,322 | How TV activation works, Tizen/webOS vs Android, choosing a TV player |
+| IPTV vs cable | 886 | 1,429 | Is IPTV cheaper, equipment and extra TVs, what you need to replace cable |
+| EPG | 450 | 1,229 | What a guide shows, channel-ID matching, adding an EPG URL, problems table |
+| Home Wi-Fi | 367 | 1,246 | Measure first, Ethernet, 2.4/5/6 GHz bands, placement, mesh/powerline/extenders, network competition, VPN |
+
+**Metadata.**
+- EPG title is now "What Is an EPG in IPTV? TV Guide Setup & Fixes | CENLIX".
+- Wi-Fi title is now "Best Wi-Fi Setup for IPTV: Stop Buffering at Home | CENLIX".
+- The M3U title was trimmed to 53 characters, because it was 62.
+- Every post title is 60 characters or fewer, and every description is 160 or fewer.
+
+**Diagrams.**
+- They are drawn in code (`components/BlogFigure.tsx`, `blogFigures{A,B,C}.tsx`), with drawing pieces shared with the covers in `components/figureKit.tsx`.
+- Each is an inline `<svg role="img" aria-label=…>` inside a `<figure>` with a visible `<figcaption>`. There are no image files to load.
+- Numbers come from the site's own data and aren't typed in:
+  - The speed charts use `lib/speedFigures`.
+  - The connection price chart uses `getSubscriptionPrice`, so it follows any future price change.
+
+**FAQ blocks.** Each post has 4–5 questions, rendered as an H2 with H3 questions. No FAQPage schema was added, because Google shows FAQ rich results only for well-known government and health sites.
+
+**Facts checked for this change.**
+- The Fire TV Stick 4K Select runs Vega OS, and Amazon says "only apps from the Amazon Appstore are available for download" (AFTVnews, September 30, 2025). The source is linked on the Fire TV post.
+- Data-per-hour figures are arithmetic from the FCC planning speeds, and the table says so.
+- Cable comparisons give no cable prices. The article tells readers to price "internet only" with their own provider.
+
+**Not covered.** Legality questions such as "is iptv legal in usa" still wait on the owner decision in §9 (C4). Roku is not mentioned as a supported device.

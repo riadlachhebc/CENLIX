@@ -1,5 +1,18 @@
 import React from "react";
-import type { BlogPost } from "@/lib/blogData";
+import {
+  ACCENT,
+  SECOND,
+  W,
+  PANEL,
+  SCREEN,
+  MUTED,
+  DISPLAY_FONT,
+  CONDENSED_FONT,
+  Tv,
+  Play,
+  Sparkle,
+  type Theme,
+} from "./figureKit";
 
 /**
  * Article cover art: a dark panel with a glow in the post's theme colour and
@@ -10,66 +23,7 @@ import type { BlogPost } from "@/lib/blogData";
  * illustration keeps its proportions ("meet") and stays centred.
  */
 
-type Theme = BlogPost["theme"];
-
-const ACCENT: Record<Theme, string> = {
-  purple: "#A77AFF",
-  green: "#C8F34A",
-  orange: "#FF4A27",
-  gold: "#F6B93B",
-};
-
-/** Second colour used next to the accent in each illustration. */
-const SECOND: Record<Theme, string> = {
-  purple: "#FF4A27",
-  green: "#A77AFF",
-  orange: "#C8F34A",
-  gold: "#A77AFF",
-};
-
-const W = "#F5F5F2"; // off-white line work
-const PANEL = "#1F1F1F"; // device bodies
-const SCREEN = "#2B2B2B"; // screens and cards
-const MUTED = "rgba(245,245,242,0.35)";
-// next/font renames the families, so SVG text uses the same CSS variables as the site.
-const DISPLAY_FONT = { fontFamily: "var(--font-anton), Anton, Impact, sans-serif" };
-const CONDENSED_FONT = { fontFamily: "var(--font-barlow-condensed), \"Barlow Condensed\", sans-serif", fontWeight: 700 };
-
 type Art = (a: string, b: string, id: string) => React.ReactNode;
-
-/** Reusable TV: body, screen and stand. Children are drawn on the screen. */
-function Tv({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: React.ReactNode }) {
-  return (
-    <g>
-      <rect x={x + w / 2 - 22} y={y + h + 4} width={44} height={6} rx={3} fill={MUTED} />
-      <rect x={x + w / 2 - 4} y={y + h} width={8} height={6} fill={MUTED} />
-      <rect x={x} y={y} width={w} height={h} rx={10} fill={PANEL} stroke={W} strokeWidth={2.5} />
-      <rect x={x + 7} y={y + 7} width={w - 14} height={h - 14} rx={5} fill={SCREEN} />
-      {children}
-    </g>
-  );
-}
-
-function Play({ cx, cy, r, fill }: { cx: number; cy: number; r: number; fill: string }) {
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={r} fill={fill} />
-      <path
-        d={`M ${cx - r * 0.32} ${cy - r * 0.45} L ${cx + r * 0.5} ${cy} L ${cx - r * 0.32} ${cy + r * 0.45} Z`}
-        fill="#101010"
-      />
-    </g>
-  );
-}
-
-function Sparkle({ x, y, s, fill }: { x: number; y: number; s: number; fill: string }) {
-  return (
-    <path
-      d={`M ${x} ${y - s} Q ${x} ${y} ${x + s} ${y} Q ${x} ${y} ${x} ${y + s} Q ${x} ${y} ${x - s} ${y} Q ${x} ${y} ${x} ${y - s} Z`}
-      fill={fill}
-    />
-  );
-}
 
 const ART: Record<string, Art> = {
   // Buyer's checklist: clipboard with ticks, magnifier and shield
