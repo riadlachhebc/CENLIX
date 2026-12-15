@@ -16,7 +16,7 @@ const sections: PolicySection[] = [
   {
     heading: "1. NO AUTOMATIC RENEWAL",
     body: [
-      "Every CENLIX plan is a one-time payment for the term you choose: 1, 3, 6 or 12 months. **Plans don't renew automatically, and we never charge you again unless you place a new order.** There's no subscription to cancel and no cancellation fee.",
+      "Every CENLIX plan is a one-time payment for the term you choose: 3, 6 or 12 months. **Plans don't renew automatically, and we never charge you again unless you place a new order.** There's no subscription to cancel and no cancellation fee.",
     ],
   },
   {

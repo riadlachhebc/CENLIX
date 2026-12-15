@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   title: "IPTV Service & Subscription for the USA | CENLIX",
   description:
-    "IPTV service for US viewers: live TV, movies and series on Fire TV, smart TVs and phones. Plans from $14.99 with 1–4 connections and a free 24-hour trial.",
+    "IPTV service for US viewers: live TV, movies and series on Fire TV, smart TVs and phones. Free 24-hour trial, then plans from $33.99 with 1–4 connections.",
 });
 
 export default function HomePage() {

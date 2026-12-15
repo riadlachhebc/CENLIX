@@ -461,3 +461,21 @@ The "best iptv app for firestick" figures differ between exports, so both values
 - "Related guides" blocks and the homepage blog strip
 
 The Fire TV guide's claim that these are "the three most commonly used" players on Fire TV was unsupported. It now reads "three common choices".
+
+### 10.2 1-month plan withdrawn (December 15, 2026, owner decision)
+
+The 1-month plan ($14.99 to $44.99) is no longer sold. A free 24-hour trial card replaces it in the pricing grid; the card states only confirmed trial facts.
+
+**Metadata.** These rows of the keyword map are now superseded:
+
+| Page | New metadata |
+|---|---|
+| `/pricing` title | "IPTV Subscription Plans & Prices: From $33.99 \| CENLIX" |
+| `/pricing` description | 3, 6 or 12 months, free trial first |
+| `/` description | "Free 24-hour trial, then plans from $33.99 with 1–4 connections." |
+
+**Savings badges.** The old "Save 24/42/62%" badges were measured against the withdrawn 1-month price, which would have made the discount misleading.
+- They are now calculated per connection count against the 3-month plan, for example "Save 49% vs 3 months".
+- Percentages are rounded down, so they never overstate the saving.
+
+**Copy and other features.** Product schema, checkout, the speed calculator, three blog posts, the FAQ, terms, cancellation policy, features and How It Works now say 3, 6 or 12 months.

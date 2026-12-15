@@ -59,7 +59,7 @@ function CheckoutContent() {
   const rawDuration = parseInt(searchParams.get("duration") || "12", 10) as DurationMonths;
   const rawConnections = parseInt(searchParams.get("connections") || "1", 10) as ConnectionCount;
 
-  const validDurations: DurationMonths[] = [1, 3, 6, 12];
+  const validDurations: DurationMonths[] = [3, 6, 12];
   const validConnections: ConnectionCount[] = [1, 2, 3, 4];
 
   const initialDuration: DurationMonths = validDurations.includes(rawDuration)
@@ -115,7 +115,7 @@ function CheckoutContent() {
     }
     setErrors({});
 
-    const planLine = `${duration} ${duration === 1 ? "month" : "months"}, ${connections} ${
+    const planLine = `${duration} months, ${connections} ${
       connections === 1 ? "connection" : "connections"
     } (${priceInfo.priceFormatted})`;
     const message = [
@@ -262,7 +262,7 @@ function CheckoutContent() {
                 </span>
                 <div className="flex items-center justify-between">
                   <h3 className="font-display uppercase text-3xl text-brand-black">
-                    {duration} {duration === 1 ? "MONTH" : "MONTHS"}
+                    {duration} MONTHS
                   </h3>
                   <span className="font-display text-2xl text-brand-black">
                     {priceInfo.priceFormatted}
@@ -369,7 +369,7 @@ function CheckoutContent() {
                         PRICE COMING SOON
                       </strong>
                       <span>
-                        Pricing for {duration} {duration === 1 ? "Month" : "Months"} with {connections}{" "}
+                        Pricing for {duration} Months with {connections}{" "}
                         {connections === 1 ? "Connection" : "Connections"} is currently being finalized. Please select 1 Connection to continue with confirmed base pricing.
                       </span>
                     </div>

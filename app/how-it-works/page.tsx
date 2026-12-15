@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
       title: "CHOOSE YOUR PLAN",
       desc: "Pick a plan length and the number of screens that need to play at the same time. Every plan includes the same catalog.",
       details: [
-        "Select from 1-month, 3-month, 6-month, or 12-month terms",
+        "Select from 3-month, 6-month, or 12-month terms, or start with a free 24-hour trial",
         "Choose 1 to 4 simultaneous connections for your household ([compare plans](/pricing))",
         `Not sure yet? [Request a free ${BUSINESS.freeTrial.hours}-hour trial](/free-trial) first`,
       ],

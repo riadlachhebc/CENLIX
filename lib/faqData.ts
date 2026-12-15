@@ -32,7 +32,7 @@ export const homeFaqs: FaqItem[] = [
     category: "SUBSCRIPTION",
     question: "WHICH SUBSCRIPTION DURATIONS & CONNECTIONS ARE AVAILABLE?",
     answer:
-      "We offer four subscription durations: 1 Month, 3 Months, 6 Months, and 12 Months. You can select between 1, 2, 3, or 4 simultaneous connections depending on how many devices you want to stream at the same time in your household. [See every price](/pricing#price-grid).",
+      "We offer three subscription durations: 3 Months, 6 Months, and 12 Months, and you can [try the service free for 24 hours](/free-trial) first. You can select between 1, 2, 3, or 4 simultaneous connections depending on how many devices you want to stream at the same time in your household. [See every price](/pricing#price-grid).",
   },
   {
     id: "free-trial",
@@ -46,7 +46,7 @@ export const homeFaqs: FaqItem[] = [
     category: "BILLING",
     question: "HOW DO I PURCHASE A SUBSCRIPTION?",
     answer:
-      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then select Order on WhatsApp. WhatsApp opens with your plan and price already written; add your device and how you'd like to pay, send it, and our team replies with payment instructions. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
+      `On the [Pricing page](/pricing), choose your plan length (3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then select Order on WhatsApp. WhatsApp opens with your plan and price already written; add your device and how you'd like to pay, send it, and our team replies with payment instructions. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
   },
   {
     id: "activation-process",
@@ -88,7 +88,7 @@ export const homeFaqs: FaqItem[] = [
     category: "BILLING",
     question: "HOW DO RENEWALS AND CANCELLATIONS WORK?",
     answer:
-      "Plans don't renew automatically. You pay once for the term you choose (1, 3, 6, or 12 months), and your plan simply ends when the term is over, so there's nothing to cancel and no fees. To keep watching, place a new order before your plan ends. See the [cancellation policy](/cancellation-policy) and [refund policy](/refund-policy) for the full terms.",
+      "Plans don't renew automatically. You pay once for the term you choose (3, 6, or 12 months), and your plan simply ends when the term is over, so there's nothing to cancel and no fees. To keep watching, place a new order before your plan ends. See the [cancellation policy](/cancellation-policy) and [refund policy](/refund-policy) for the full terms.",
   },
   {
     id: "us-availability",
@@ -170,7 +170,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "BILLING",
       question: "ARE THERE LONG-TERM CONTRACTS OR HIDDEN FEES?",
       answer:
-        "No. You pay only for the subscription duration you choose (1, 3, 6, or 12 months) with no hidden equipment fees or surprise charges.",
+        "No. You pay only for the subscription duration you choose (3, 6, or 12 months) with no hidden equipment fees or surprise charges.",
     },
   ],
 };

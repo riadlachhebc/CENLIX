@@ -201,7 +201,7 @@ export default function FeaturesPage() {
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Contract Commitment</td>
-                  <td className="py-4 px-4 text-brand-green font-bold">1, 3, 6, or 12 Month Term Choice</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">3, 6, or 12 Month Term Choice</td>
                   <td className="py-4 px-4 text-white/60">12 - 24 Month Rigid Agreements</td>
                 </tr>
                 <tr>

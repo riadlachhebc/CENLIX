@@ -21,9 +21,9 @@ import RichText from "@/components/RichText";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
-  title: "IPTV Subscription Plans & Prices: From $14.99 | CENLIX",
+  title: "IPTV Subscription Plans & Prices: From $33.99 | CENLIX",
   description:
-    "IPTV subscription prices for 1, 3, 6 or 12 months with 1 to 4 connections. One-time payment, no auto-renewal, and a free 24-hour trial before you buy.",
+    "IPTV subscription prices for 3, 6 or 12 months with 1 to 4 connections. Start with a free 24-hour trial, then pay once, with no auto-renewal.",
 });
 
 export default function PricingPage() {
@@ -37,7 +37,7 @@ export default function PricingPage() {
     "@id": `${SITE_URL}/pricing#product`,
     name: "CENLIX IPTV Subscription",
     description:
-      "IPTV subscription for United States customers with access to 27,000+ live channels, 150,000+ movies, and 50,000+ TV series. Available in 1, 3, 6 and 12 month durations with 1 to 4 simultaneous connections.",
+      "IPTV subscription for United States customers with access to 27,000+ live channels, 150,000+ movies, and 50,000+ TV series. Available in 3, 6 and 12 month durations, with a free 24-hour trial, with 1 to 4 simultaneous connections.",
     brand: {
       "@type": "Brand",
       name: "CENLIX",
@@ -50,7 +50,7 @@ export default function PricingPage() {
       offerCount: DURATION_OPTIONS.length,
       offers: DURATION_OPTIONS.map((plan) => ({
         "@type": "Offer",
-        name: `${plan.months} ${plan.months === 1 ? "Month" : "Months"} IPTV Subscription (1 Connection)`,
+        name: `${plan.months} Months IPTV Subscription (1 Connection)`,
         price: plan.basePrice,
         priceCurrency: "USD",
         availability: "https://schema.org/InStock",
@@ -143,12 +143,8 @@ export default function PricingPage() {
 
   const planLengthGuide = [
     {
-      months: 1,
-      text: "Lowest upfront cost and the shortest commitment. A good choice after your free trial if you want a full month on your own devices first.",
-    },
-    {
       months: 3,
-      text: "A lower monthly cost than paying month to month, without committing to a full year.",
+      text: "The shortest plan and the lowest upfront cost. A good next step after your free trial, without committing to a full year.",
     },
     {
       months: 6,
@@ -250,7 +246,7 @@ export default function PricingPage() {
                 {DURATION_OPTIONS.map((plan) => (
                   <tr key={plan.months}>
                     <th scope="row" className="py-4 px-6 font-medium text-brand-black">
-                      {plan.months} {plan.months === 1 ? "month" : "months"}
+                      {plan.months} months
                     </th>
                     {CONNECTION_OPTIONS.map((c) => {
                       const price = getSubscriptionPrice(plan.months, c.count);
@@ -292,20 +288,20 @@ export default function PricingPage() {
             Every plan length includes the same catalog and features. Longer plans cost less per month but are paid upfront.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {planLengthGuide.map((g) => {
-            const price = getSubscriptionPrice(g.months as 1 | 3 | 6 | 12, 1);
+            const price = getSubscriptionPrice(g.months as 3 | 6 | 12, 1);
             return (
               <div
                 key={g.months}
                 className="rounded-3xl bg-white border border-brand-black/5 shadow-card p-6"
               >
                 <h3 className="font-display uppercase text-2xl text-brand-black">
-                  {g.months} {g.months === 1 ? "MONTH" : "MONTHS"}
+                  {g.months} MONTHS
                 </h3>
                 <p className="mt-1 font-mono text-sm font-bold text-brand-orange-dark">
                   {price.priceFormatted}
-                  {g.months > 1 ? ` · ${price.pricePerMonth}` : " /mo"}
+                  {` · ${price.pricePerMonth}`}
                 </p>
                 <p className="mt-3 text-sm text-brand-gray font-sans leading-relaxed">{g.text}</p>
               </div>

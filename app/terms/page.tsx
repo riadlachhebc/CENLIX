@@ -46,7 +46,7 @@ const sections: PolicySection[] = [
   {
     heading: "4. PLAN TERM AND RENEWAL",
     body: [
-      "Each plan covers the term you choose: 1, 3, 6 or 12 months, starting when your login details are delivered. **Plans do not renew automatically, and we never charge you again without a new order.** To continue after your term ends, place a new order. See our [cancellation policy](/cancellation-policy).",
+      "Each plan covers the term you choose: 3, 6 or 12 months, starting when your login details are delivered. **Plans do not renew automatically, and we never charge you again without a new order.** To continue after your term ends, place a new order. See our [cancellation policy](/cancellation-policy).",
     ],
   },
   {

@@ -44,7 +44,7 @@ export interface BlogPost {
 
 const trial = `free ${BUSINESS.freeTrial.hours}-hour trial`;
 const delivery = `typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation`;
-const fromPrice = getSubscriptionPrice(1, 1).priceFormatted;
+const fromPrice = getSubscriptionPrice(3, 1).priceFormatted;
 
 const posts: Omit<BlogPost, "readTime">[] = [
   {
@@ -83,7 +83,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "3. START WITH A TRIAL OR A SHORT PLAN",
           body: [
             "The only test that matters is your own TV, your own player app and your own internet connection, at the times you usually watch. Evening peak hours are when weak services struggle most.",
-            "Use a free trial if one is offered, and choose a 1-month plan before you commit to a year. A longer plan is cheaper per month, but only worth it once you know the service works for you.",
+            "Use a free trial if one is offered, and choose the shortest plan available before you commit to a year. A longer plan is cheaper per month, but only worth it once you know the service works for you.",
           ],
           callout: {
             type: "tip",
@@ -144,7 +144,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
             rows: [
               ["What do I receive?", "An Xtream Codes login and an M3U playlist URL by email, for use in a compatible player app."],
               ["Is there a trial?", `Yes, a ${trial}. [Request a free trial](/free-trial).`],
-              ["Plan lengths and prices", `1, 3, 6 or 12 months, from ${fromPrice}. [Every price is published](/pricing#price-grid).`],
+              ["Plan lengths and prices", `3, 6 or 12 months, from ${fromPrice}, plus a free 24-hour trial. [Every price is published](/pricing#price-grid).`],
               ["Connections", "1 to 4 simultaneous connections, priced openly."],
               ["How fast is delivery?", `Credentials are emailed ${delivery}.`],
               ["How can I pay?", `${paymentMethodsSentence().charAt(0).toUpperCase()}${paymentMethodsSentence().slice(1)}.`],
@@ -680,13 +680,13 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "WHAT EACH CONNECTION COUNT COSTS",
           body: [
-            "Here are the 1-month prices for each connection count. Longer plans cost less per month; [see every price](/pricing#price-grid).",
+            "Here are the 3-month prices for each connection count. Longer plans cost less per month; [see every price](/pricing#price-grid).",
           ],
           table: {
-            caption: "CENLIX 1-month price by number of connections",
-            headers: ["Connections", "1-month price", "Price per connection"],
+            caption: "CENLIX 3-month price by number of connections",
+            headers: ["Connections", "3-month price", "Price per connection"],
             rows: ([1, 2, 3, 4] as const).map((n) => {
-              const p = getSubscriptionPrice(1, n);
+              const p = getSubscriptionPrice(3, n);
               return [
                 `${n}`,
                 p.priceFormatted,
@@ -908,7 +908,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "HOW THE PRICING WORKS",
           body: [
             "Cable bills have traditionally included more than the advertised package price: charges for broadcast and regional sports programming, equipment rental for each box, and taxes. Since December 2024 (March 2025 for smaller operators), an FCC rule has required cable and satellite providers to show the all-in price of video programming, including those programming fees, as one prominent line in ads and on bills. Equipment rental, taxes and some other charges can still be listed separately, so check them when you compare.",
-            `An IPTV subscription like CENLIX has one published price, set by the plan length and the number of screens. CENLIX plans start at ${fromPrice} for 1 month, and [every price is listed](/pricing#price-grid). You'll also need a broadband connection, which many cable customers already pay for.`,
+            `An IPTV subscription like CENLIX has one published price, set by the plan length and the number of screens. CENLIX plans start at ${fromPrice} for 3 months, and [every price is listed](/pricing#price-grid). You'll also need a broadband connection, which many cable customers already pay for.`,
           ],
         },
         {
@@ -920,7 +920,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
             rows: [
               ["Delivery", "Provider's cable network to a set-top box", "Your home internet to an app on your device"],
               ["Equipment", "Provider's box, often rented per TV", "A device you own: streaming stick, smart TV, phone or computer"],
-              ["Contracts", "Varies; promotional prices can require a term", "CENLIX: choose 1, 3, 6 or 12 months, no long-term contract"],
+              ["Contracts", "Varies; promotional prices can require a term", "CENLIX: choose 3, 6 or 12 months, no automatic renewal"],
               ["Extra screens", "Often an extra box and fee per TV", "Install on any device; pay for how many play at once ([connections explained](/blog/simultaneous-connections-explained))"],
               ["Setup", "Installation or a self-install kit", "Install a player app and enter your login ([how it works](/how-it-works))"],
               ["Picture reliability", "Not affected by your home internet use", "Depends on your internet speed and Wi-Fi"],
@@ -952,7 +952,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "HOW TO SWITCH SENSIBLY",
           steps: [
             "Check your internet speed on the TV you watch most.",
-            "Try IPTV on your own devices while you still have cable, using a free trial or a 1-month plan.",
+            "Try IPTV on your own devices while you still have cable, using a free trial or a short plan.",
             "Make a list of the channels you actually watch and confirm they work for you during the trial.",
             "Check your cable contract for early-termination fees and the date you can leave without one.",
             "Return any rented cable equipment when you cancel, and keep the receipt.",

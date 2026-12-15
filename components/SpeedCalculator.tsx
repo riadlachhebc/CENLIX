@@ -33,7 +33,7 @@ export default function SpeedCalculator() {
     setCounts((c) => ({ ...c, [id]: Math.min(MAX_PER_QUALITY, Math.max(0, c[id] + delta)) }));
 
   const connections = Math.min(Math.max(streams, 1), MAX_CONNECTIONS) as ConnectionCount;
-  const monthPrice = getSubscriptionPrice(1, connections);
+  const monthPrice = getSubscriptionPrice(3, connections);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -174,7 +174,7 @@ export default function SpeedCalculator() {
           ) : streams > 0 ? (
             <p className="text-sm text-white/80 font-sans">
               You&apos;ll need <strong className="text-white">{connections} {connections === 1 ? "connection" : "connections"}</strong>
-              {monthPrice.isAvailable && <> (from {monthPrice.priceFormatted} for 1 month)</>}.
+              {monthPrice.isAvailable && <> (from {monthPrice.priceFormatted} for 3 months)</>}.
             </p>
           ) : null}
           <Link

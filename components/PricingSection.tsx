@@ -15,6 +15,7 @@ import {
   Zap,
   Sparkles,
   MessageCircle,
+  Gift,
 } from "lucide-react";
 import WaveMesh from "./WaveMesh";
 import {
@@ -24,19 +25,21 @@ import {
   DurationMonths,
   ConnectionCount,
   getSubscriptionPrice,
+  savingsVsQuarterly,
   SERVICE_CATALOG,
 } from "@/lib/pricingData";
 import {
   BUSINESS,
   paymentMethodsSentence,
   whatsappLink,
+  trialRequestHref,
 } from "@/lib/businessFacts";
 
 /** The WhatsApp message a plan button pre-fills; the customer can edit it before sending. */
 function planOrderMessage(months: DurationMonths, connections: ConnectionCount, price: string): string {
   return [
     "Hi CENLIX, I'd like to order a subscription:",
-    `Plan: ${months} ${months === 1 ? "month" : "months"}`,
+    `Plan: ${months} months`,
     `Connections: ${connections}`,
     `Price: ${price}`,
     "",
@@ -140,11 +143,76 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
               </div>
             </div>
 
-            {/* 4 Plan Cards Responsive Grid (Side-by-side inspired by Image 2) */}
+            {/* Free trial card + 3 plan cards (the 1-month plan was replaced by the trial) */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+              {/* Free trial card. Only owner-confirmed trial facts belong here. */}
+              <div className="relative rounded-[30px] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 bg-[#141414] text-white border border-dashed border-brand-green/50 hover:border-brand-green hover:shadow-2xl hover:-translate-y-1">
+                <div>
+                  <div className="text-center mb-4">
+                    <PlanHeading className="font-display uppercase text-2xl sm:text-3xl text-white tracking-wide">
+                      Free Trial
+                    </PlanHeading>
+                    <span className="text-xs font-condensed uppercase tracking-wider text-white/50 block mt-0.5">
+                      Try before you buy
+                    </span>
+                    <div className="mt-2.5 min-h-[24px] flex items-center justify-center">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-condensed font-bold uppercase tracking-wider bg-brand-green/20 text-brand-green border border-brand-green/40">
+                        No payment needed
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="text-center my-4 py-2">
+                    <div className="flex items-baseline justify-center gap-1">
+                      <span className="font-display text-4xl sm:text-5xl text-white leading-none">$0</span>
+                      <span className="text-xs font-condensed uppercase tracking-wider text-white/50">
+                        / {BUSINESS.freeTrial.hours} hours
+                      </span>
+                    </div>
+                    <span className="block text-xs font-sans text-brand-green font-semibold mt-1.5">
+                      Ends on its own, nothing to cancel
+                    </span>
+                  </div>
+
+                  <div className="my-5">
+                    <a
+                      href={trialRequestHref()}
+                      {...(BUSINESS.whatsappNumber ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-sm transition-all text-center flex items-center justify-center gap-2 bg-brand-green/15 hover:bg-brand-green hover:text-brand-black text-white border border-brand-green/50 active:scale-95"
+                    >
+                      <Gift aria-hidden="true" className="w-4 h-4" />
+                      <span>GET FREE TRIAL</span>
+                      <span className="sr-only">: request a free {BUSINESS.freeTrial.hours}-hour trial on WhatsApp</span>
+                    </a>
+                  </div>
+
+                  <div className="pt-5 border-t border-white/10 space-y-3">
+                    {[
+                      `Test CENLIX free for ${BUSINESS.freeTrial.hours} hours`,
+                      "On your own TV, player app and internet",
+                      "Request it in one WhatsApp message",
+                      "No payment and no automatic upgrade",
+                      "Then choose a 3, 6 or 12-month plan if you like it",
+                    ].map((feat) => (
+                      <div key={feat} className="flex items-start gap-2.5 text-xs font-sans text-white/80 leading-snug">
+                        <Check className="w-4 h-4 shrink-0 mt-0.5 text-brand-green" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-center gap-1.5 text-[11px] font-sans text-white/50">
+                  <Link href="/free-trial" className="underline underline-offset-2 hover:text-white">
+                    How the free trial works
+                  </Link>
+                </div>
+              </div>
+
               {DURATION_OPTIONS.map((plan) => {
                 const isHero = plan.highlight; // 12-Month plan
                 const priceData = getSubscriptionPrice(plan.months, selectedConnections);
+                const savings = savingsVsQuarterly(plan.months, selectedConnections);
                 const checkoutUrl = `/checkout?duration=${plan.months}&connections=${selectedConnections}`;
                 // Plan buttons open WhatsApp with the order written out. With no
                 // number configured they fall back to the order page.
@@ -187,13 +255,13 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                         {/* Savings Badge */}
                         <div className="mt-2.5 min-h-[24px] flex items-center justify-center">
-                          {plan.savingsBadge ? (
+                          {savings ? (
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-condensed font-bold uppercase tracking-wider bg-brand-green/20 text-brand-green border border-brand-green/40">
-                              {plan.savingsBadge}
+                              Save {savings}% vs 3 months
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-condensed font-bold uppercase tracking-wider bg-white/10 text-white/70">
-                              Standard Base
+                              Shortest plan
                             </span>
                           )}
                         </div>
@@ -212,9 +280,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                               </span>
                             </div>
                             <span className="block text-xs font-sans text-brand-orange font-semibold mt-1.5">
-                              {plan.months === 1
-                                ? `${priceData.priceFormatted}/mo`
-                                : `Equivalent to ${priceData.pricePerMonth}`}
+                              Equivalent to {priceData.pricePerMonth}
                             </span>
                           </div>
                         ) : (
@@ -240,7 +306,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                           >
                             <MessageCircle aria-hidden="true" className="w-4 h-4" />
                             <span>ORDER ON WHATSAPP</span>
-                            <span className="sr-only">: {plan.months} {plan.months === 1 ? "month" : "months"}, {selectedConnections} {selectedConnections === 1 ? "connection" : "connections"} (opens WhatsApp)</span>
+                            <span className="sr-only">: {plan.months} months, {selectedConnections} {selectedConnections === 1 ? "connection" : "connections"} (opens WhatsApp)</span>
                           </a>
                         ) : priceData.isAvailable ? (
                           <Link href={checkoutUrl} className={ctaClass}>
