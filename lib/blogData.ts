@@ -71,7 +71,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "purple",
     content: {
       intro:
-        "IPTV subscriptions are easy to buy and hard to compare. Prices, channel counts and promises vary wildly, and many of the \"best IPTV\" lists you'll find in search results are written by the sellers they rank. This checklist covers what to confirm before you pay anyone, including us. At the end, you'll find how CENLIX answers each question.",
+        "IPTV subscriptions are easy to buy and hard to compare. Prices, channel counts and promises vary wildly, and many of the \"best IPTV\" lists you'll find in search results are written by the sellers they rank. This checklist covers what to confirm before you pay anyone, including us. At the end, you'll find how [CENLIX](/) answers each question.",
       sections: [
         {
           heading: "THE CHECKLIST AT A GLANCE",
@@ -200,7 +200,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "9. HOW CENLIX ANSWERS THESE QUESTIONS",
           body: [
-            "Here are our answers to the same questions, so you can compare us with any other provider:",
+            "Here are [CENLIX](/)'s answers to the same questions, so you can compare us with any other provider:",
           ],
           table: {
             caption: "CENLIX answers to the buyer's checklist",
@@ -242,7 +242,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Choose a provider that answers these questions plainly and in writing, test it on your own setup before paying for a long plan, and pay in a way that protects you. If you'd like to try CENLIX against this checklist, start with a [free trial](" +
+        "Choose a provider that answers these questions plainly and in writing, test it on your own setup before paying for a long plan, and pay in a way that protects you. If you'd like to try [CENLIX](/) against this checklist, start with a [free trial](" +
         "/free-trial" +
         ") or [compare our plans](/pricing).",
     },
@@ -267,7 +267,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "green",
     content: {
       intro:
-        "An IPTV subscription gives you a login. An IPTV player is the app that turns that login into a channel list, a TV guide and a video screen. The best IPTV player depends mostly on the device you watch on, because the leading apps don't run everywhere. This guide covers the players worth knowing for Fire TV, Android TV, Apple TV, phones and computers, with details taken from each app's store listing or official site. CENLIX isn't affiliated with any of these apps and earns nothing from them. Prices and store availability change often, so we note when we checked.",
+        "An IPTV subscription gives you a login. An IPTV player is the app that turns that login into a channel list, a TV guide and a video screen. The best IPTV player depends mostly on the device you watch on, because the leading apps don't run everywhere. This guide covers the players worth knowing for Fire TV, Android TV, Apple TV, phones and computers, with details taken from each app's store listing or official site. [CENLIX](/) isn't affiliated with any of these apps and earns nothing from them. Prices and store availability change often, so we note when we checked.",
       sections: [
         {
           heading: "WHAT AN IPTV PLAYER DOES (AND DOESN'T DO)",
@@ -413,7 +413,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "USING CENLIX WITH THESE PLAYERS",
           body: [
-            "CENLIX is a subscription, not an app, so you can use any player above. Your activation email includes the login details your player needs. If you're not sure which player suits your device, tell us when you [request a free trial](/free-trial) or [contact us](/contact), and we'll point you to the right setup guide.",
+            "[CENLIX](/) is a subscription, not an app, so you can use any player above. Your activation email includes the login details your player needs. If you're not sure which player suits your device, tell us when you [request a free trial](/free-trial) or [contact us](/contact), and we'll point you to the right setup guide.",
           ],
         },
       ],
@@ -440,7 +440,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "For most people the answer is simple: TiviMate on Fire TV and Android TV, UHF or IPTVX on Apple devices, Kodi on a computer, and the TV's own store app on Samsung and LG. Try the free version of a player before paying for any upgrade, install it only from an official source, and check the [devices page](/devices) for step-by-step setup. Ready to try one? [Request a free trial](/free-trial) or [compare IPTV plans](/pricing).",
+        "For most people the answer is simple: TiviMate on Fire TV and Android TV, UHF or IPTVX on Apple devices, Kodi on a computer, and the TV's own store app on Samsung and LG. Try the free version of a player before paying for any upgrade, install it only from an official source, and check the [devices page](/devices) for step-by-step setup. Ready to try one with [CENLIX](/)? [Request a free trial](/free-trial) or [compare IPTV plans](/pricing).",
     },
     sources: [
       { label: "Google Play: TiviMate IPTV Player (Armobsoft FZE)", url: "https://play.google.com/store/apps/details?id=ar.tvplayer.tv" },
@@ -467,7 +467,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "orange",
     content: {
       intro:
-        "Amazon Fire TV Sticks and the Fire TV Cube are among the most common streaming devices in US homes, and they work well with IPTV. Setup has three parts: install a player app, add your CENLIX login, and let the program guide load. Most people finish in about 15 minutes. App menus change between versions, so if a label on your screen differs slightly from this guide, choose the closest match.",
+        "Amazon Fire TV Sticks and the Fire TV Cube are among the most common streaming devices in US homes, and they work well with IPTV. Setup has three parts: install a player app, add your [CENLIX](/) login, and let the program guide load. Most people finish in about 15 minutes. App menus change between versions, so if a label on your screen differs slightly from this guide, choose the closest match.",
       sections: [
         {
           heading: "IPTV ON FIRESTICK IN THREE STEPS",
@@ -501,7 +501,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "CHOOSING A PLAYER APP",
           body: [
-            "Any player that supports Xtream Codes or M3U will work with CENLIX. These are three common choices on Fire TV; for other devices, see [the best IPTV player apps compared](/blog/best-iptv-player-apps).",
+            "Any player that supports Xtream Codes or M3U will work with [CENLIX](/). These are three common choices on Fire TV; for other devices, see [the best IPTV player apps compared](/blog/best-iptv-player-apps).",
           ],
           table: {
             caption: "IPTV player apps for Fire TV",
@@ -638,7 +638,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Once your player is installed and your login is added, CENLIX works like any other channel lineup on your Fire TV remote. If you get stuck, see the [IPTV troubleshooting guide](/blog/iptv-troubleshooting) or [contact support](/contact) with your Fire TV model, your player app and what you see on screen. Don't have a login yet? [Request a free trial](" +
+        "Once your player is installed and your login is added, [CENLIX](/) works like any other channel lineup on your Fire TV remote. If you get stuck, see the [IPTV troubleshooting guide](/blog/iptv-troubleshooting) or [contact support](/contact) with your Fire TV model, your player app and what you see on screen. Don't have a login yet? [Request a free trial](" +
         "/free-trial" +
         ") or [choose a plan](/pricing).",
     },
@@ -662,7 +662,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "gold",
     content: {
       intro:
-        "When you set up a player app, it usually asks how you want to log in: with an M3U playlist or with Xtream Codes. Both give you the same CENLIX channels, but they work differently, and the choice affects how your movies, series and program guide appear. **Short answer:** use Xtream Codes whenever your player supports it, and use the M3U playlist for players that don't.",
+        "When you set up a player app, it usually asks how you want to log in: with an M3U playlist or with Xtream Codes. Both give you the same [CENLIX](/) channels, but they work differently, and the choice affects how your movies, series and program guide appear. **Short answer:** use Xtream Codes whenever your player supports it, and use the M3U playlist for players that don't.",
       sections: [
         {
           heading: "WHAT IS AN M3U PLAYLIST?",
@@ -750,7 +750,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "WHAT ABOUT STALKER PORTAL (MAC ADDRESS) LOGINS?",
           body: [
             "Some players, including TiviMate, also support a third type called Stalker Portal. Instead of a username and password, the provider registers your device's MAC address and gives you a portal URL. It's mostly used by older set-top boxes.",
-            "CENLIX logins are delivered as Xtream Codes details and an M3U playlist URL, which work in almost every modern player, so most people never need a portal login.",
+            "[CENLIX](/) logins are delivered as Xtream Codes details and an M3U playlist URL, which work in almost every modern player, so most people never need a portal login.",
           ],
         },
         {
@@ -822,7 +822,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Both login types reach the same CENLIX service. Xtream Codes is the better experience where it's supported, and M3U is the universal fallback. For step-by-step instructions, see the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps) or the [setup steps for your device](/devices), and see [what's included in every plan](/features).",
+        "Both login types reach the same [CENLIX](/) service. Xtream Codes is the better experience where it's supported, and M3U is the universal fallback. For step-by-step instructions, see the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps) or the [setup steps for your device](/devices), and see [what's included in every plan](/features).",
     },
     sources: [
       { label: "Wikipedia: M3U (playlist format)", url: "https://en.wikipedia.org/wiki/M3U" },
@@ -845,7 +845,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "green",
     content: {
       intro:
-        "IPTV streams over your home internet connection, so your download speed decides how many screens can play at once and at what picture quality. The good news is that most US broadband plans are fast enough. The catch is that every stream needs its own share, and Wi-Fi often delivers far less than the speed you pay for.",
+        "IPTV streams over your home internet connection, so your download speed decides how many screens can play at once and at what picture quality. The good news is that most US broadband plans are fast enough. The catch is that every stream needs its own share, and Wi-Fi often delivers far less than the speed you pay for. This guide explains the planning figures we use at [CENLIX](/) and how to check your own connection.",
       sections: [
         {
           heading: "SPEED NEEDED PER STREAM",
@@ -876,7 +876,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "ADDING IT UP FOR SEVERAL SCREENS",
           body: [
             "Each simultaneous connection is a separate stream, so the speeds add up. This table uses the upper end of the FCC guidelines as a planning figure. For your exact mix of screens, use the [IPTV speed calculator](/tools/iptv-speed-calculator).",
-            "Then add a margin for everything else in the house. Phones updating apps, video calls and game downloads all share the same connection, and they don't stop because the TV is on. Our calculator adds 25% for this; it's our own rule of thumb, not an official figure.",
+            "Then add a margin for everything else in the house. Phones updating apps, video calls and game downloads all share the same connection, and they don't stop because the TV is on. The [CENLIX](/) speed calculator adds 25% for this; it's our own rule of thumb, not an official figure.",
           ],
           figure: {
             id: "speed-household",
@@ -979,7 +979,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "For most homes, a connection of 25 Mbps or more covers two Full HD screens with room to spare; 4K on several TVs needs far more. Test your speed where you watch, use Ethernet or 5GHz Wi-Fi where you can, and choose a connection count that matches the screens you'll use at once. The best way to be sure is to try it: [request a free trial](" +
+        "For most homes, a connection of 25 Mbps or more covers two Full HD screens with room to spare; 4K on several TVs needs far more. Test your speed where you watch, use Ethernet or 5GHz Wi-Fi where you can, and choose a connection count that matches the screens you'll use at once. The best way to be sure is to try [CENLIX](/) at home: [request a free trial](" +
         "/free-trial" +
         ") or [see our plans](/pricing).",
     },
@@ -1004,12 +1004,12 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "orange",
     content: {
       intro:
-        "Choosing the number of connections is the one decision that changes the price of a CENLIX plan more than its length. Pick too few and streams cut out when the family is watching; pick too many and you pay for screens you never use. This guide explains how connections work and how to count the right number.",
+        "Choosing the number of connections is the one decision that changes the price of a [CENLIX](/) plan more than its length. Pick too few and streams cut out when the family is watching; pick too many and you pay for screens you never use. This guide explains how connections work and how to count the right number.",
       sections: [
         {
           heading: "WHAT A CONNECTION IS",
           body: [
-            "A simultaneous connection is **one stream playing at the same time**. It isn't a device limit. You can install your player app and add your CENLIX login on as many TVs, phones and tablets as you like. The connection count only limits how many of them can play at once.",
+            "A simultaneous connection is **one stream playing at the same time**. It isn't a device limit. You can install your player app and add your [CENLIX](/) login on as many TVs, phones and tablets as you like. The connection count only limits how many of them can play at once.",
             "A paused or closed player doesn't use a connection. A player left running on a channel in an empty room does, so close the app when nobody is watching.",
           ],
           figure: {
@@ -1118,7 +1118,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Count the screens playing at your busiest moment, not the devices you own; close players nobody is watching; and check your bandwidth covers every stream. When you know your number, [compare plans by connections](/pricing#price-grid).",
+        "Count the screens playing at your busiest moment, not the devices you own; close players nobody is watching; and check your bandwidth covers every stream. When you know your number, compare [CENLIX](/) plans [by connection count](/pricing#price-grid).",
     },
   },
   {
@@ -1137,7 +1137,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "purple",
     content: {
       intro:
-        "Most IPTV problems come down to four things: the home network, the player app, the login details or the number of screens playing. Work through this guide in order. Start with the quick fixes, then find your symptom in the table.",
+        "Most IPTV problems come down to four things: the home network, the player app, the login details or the number of screens playing. Work through this guide in order. Start with the quick fixes, then find your symptom in the table. If you're a [CENLIX](/) customer and nothing here helps, our support team is there for the rest.",
       sections: [
         {
           heading: "START WITH THE QUICK FIXES",
@@ -1217,7 +1217,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           body: ["If nothing loads on any device, check these before anything else:"],
           list: [
             "**Is your internet working?** Open a website or another streaming app on the same device.",
-            "**Has your plan ended?** CENLIX plans don't renew automatically, so a login stops working at the end of its term until you order again.",
+            "**Has your plan ended?** [CENLIX](/) plans don't renew automatically, so a login stops working at the end of its term until you order again.",
             "**Did you copy the login exactly?** Re-enter the server address, username and password from your email.",
             "**Did the player update?** After a major update, some players need the playlist added again.",
             "**Is the device's date and time correct?** A wrong clock can stop secure connections and confuses the program guide.",
@@ -1256,7 +1256,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Start with the quick fixes, match your symptom to the table, and get your network right for lasting results. Setting up a device for the first time? See the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps) or the [Samsung and LG guide](/blog/iptv-on-samsung-lg-smart-tv).",
+        "Start with the quick fixes, match your symptom to the table, and get your network right for lasting results. Setting up a device for the first time? See the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps) or the [Samsung and LG guide](/blog/iptv-on-samsung-lg-smart-tv). [CENLIX](/) customers can also [contact support](/contact) with the details listed above.",
     },
   },
   {
@@ -1293,7 +1293,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "BEFORE YOU START",
           body: [],
           list: [
-            "Your CENLIX login from your activation email: an M3U playlist URL and an Xtream Codes login.",
+            "Your [CENLIX](/) login from your activation email: an M3U playlist URL and an Xtream Codes login.",
             "A phone or computer, to add your playlist on the player's website.",
             "Your TV connected to the internet, ideally with an Ethernet cable.",
           ],
@@ -1317,7 +1317,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "STEP 1: INSTALL A PLAYER FROM YOUR TV'S APP STORE",
           body: [
             "On a Samsung TV, open Apps from the home screen. On an LG TV, open the LG Content Store (called Apps on newer models). Search for \"IPTV\" or for a specific player such as IBO Player Pro, and install it.",
-            "Many smart TV players offer a free trial, then charge a small one-time activation fee per TV. That fee is paid to the app's developer and is separate from your CENLIX subscription. Check the developer's current price before you pay.",
+            "Many smart TV players offer a free trial, then charge a small one-time activation fee per TV. That fee is paid to the app's developer and is separate from your [CENLIX](/) subscription. Check the developer's current price before you pay.",
           ],
         },
         {
@@ -1395,7 +1395,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Install a player from your TV's own store, note its device ID, and add your CENLIX playlist on the developer's website. If the TV app is limited, a streaming stick is an easy fallback. Want to try it on your TV first? [Request a free trial](" +
+        "Install a player from your TV's own store, note its device ID, and add your [CENLIX](/) playlist on the developer's website. If the TV app is limited, a streaming stick is an easy fallback. Want to try it on your TV first? [Request a free trial](" +
         "/free-trial" +
         "), or see [all compatible devices](/devices).",
     },
@@ -1434,13 +1434,13 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "HOW THE PRICING WORKS",
           body: [
             "Cable bills have traditionally included more than the advertised package price: charges for broadcast and regional sports programming, equipment rental for each box, and taxes. Since December 2024 (March 2025 for smaller operators), an FCC rule has required cable and satellite providers to show the all-in price of video programming, including those programming fees, as one prominent line in ads and on bills. Equipment rental, taxes and some other charges can still be listed separately, so check them when you compare.",
-            `An IPTV subscription like CENLIX has one published price, set by the plan length and the number of screens. CENLIX plans start at ${fromPrice} for 3 months, and [every price is listed](/pricing#price-grid). You'll also need a broadband connection, which many cable customers already pay for.`,
+            `An IPTV subscription like [CENLIX](/) has one published price, set by the plan length and the number of screens. CENLIX plans start at ${fromPrice} for 3 months, and [every price is listed](/pricing#price-grid). You'll also need a broadband connection, which many cable customers already pay for.`,
           ],
         },
         {
           heading: "IS IPTV CHEAPER THAN CABLE?",
           body: [
-            `For many households it is, but compare your own numbers rather than anyone's averages. Take your current cable bill and add up the TV part: the package, the programming fees shown in the all-in price, box rental for every TV and any TV-related taxes. Then compare it with an IPTV plan for the same number of screens. For example, a 12-month CENLIX plan for one screen costs ${yearly.priceFormatted}, which works out at ${yearly.pricePerMonth}.`,
+            `For many households it is, but compare your own numbers rather than anyone's averages. Take your current cable bill and add up the TV part: the package, the programming fees shown in the all-in price, box rental for every TV and any TV-related taxes. Then compare it with an IPTV plan for the same number of screens. For example, a 12-month [CENLIX](/) plan for one screen costs ${yearly.priceFormatted}, which works out at ${yearly.pricePerMonth}.`,
             "Two things can change the sums. If your internet is part of a cable bundle, dropping the TV part may change the price of your internet, so ask your provider what internet alone will cost. And if your current internet is too slow for the screens you need, an upgrade adds to the cost of switching.",
           ],
           callout: {
@@ -1494,7 +1494,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
             "**Flexibility:** short plans and no equipment to return when you leave.",
             "**Devices:** watch on the TVs, phones and computers you already own. See [compatible devices](/devices).",
             "**Price clarity:** one published price per plan, with no box rental.",
-            "**On-demand catalog:** CENLIX plans include movies and series alongside live channels. See [what's included](/features).",
+            "**On-demand catalog:** [CENLIX](/) plans include movies and series alongside live channels. See [what's included](/features).",
           ],
         },
         {
@@ -1570,7 +1570,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "green",
     content: {
       intro:
-        "An Electronic Program Guide, or EPG, is the on-screen TV guide: the grid that shows what's on each channel now and what's coming up next. On cable, the guide comes built into the box. With IPTV, your player app builds it from guide data supplied by your provider, which is why the guide can sometimes be empty or an hour out. This article explains how an IPTV EPG works, how to set it up and how to fix the usual problems.",
+        "An Electronic Program Guide, or EPG, is the on-screen TV guide: the grid that shows what's on each channel now and what's coming up next. On cable, the guide comes built into the box. With IPTV, your player app builds it from guide data supplied by your provider, which is why the guide can sometimes be empty or an hour out. This article explains how an IPTV EPG works, how to set it up and how to fix the usual problems. If you use [CENLIX](/), the guide data comes with your login.",
       sections: [
         {
           heading: "WHAT AN EPG SHOWS",
@@ -1586,7 +1586,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "HOW AN EPG WORKS WITH YOUR SUBSCRIPTION",
           body: [
-            "When you activate your CENLIX IPTV subscription, your account includes access to our EPG data feed (often formatted in XMLTV). Your playback application downloads this schedule file and maps broadcast titles, episode summaries, and air times to each corresponding channel.",
+            "When you activate your [CENLIX](/) IPTV subscription, your account includes access to our EPG data feed (often formatted in XMLTV). Your playback application downloads this schedule file and maps broadcast titles, episode summaries, and air times to each corresponding channel.",
             "The mapping works through channel IDs. Each channel in the guide data has an ID, and each channel in your playlist carries a matching tvg-id. When the two match, the player puts the right schedule next to the right channel. When they don't, that channel shows \"No information\" even though it plays normally.",
             "With an Xtream Codes login, most players load the guide automatically. With an M3U playlist, you may need to add the guide address separately. [See the difference between M3U and Xtream Codes](/blog/m3u-vs-xtream-codes).",
           ],
@@ -1675,7 +1675,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "A working guide makes IPTV feel like the TV you're used to. Use an Xtream Codes login where you can so the guide loads automatically, keep your device's time zone correct, and set the player to update the guide daily. See [what's included in every CENLIX plan](/features), or [request a free trial](/free-trial) to see the guide on your own TV.",
+        "A working guide makes IPTV feel like the TV you're used to. With [CENLIX](/), use an Xtream Codes login where you can so the guide loads automatically, keep your device's time zone correct, and set the player to update the guide daily. See [what's included in every CENLIX plan](/features), or [request a free trial](/free-trial) to see the guide on your own TV.",
     },
   },
   {
@@ -1694,7 +1694,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
     theme: "purple",
     content: {
       intro:
-        "Live TV can't wait for a slow connection the way a download can, so IPTV shows up weaknesses in a home network that other apps hide. The good news is that most buffering at home is caused by the last few yards, between the router and the TV, and that's the part you can fix yourself, often for free. Start by checking how much speed you actually need: [IPTV internet speed requirements](/blog/iptv-internet-speed-requirements).",
+        "Live TV can't wait for a slow connection the way a download can, so IPTV shows up weaknesses in a home network that other apps hide. The good news is that most buffering at home is caused by the last few yards, between the router and the TV, and that's the part you can fix yourself, often for free, whether you use [CENLIX](/) or any other IPTV service. Start by checking how much speed you actually need: [IPTV internet speed requirements](/blog/iptv-internet-speed-requirements).",
       sections: [
         {
           heading: "1. MEASURE BEFORE YOU CHANGE ANYTHING",
@@ -1771,7 +1771,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "8. DO YOU NEED A VPN FOR IPTV?",
           body: [
-            "No. A VPN isn't needed to watch IPTV. Some people use one for privacy, but it sends your traffic on a longer route through the VPN's servers, which can lower your speed and add buffering, especially on streaming sticks with modest processors.",
+            "No. A VPN isn't needed to watch IPTV, including [CENLIX](/). Some people use one for privacy, but it sends your traffic on a longer route through the VPN's servers, which can lower your speed and add buffering, especially on streaming sticks with modest processors.",
             "If you use a VPN, test playback with it switched on and off. If streams are smoother without it, that's your answer for the TV.",
           ],
         },
@@ -1795,7 +1795,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
       ],
       conclusion:
-        "Measure first, then fix the weakest link: a cable to the main TV, the 5GHz band, a better router position, or mesh for a large home. Keep big downloads away from movie night and restart your equipment when buffering starts suddenly. If one device still buffers, work through the [IPTV troubleshooting guide](/blog/iptv-troubleshooting), or [try CENLIX free](/free-trial) to test your setup.",
+        "Measure first, then fix the weakest link: a cable to the main TV, the 5GHz band, a better router position, or mesh for a large home. Keep big downloads away from movie night and restart your equipment when buffering starts suddenly. If one device still buffers, work through the [IPTV troubleshooting guide](/blog/iptv-troubleshooting), or try [CENLIX](/) with a [free trial](/free-trial) to test your setup.",
     },
   },
 ];

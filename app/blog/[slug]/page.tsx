@@ -12,6 +12,7 @@ import {
 import { blogPosts, BlogPost } from "@/lib/blogData";
 import BlogCover from "@/components/BlogCover";
 import BlogFigure from "@/components/BlogFigure";
+import ArticleCta from "@/components/ArticleCta";
 import RichText from "@/components/RichText";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -350,6 +351,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
               <RichText text={post.content.conclusion} />
             </p>
           </div>
+
+          {/* Call to action */}
+          <ArticleCta />
 
           {post.sources && post.sources.length > 0 && (
             <div className="pt-6 border-t border-brand-black/10">
