@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Search, Calendar, Clock, ArrowUpRight } from "lucide-react";
 import { blogPosts } from "@/lib/blogData";
-import WaveMesh from "@/components/WaveMesh";
+import BlogCover from "@/components/BlogCover";
 
 const categories = ["ALL", "SUBSCRIPTIONS", "GUIDES", "DEVICES", "STREAMING TIPS"];
 
@@ -83,9 +83,9 @@ export default function BlogClient() {
                 key={post.slug}
                 className="group rounded-4xl bg-white border border-brand-black/5 shadow-card hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden"
               >
-                {/* Visual Top Container with 3D Wave Mesh Texture */}
+                {/* Article cover illustration */}
                 <div className="relative h-48 sm:h-52 w-full overflow-hidden">
-                  <WaveMesh theme={post.theme} showDots={true} intensity="medium" />
+                  <BlogCover slug={post.slug} theme={post.theme} />
 
                   {/* Category Pill Tag */}
                   <div className="absolute top-4 left-4 z-10">

@@ -10,7 +10,7 @@ import {
   Info,
 } from "lucide-react";
 import { blogPosts, BlogPost } from "@/lib/blogData";
-import WaveMesh from "@/components/WaveMesh";
+import BlogCover from "@/components/BlogCover";
 import RichText from "@/components/RichText";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -188,19 +188,12 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </div>
 
-        {/* Hero Feature Banner with 3D Wave Mesh */}
+        {/* Article cover illustration */}
         <div className="rounded-[36px] overflow-hidden relative shadow-xl border border-brand-black/5 h-64 sm:h-80 w-full mb-12">
-          <WaveMesh theme={post.theme} showDots={true} intensity="vibrant" />
-          <div className="absolute inset-0 flex items-center justify-center p-6">
-            <div className="p-6 sm:p-8 rounded-3xl bg-black/60 backdrop-blur-xl border border-white/20 text-center max-w-md">
-              <span className="text-xs font-condensed font-bold tracking-widest text-brand-green uppercase block mb-1">
-                CENLIX KNOWLEDGEBASE
-              </span>
-              <span className="font-display uppercase text-2xl sm:text-3xl text-white tracking-wide block">
-                {post.category}
-              </span>
-            </div>
-          </div>
+          <BlogCover slug={post.slug} theme={post.theme} />
+          <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-[11px] font-condensed font-bold tracking-wider uppercase border border-white/15">
+            {post.category}
+          </span>
         </div>
 
         {/* Article Body Content */}

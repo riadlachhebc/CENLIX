@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock, ArrowUpRight } from "lucide-react";
 import { blogPosts } from "@/lib/blogData";
-import WaveMesh from "./WaveMesh";
+import BlogCover from "@/components/BlogCover";
 
 export const BlogSection: React.FC = () => {
   const featuredPosts = blogPosts.slice(0, 3);
@@ -38,9 +38,9 @@ export const BlogSection: React.FC = () => {
               key={post.slug}
               className="group rounded-4xl bg-white border border-brand-black/5 shadow-card hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden"
             >
-              {/* Card Banner with 3D Wave Mesh Texture */}
+              {/* Article cover illustration */}
               <div className="relative h-48 sm:h-52 w-full overflow-hidden">
-                <WaveMesh theme={post.theme} showDots={true} intensity="medium" />
+                <BlogCover slug={post.slug} theme={post.theme} />
 
                 {/* Category Pill Tag */}
                 <div className="absolute top-4 left-4 z-10">
