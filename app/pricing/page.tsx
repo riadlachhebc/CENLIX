@@ -129,7 +129,7 @@ export default function PricingPage() {
     },
     {
       title: "How you can pay",
-      text: `${capitalize(paymentMethodsSentence())}. Send your order on WhatsApp or by email and our team replies with payment instructions. You pay once per plan: plans don't renew automatically.`,
+      text: `${capitalize(paymentMethodsSentence())}. Order on WhatsApp from your plan and our team replies with payment instructions. You pay once per plan: plans don't renew automatically.`,
     },
     {
       title: "What happens after you pay",

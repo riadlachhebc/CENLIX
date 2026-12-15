@@ -14,6 +14,7 @@ import {
   Star,
   Zap,
   Sparkles,
+  MessageCircle,
 } from "lucide-react";
 import WaveMesh from "./WaveMesh";
 import {
@@ -28,7 +29,21 @@ import {
 import {
   BUSINESS,
   paymentMethodsSentence,
+  whatsappLink,
 } from "@/lib/businessFacts";
+
+/** The WhatsApp message a plan button pre-fills; the customer can edit it before sending. */
+function planOrderMessage(months: DurationMonths, connections: ConnectionCount, price: string): string {
+  return [
+    "Hi CENLIX, I'd like to order a subscription:",
+    `Plan: ${months} ${months === 1 ? "month" : "months"}`,
+    `Connections: ${connections}`,
+    `Price: ${price}`,
+    "",
+    "My device:",
+    "How I'd like to pay:",
+  ].join("\n");
+}
 
 interface PricingSectionProps {
   isStandalonePage?: boolean;
@@ -131,6 +146,16 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
                 const isHero = plan.highlight; // 12-Month plan
                 const priceData = getSubscriptionPrice(plan.months, selectedConnections);
                 const checkoutUrl = `/checkout?duration=${plan.months}&connections=${selectedConnections}`;
+                // Plan buttons open WhatsApp with the order written out. With no
+                // number configured they fall back to the order page.
+                const whatsappHref = priceData.isAvailable
+                  ? whatsappLink(planOrderMessage(plan.months, selectedConnections, priceData.priceFormatted))
+                  : "";
+                const ctaClass = `w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-sm transition-all text-center flex items-center justify-center gap-2 group ${
+                  isHero
+                    ? "gradient-orange-cta text-white shadow-glow hover:brightness-110 active:scale-95"
+                    : "bg-white/10 hover:bg-brand-orange hover:text-white text-white border border-white/20 active:scale-95"
+                }`;
 
                 return (
                   <div
@@ -206,15 +231,19 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
                       {/* CTA Button */}
                       <div className="my-5">
-                        {priceData.isAvailable ? (
-                          <Link
-                            href={checkoutUrl}
-                            className={`w-full py-3.5 rounded-full font-condensed font-bold tracking-wider text-sm transition-all text-center flex items-center justify-center gap-2 group ${
-                              isHero
-                                ? "gradient-orange-cta text-white shadow-glow hover:brightness-110 active:scale-95"
-                                : "bg-white/10 hover:bg-brand-orange hover:text-white text-white border border-white/20 active:scale-95"
-                            }`}
+                        {whatsappHref ? (
+                          <a
+                            href={whatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={ctaClass}
                           >
+                            <MessageCircle aria-hidden="true" className="w-4 h-4" />
+                            <span>ORDER ON WHATSAPP</span>
+                            <span className="sr-only">: {plan.months} {plan.months === 1 ? "month" : "months"}, {selectedConnections} {selectedConnections === 1 ? "connection" : "connections"} (opens WhatsApp)</span>
+                          </a>
+                        ) : priceData.isAvailable ? (
+                          <Link href={checkoutUrl} className={ctaClass}>
                             <span>{isHero ? "GET STARTED NOW" : "CHOOSE PLAN"}</span>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </Link>

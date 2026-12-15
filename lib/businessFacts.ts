@@ -17,12 +17,12 @@ export const BUSINESS = {
   },
 
   /**
-   * TODO(owner): add the WhatsApp number in international format, digits only,
-   * e.g. "15551234567" for +1 555 123 4567.
-   * While empty, trial requests and orders fall back to a pre-filled email to
+   * WhatsApp number for orders, trial requests and support, in international
+   * format, digits only (confirmed by the owner, December 15, 2026: +212 763 569 826).
+   * If emptied, trial requests and orders fall back to a pre-filled email to
    * supportEmail.
    */
-  whatsappNumber: "",
+  whatsappNumber: "212763569826",
 
   /** Plans are paid once per term and do not renew automatically. */
   renewal: "manual" as const,

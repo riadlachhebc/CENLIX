@@ -46,7 +46,7 @@ export const homeFaqs: FaqItem[] = [
     category: "BILLING",
     question: "HOW DO I PURCHASE A SUBSCRIPTION?",
     answer:
-      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then continue to the order page. Add your details and send your order on WhatsApp or by email; our team replies with payment instructions. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
+      `On the [Pricing page](/pricing), choose your plan length (1, 3, 6, or 12 months) and the number of simultaneous connections (1 to 4), then select Order on WhatsApp. WhatsApp opens with your plan and price already written; add your device and how you'd like to pay, send it, and our team replies with payment instructions. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation.`,
   },
   {
     id: "activation-process",

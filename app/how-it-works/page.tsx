@@ -47,7 +47,7 @@ export default function HowItWorksPage() {
       num: "02",
       badge: "STEP TWO",
       title: "SEND YOUR ORDER AND PAY",
-      desc: `Add your details on the order page and send your order on WhatsApp or by email. Our team replies with payment instructions; we accept ${paymentMethodsSentence()}. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. You pay once per plan, and plans don't renew automatically.`,
+      desc: `Select Order on WhatsApp on your plan. WhatsApp opens with your plan and price already written; send the message and our team replies with payment instructions. We accept ${paymentMethodsSentence()}. Your login details are emailed to you, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. You pay once per plan, and plans don't renew automatically.`,
       details: [
         "Enter your email address carefully: it's where your login is sent",
         "Tell us your main device and preferred player app so we can include the right setup notes",
