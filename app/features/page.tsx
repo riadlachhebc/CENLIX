@@ -3,6 +3,8 @@ import RichText from "@/components/RichText";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import Image from "next/image";
+import multiDevice from "@/assets/brand/multi-device.webp";
 import {
   Tv,
   Film,
@@ -161,6 +163,23 @@ export default function FeaturesPage() {
             </div>
           ))}
         </div>
+
+        {/* One subscription on every screen */}
+        <figure className="mt-20 sm:mt-28 max-w-5xl mx-auto">
+          <Image
+            src={multiDevice}
+            alt="The same live football game playing on a TV, a laptop, a tablet and a phone"
+            placeholder="blur"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="w-full h-auto rounded-4xl shadow-card"
+          />
+          <figcaption className="mt-4 text-center text-sm text-brand-gray font-sans">
+            Watch on your TV, laptop, tablet or phone. Plans cover 1 to 4 screens at once.{" "}
+            <Link href="/blog/simultaneous-connections-explained" className="text-brand-orange-dark font-semibold underline underline-offset-2">
+              How connections work
+            </Link>
+          </figcaption>
+        </figure>
 
         {/* Feature Comparison Matrix */}
         <div className="mt-20 sm:mt-28 rounded-4xl bg-brand-black text-white p-8 sm:p-12 border border-white/10">
