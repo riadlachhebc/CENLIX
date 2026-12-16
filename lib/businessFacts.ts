@@ -35,20 +35,21 @@ export const BUSINESS = {
   refundCases: ["duplicate-charge", "unresolved-service-failure-72h"] as const,
 
   /**
-   * TODO(owner): registered business name and US state, e.g. "CENLIX LLC (Wyoming)".
-   * Shown in the terms and privacy policy. Must be filled before launch.
+   * Registered business name and US state, e.g. "CENLIX LLC (Wyoming)".
+   * Empty for now (no company registered yet): the terms and privacy policy
+   * then name the operator as "CENLIX". Fill this in once a company exists.
    */
   legalEntity: "",
 
   /**
-   * TODO(owner): set to true only after a lawyer has reviewed the privacy
-   * policy, terms, refund and cancellation policies. While false, each policy
-   * page shows a visible "draft pending legal review" notice.
+   * Shows a "draft pending legal review" notice on the privacy policy, terms,
+   * refund and cancellation pages. The owner published them without the notice
+   * on December 16, 2026; they have not been reviewed by a lawyer.
    */
-  policiesLegallyReviewed: false,
+  showPolicyDraftNotice: false,
 
   /** Date the policy pages were last revised. */
-  policiesUpdated: "December 10, 2026",
+  policiesUpdated: "December 16, 2026",
 
   connections: {
     /** What happens when more screens play than the plan allows. */
@@ -97,9 +98,15 @@ export function orderHref(subject: string, message: string): string {
   );
 }
 
-/** Legal entity line for policies, with a visible placeholder until set. */
-export function legalEntityName(): string {
-  return BUSINESS.legalEntity || "[LEGAL BUSINESS NAME AND STATE — REQUIRED BEFORE LAUNCH]";
+/**
+ * Who the policies are an agreement with: the registered company once
+ * BUSINESS.legalEntity is set, otherwise the brand name.
+ * e.g. 'CENLIX LLC (Wyoming) ("CENLIX", "we", "us")' or 'CENLIX ("we", "us")'.
+ */
+export function legalPartyClause(): string {
+  return BUSINESS.legalEntity
+    ? `${BUSINESS.legalEntity} ("CENLIX", "we", "us")`
+    : `CENLIX ("we", "us")`;
 }
 
 /** "credit and debit cards, PayPal, Venmo, Cash App and cryptocurrency" */

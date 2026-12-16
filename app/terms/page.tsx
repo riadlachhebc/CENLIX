@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
 import {
   BUSINESS,
-  legalEntityName,
+  legalPartyClause,
   paymentMethodsSentence,
 } from "@/lib/businessFacts";
 
@@ -16,16 +16,17 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /*
- * Draft written from confirmed business facts (lib/businessFacts.ts).
- * Sections 9, 10 and 12 are standard clauses that a lawyer must review and
- * adapt; governing law depends on the registered entity's state.
- * TODO(owner): fill BUSINESS.legalEntity and the governing-law state.
+ * Written from confirmed business facts (lib/businessFacts.ts). Published by
+ * the owner on December 16, 2026 without legal review. Sections 9, 10 and 12
+ * are standard clauses worth having a lawyer review.
+ * The governing-law sentence was removed until a company and state exist;
+ * add it back to section 12 then.
  */
 const sections: PolicySection[] = [
   {
     heading: "1. ABOUT THESE TERMS",
     body: [
-      `These terms are an agreement between you and ${legalEntityName()} ("CENLIX", "we", "us"). By ordering or using a CENLIX subscription, you agree to them. If you don't agree, please don't order or use the service.`,
+      `These terms are an agreement between you and ${legalPartyClause()}. By ordering or using a CENLIX subscription, you agree to them. If you don't agree, please don't order or use the service.`,
     ],
   },
   {
@@ -102,7 +103,7 @@ const sections: PolicySection[] = [
   {
     heading: "12. CHANGES AND GOVERNING LAW",
     body: [
-      "We may update these terms. Changes don't affect a plan term you've already paid for, unless the law requires otherwise. These terms are governed by the laws of [STATE — REQUIRED BEFORE LAUNCH], United States.",
+      "We may update these terms. Changes don't affect a plan term you've already paid for, unless the law requires otherwise.",
     ],
   },
 ];

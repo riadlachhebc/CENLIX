@@ -43,7 +43,7 @@ export default function PolicyPage({ eyebrow, title, summary, sections }: Policy
           <p className="text-sm font-mono text-brand-gray">Last updated: {BUSINESS.policiesUpdated}</p>
         </div>
 
-        {!BUSINESS.policiesLegallyReviewed && (
+        {BUSINESS.showPolicyDraftNotice && (
           <div
             role="note"
             className="mb-8 p-5 rounded-3xl bg-white border-2 border-brand-black flex items-start gap-3 text-sm font-sans text-brand-black"

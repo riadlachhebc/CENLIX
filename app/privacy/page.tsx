@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import PolicyPage, { PolicySection } from "@/components/PolicyPage";
-import { BUSINESS, legalEntityName, paymentMethodsSentence } from "@/lib/businessFacts";
+import { BUSINESS, legalPartyClause, paymentMethodsSentence } from "@/lib/businessFacts";
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
@@ -23,7 +23,7 @@ const sections: PolicySection[] = [
   {
     heading: "1. WHO WE ARE",
     body: [
-      `This website (cenlix.com) and the CENLIX IPTV subscription service are operated by ${legalEntityName()} ("CENLIX", "we", "us"). This policy explains what personal information we collect, why, and the choices you have.`,
+      `This website (cenlix.com) and the CENLIX IPTV subscription service are operated by ${legalPartyClause()}. This policy explains what personal information we collect, why, and the choices you have.`,
     ],
   },
   {
