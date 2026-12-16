@@ -2,10 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SITE_HOST } from "@/lib/seo";
 
 /**
- * 1. Host redirects: www.cenlixiptv.com and the old cenlix.com domain
- *    (with or without www) are sent to https://cenlixiptv.com with a 301,
- *    keeping the path and query, so links and rankings consolidate on one host.
- *    They only take effect once those domains point at this deployment.
+ * 1. Host redirect: www.cenlixiptv.com is sent to https://cenlixiptv.com with
+ *    a 301, keeping the path and query, so links and rankings consolidate on
+ *    one host. It takes effect once www points at this deployment.
  *
  * 2. Staging guard: tells search engines not to index any copy of the site that
  *    isn't served from the production domain (preview deployments, staging
@@ -18,7 +17,7 @@ import { SITE_HOST } from "@/lib/seo";
  * a staging host. Check on launch day that https://cenlixiptv.com responses
  * carry no X-Robots-Tag header.
  */
-const REDIRECT_TO_PRIMARY = new Set([`www.${SITE_HOST}`, "cenlix.com", "www.cenlix.com"]);
+const REDIRECT_TO_PRIMARY = new Set([`www.${SITE_HOST}`]);
 
 export function middleware(request: NextRequest) {
   const rawHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";

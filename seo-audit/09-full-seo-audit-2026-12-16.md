@@ -286,18 +286,22 @@ Policy and contact pages are naturally short. `/how-it-works` and `/features` ar
 
 The owner will buy and use **cenlixiptv.com**. On December 16, Verisign RDAP returned 404 for it, so it wasn't registered yet.
 
+**Correction: cenlix.com isn't the owner's domain.** It belongs to someone else (registered since 2010). Everything this report says about cenlix.com describes that other domain:
+- its DNS records;
+- its 2013–2021 history;
+- its backlinks.
+
+None of that affects this site. C1 (site not online) and C2 (no mailbox) now apply to cenlixiptv.com. The site doesn't link to, redirect from or mention cenlix.com.
+
 - **One setting.** The domain now lives in `SITE_HOST` (`lib/seo.ts`). Canonicals, Open Graph, schema, the sitemap, robots.txt, llms.txt and the privacy policy all read from it.
 - **Email.** The support address is now **support@cenlixiptv.com** (`BUSINESS.supportEmail`). That mailbox must exist, with MX, SPF, DKIM and DMARC records, before launch (C2).
-- **Redirects.** `middleware.ts` 301-redirects `www.cenlixiptv.com`, `cenlix.com` and `www.cenlix.com` to `https://cenlixiptv.com`, keeping the path and query. Tested with Host headers on the local build.
-  - This takes effect once those domains point at the deployment.
-  - Keep cenlix.com registered and pointed at the site so its old links pass to the new domain.
+- **Redirect.** `middleware.ts` 301-redirects `www.cenlixiptv.com` to `https://cenlixiptv.com`, keeping the path and query. It takes effect once `www` points at the deployment.
 - **Staging guard.** Any host other than `cenlixiptv.com` still gets `X-Robots-Tag: noindex, nofollow`.
 - **Updated launch checklist (C1).**
   1. Buy cenlixiptv.com.
-  2. Deploy and point both domains at the site.
+  2. Deploy and point `cenlixiptv.com` and `www.cenlixiptv.com` at the site.
   3. Confirm `https://cenlixiptv.com` has no `X-Robots-Tag`.
   4. Verify cenlixiptv.com in Search Console and submit `https://cenlixiptv.com/sitemap.xml`.
-  5. If cenlix.com is also verified, use Search Console's Change of Address tool.
 
 ### Fixes
 
