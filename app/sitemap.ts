@@ -1,108 +1,77 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blogData";
+import { BUSINESS } from "@/lib/businessFacts";
+import { SITE_URL } from "@/lib/seo";
+
+/**
+ * Date each page's main content last changed (not footer or styling tweaks).
+ * Update the date when you change a page's text, prices or facts: Google
+ * only trusts lastmod if it's accurate. Blog posts and the policy pages take
+ * their dates from blogData and BUSINESS.policiesUpdated automatically.
+ */
+const PAGE_UPDATED: Record<string, string> = {
+  "/": "2026-12-16",
+  "/pricing": "2026-12-16",
+  "/free-trial": "2026-12-10",
+  "/features": "2026-12-16",
+  "/devices": "2026-12-16",
+  "/how-it-works": "2026-12-16",
+  "/faq": "2026-12-16",
+  "/about": "2026-12-16",
+  "/contact": "2026-12-16",
+  "/tools/iptv-speed-calculator": "2026-12-15",
+};
+
+const POLICY_PATHS = ["/privacy", "/terms", "/refund-policy", "/cancellation-policy"];
+
+const PRIORITY: Record<string, number> = {
+  "/": 1.0,
+  "/pricing": 0.9,
+  "/free-trial": 0.8,
+  "/features": 0.8,
+  "/devices": 0.8,
+  "/how-it-works": 0.8,
+  "/blog": 0.7,
+  "/faq": 0.7,
+  "/about": 0.6,
+  "/contact": 0.6,
+  "/tools/iptv-speed-calculator": 0.7,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://cenlix.com";
-  const staticRevisionDate = new Date("2026-11-01T00:00:00Z");
-  // Pages whose content changed in the Phase 2 content update.
-  const contentUpdateDate = new Date("2026-12-10T00:00:00Z");
+  const url = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+  const newestPost = blogPosts.reduce((latest, p) => (p.updatedAtISO > latest ? p.updatedAtISO : latest), "");
 
-  // Core commercial and informational routes
-  const staticRoutes: MetadataRoute.Sitemap = [
+  const staticRoutes: MetadataRoute.Sitemap = Object.entries(PAGE_UPDATED).map(([path, date]) => ({
+    url: url(path),
+    lastModified: new Date(`${date}T00:00:00Z`),
+    changeFrequency: path === "/" || path === "/pricing" ? "weekly" : "monthly",
+    priority: PRIORITY[path] ?? 0.5,
+  }));
+
+  // The blog index changes whenever a post is added or updated.
+  const blogIndex: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "daily",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: contentUpdateDate,
+      url: url("/blog"),
+      lastModified: new Date(newestPost > "2026-12-16" ? newestPost : "2026-12-16T00:00:00Z"),
       changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/free-trial`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/features`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/devices`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/how-it-works`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/faq`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: staticRevisionDate,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tools/iptv-speed-calculator`,
-      lastModified: contentUpdateDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    // Legal & compliance routes (low priority)
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: staticRevisionDate,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      lastModified: staticRevisionDate,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/refund-policy`,
-      lastModified: staticRevisionDate,
-      changeFrequency: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/cancellation-policy`,
-      lastModified: staticRevisionDate,
-      changeFrequency: "monthly",
-      priority: 0.3,
+      priority: PRIORITY["/blog"],
     },
   ];
 
-  // Dynamic knowledgebase articles
+  const policyRoutes: MetadataRoute.Sitemap = POLICY_PATHS.map((path) => ({
+    url: url(path),
+    lastModified: new Date(`${BUSINESS.policiesUpdated} 00:00:00 UTC`),
+    changeFrequency: "yearly",
+    priority: 0.3,
+  }));
+
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: url(`/blog/${post.slug}`),
     lastModified: new Date(post.updatedAtISO),
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...blogIndex, ...policyRoutes, ...blogRoutes];
 }

@@ -148,10 +148,10 @@ export default function ContactClient() {
                       EMAIL INQUIRIES
                     </span>
                     <a
-                      href="mailto:support@cenlix.com"
+                      href={`mailto:${BUSINESS.supportEmail}`}
                       className="font-semibold text-brand-black hover:text-brand-orange transition-colors"
                     >
-                      support@cenlix.com
+                      {BUSINESS.supportEmail}
                     </a>
                   </div>
                 </div>

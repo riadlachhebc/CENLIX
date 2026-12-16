@@ -5,7 +5,8 @@
  * Do not add anything here that has not been confirmed.
  */
 export const BUSINESS = {
-  supportEmail: "support@cenlix.com",
+  /** Mailbox on the production domain (lib/seo.ts SITE_HOST). Must exist before launch. */
+  supportEmail: "support@cenlixiptv.com",
 
   /** Typical time from confirmed payment to credentials arriving by email. */
   credentialDeliveryMinutes: 5,

@@ -113,7 +113,7 @@ export default function PricingPage() {
   const beforeYouBuy = [
     {
       title: "Try it free for 24 hours",
-      text: `Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test CENLIX on your own TV, player app and internet connection before you pay. [Request a free trial](/free-trial).`,
+      text: `Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test CENLIX on your own TV, player app and internet connection before you pay. [Request a free trial](/free-trial), and use our checklist on [how to choose the best IPTV service](/blog/how-to-choose-an-iptv-subscription-us) to know what to test.`,
     },
     {
       title: "Check your device",

@@ -48,7 +48,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       publishedTime: post.publishedAtISO,
       modifiedTime: post.updatedAtISO,
     },
+    image: articleImage(post),
   });
+}
+
+/** Per-article share image, drawn by app/og/[slug]/route.tsx. */
+function articleImage(post: BlogPost) {
+  return { url: `${SITE_URL}/og/${post.slug}`, width: 1200, height: 630, alt: post.title };
 }
 
 const CALLOUT_LABEL = { tip: "TIP", important: "IMPORTANT", note: "NOTE" } as const;
@@ -101,7 +107,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         url: `${SITE_URL}/logo.png`,
       },
     },
-    image: `${SITE_URL}/og-image.png`,
+    image: articleImage(post).url,
   };
 
   const breadcrumbJsonLd = {
@@ -168,7 +174,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Meta Bar */}
         <div className="py-4 border-y border-brand-black/10 flex flex-wrap items-center justify-between gap-4 text-xs font-condensed tracking-wider font-semibold text-brand-black/70 mb-10">
           <div className="flex items-center gap-2">
-            <span className="font-bold uppercase text-brand-black">CENLIX EDITORIAL TEAM</span>
+            <Link href="/about" className="font-bold uppercase text-brand-black hover:text-brand-orange transition-colors">
+              CENLIX EDITORIAL TEAM
+            </Link>
           </div>
 
           <div className="flex items-center gap-4 text-brand-gray">

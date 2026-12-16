@@ -99,6 +99,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/about" className="text-white/70 hover:text-white transition-colors">
+                  About CENLIX
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-white/70 hover:text-white transition-colors">
                   Contact Customer Support
                 </Link>

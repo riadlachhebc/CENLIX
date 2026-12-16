@@ -39,7 +39,7 @@ export const homeFaqs: FaqItem[] = [
     category: "SUBSCRIPTION",
     question: "IS THERE A FREE TRIAL?",
     answer:
-      `Yes. You can request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} to test CENLIX on your own device, player app and internet connection before you pay. [See how the free trial works](/free-trial).`,
+      `Yes. You can request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} to test CENLIX on your own device, player app and internet connection before you pay. [See how the free trial works](/free-trial), and use our [buyer's checklist](/blog/how-to-choose-an-iptv-subscription-us) to know what to test.`,
   },
   {
     id: "how-to-purchase",
@@ -81,7 +81,7 @@ export const homeFaqs: FaqItem[] = [
     category: "ACTIVATION",
     question: "HOW CAN I CONTACT CUSTOMER SUPPORT?",
     answer:
-      "Our customer support team can assist with subscription inquiries, activation instructions, and supported device setup through our [Contact page](/contact) or by emailing support@cenlix.com.",
+      `Our customer support team can assist with subscription inquiries, activation instructions, and supported device setup through our [Contact page](/contact) or by emailing ${BUSINESS.supportEmail}.`,
   },
   {
     id: "renewals-and-cancellations",
@@ -146,7 +146,7 @@ export const allCategorizedFaqs: Record<string, FaqItem[]> = {
       category: "DEVICES",
       question: "WHAT INTERNET SPEED DO I NEED?",
       answer:
-        "It depends on picture quality and how many screens play at once: each stream needs its own bandwidth. A wired or 5GHz Wi-Fi connection also helps more than many people expect. [Work out the speed you need with our calculator](/tools/iptv-speed-calculator).",
+        "It depends on picture quality and how many screens play at once: each stream needs its own bandwidth. A wired or 5GHz Wi-Fi connection also helps more than many people expect ([how to improve your home Wi-Fi](/blog/improving-home-internet-connection-for-streaming)). [Work out the speed you need with our calculator](/tools/iptv-speed-calculator).",
     },
   ],
   BILLING: [

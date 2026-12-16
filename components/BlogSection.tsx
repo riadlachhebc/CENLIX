@@ -1,11 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock, ArrowUpRight } from "lucide-react";
-import { blogPosts } from "@/lib/blogData";
+import { blogPosts, FEATURED_SLUGS } from "@/lib/blogData";
 import BlogCover from "@/components/BlogCover";
 
 export const BlogSection: React.FC = () => {
-  const featuredPosts = blogPosts.slice(0, 3);
+  const featuredPosts = FEATURED_SLUGS.map((slug) => blogPosts.find((p) => p.slug === slug)).filter(
+    (p): p is (typeof blogPosts)[number] => Boolean(p)
+  );
 
   return (
     <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-brand-bg relative">

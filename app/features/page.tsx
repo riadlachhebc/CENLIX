@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import WaveMesh from "@/components/WaveMesh";
 import EntertainmentScreenMockup from "@/components/EntertainmentScreenMockup";
-import { SERVICE_CATALOG } from "@/lib/pricingData";
+import { SERVICE_CATALOG, getSubscriptionPrice } from "@/lib/pricingData";
+import { BUSINESS } from "@/lib/businessFacts";
 
 export const metadata: Metadata = pageMetadata({
   path: "/features",
@@ -201,22 +202,80 @@ export default function FeaturesPage() {
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Contract Commitment</td>
-                  <td className="py-4 px-4 text-brand-green font-bold">3, 6, or 12 Month Term Choice</td>
-                  <td className="py-4 px-4 text-white/60">12 - 24 Month Rigid Agreements</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">3, 6, or 12 Month Term Choice, No Auto-Renewal</td>
+                  <td className="py-4 px-4 text-white/60">Varies; promotional prices can require a term</td>
                 </tr>
                 <tr>
-                  <td className="py-4 px-4 font-semibold text-white">Simultaneous Connections</td>
-                  <td className="py-4 px-4 text-brand-green font-bold">1 to 4 Configurable Connections</td>
-                  <td className="py-4 px-4 text-white/60">Extra box fees per TV ($10-25/mo)</td>
+                  <td className="py-4 px-4 font-semibold text-white">Extra Screens</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">1 to 4 Simultaneous Connections</td>
+                  <td className="py-4 px-4 text-white/60">Often an extra box and fee per TV</td>
                 </tr>
                 <tr>
                   <td className="py-4 px-4 font-semibold text-white">Electronic Program Guide (EPG)</td>
                   <td className="py-4 px-4 text-brand-green font-bold">Included in Every Plan</td>
-                  <td className="py-4 px-4 text-white/60">Often Requires Extra Guide Fee</td>
+                  <td className="py-4 px-4 text-white/60">Built into the provider&apos;s box</td>
+                </tr>
+                <tr>
+                  <td className="py-4 px-4 font-semibold text-white">Try Before You Commit</td>
+                  <td className="py-4 px-4 text-brand-green font-bold">Free {BUSINESS.freeTrial.hours}-Hour Trial</td>
+                  <td className="py-4 px-4 text-white/60">Varies by provider</td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </div>
+
+        {/* Same catalog on every plan + FAQ */}
+        <div className="mt-20 sm:mt-28 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <section className="rounded-4xl bg-white p-8 sm:p-10 border border-brand-black/5 shadow-card space-y-4">
+            <h2 className="font-display uppercase text-3xl text-brand-black">THE SAME CATALOG ON EVERY PLAN</h2>
+            <p className="text-base text-brand-gray font-sans leading-relaxed">
+              <RichText
+                text={`Every CENLIX plan includes the full catalog: live channels, movies, series and the program guide. Plans only differ in length (3, 6 or 12 months) and in how many screens can play at once (1 to 4). Prices start at ${getSubscriptionPrice(3, 1).priceFormatted}, and longer plans cost less per month. [Compare every price](/pricing#price-grid).`}
+              />
+            </p>
+            <h3 className="font-condensed font-bold uppercase tracking-wider text-lg text-brand-black pt-2">WHAT YOU NEED TO WATCH</h3>
+            <ul className="list-disc pl-5 space-y-2 text-base text-brand-gray font-sans leading-relaxed marker:text-brand-orange">
+              <li>
+                <RichText text="A supported device: Fire TV, Android TV, Apple TV, a Samsung or LG smart TV, a phone or a computer. [Check your device](/devices)." />
+              </li>
+              <li>
+                <RichText text="A player app such as TiviMate, UHF or IPTV Smarters. [Compare IPTV player apps](/blog/best-iptv-player-apps)." />
+              </li>
+              <li>
+                <RichText text="Enough internet speed for every screen you'll use at once. [Use the speed calculator](/tools/iptv-speed-calculator)." />
+              </li>
+            </ul>
+          </section>
+
+          <section className="rounded-4xl bg-white p-8 sm:p-10 border border-brand-black/5 shadow-card space-y-5">
+            <h2 className="font-display uppercase text-3xl text-brand-black">QUESTIONS ABOUT WHAT&apos;S INCLUDED</h2>
+            {[
+              {
+                q: "Do all plans include the same channels and movies?",
+                a: "Yes. The catalog is the same on every plan; you choose only the length and the number of simultaneous connections.",
+              },
+              {
+                q: "Is the program guide included?",
+                a: "Yes. Guide data comes with your login. With an Xtream Codes login, most players load it automatically. [How the EPG works](/blog/what-is-an-electronic-program-guide-epg).",
+              },
+              {
+                q: "Can I watch on more than one TV?",
+                a: "Yes. You can add your login to as many devices as you like; your plan's connections decide how many play at once. [Connections explained](/blog/simultaneous-connections-explained).",
+              },
+              {
+                q: "Can I try it before I pay?",
+                a: `Yes. Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel} and test it on your own TV. [How the free trial works](/free-trial).`,
+              },
+            ].map((f) => (
+              <div key={f.q}>
+                <h3 className="font-condensed font-bold text-lg text-brand-black leading-snug">{f.q}</h3>
+                <p className="mt-1 text-base text-brand-gray font-sans leading-relaxed">
+                  <RichText text={f.a} />
+                </p>
+              </div>
+            ))}
+          </section>
         </div>
 
         {/* Bottom CTA */}

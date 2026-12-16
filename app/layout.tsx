@@ -3,6 +3,8 @@ import { Anton, Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/seo";
+import { BUSINESS } from "@/lib/businessFacts";
 
 const anton = Anton({
   weight: "400",
@@ -12,7 +14,8 @@ const anton = Anton({
 });
 
 const barlowCondensed = Barlow_Condensed({
-  weight: ["400", "600", "700", "800"],
+  // 800 removed: unused (checked December 16, 2026).
+  weight: ["400", "600", "700"],
   subsets: ["latin"],
   variable: "--font-barlow-condensed",
   display: "swap",
@@ -32,14 +35,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cenlix.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "CENLIX | Premium IPTV Subscription Service (USA)",
     template: "%s | CENLIX",
   },
   description:
     "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
-  authors: [{ name: "CENLIX", url: "https://cenlix.com" }],
+  authors: [{ name: "CENLIX", url: SITE_URL }],
   creator: "CENLIX",
   publisher: "CENLIX",
   icons: {
@@ -58,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "CENLIX",
     images: [
       {
-        url: "https://cenlix.com/og-image.png",
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
         alt: "CENLIX - IPTV Subscription Service",
@@ -70,7 +73,7 @@ export const metadata: Metadata = {
     title: "CENLIX | Premium IPTV Subscription Service (USA)",
     description:
       "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
-    images: ["https://cenlix.com/og-image.png"],
+    images: [`${SITE_URL}/og-image.png`],
   },
   robots: {
     index: true,
@@ -95,32 +98,32 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "https://cenlix.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "CENLIX",
-        "url": "https://cenlix.com",
+        "url": SITE_URL,
         "logo": {
           "@type": "ImageObject",
-          "@id": "https://cenlix.com/#logo",
-          "url": "https://cenlix.com/logo.png",
+          "@id": `${SITE_URL}/#logo`,
+          "url": `${SITE_URL}/logo.png`,
           "caption": "CENLIX",
         },
-        "image": "https://cenlix.com/logo.png",
+        "image": `${SITE_URL}/logo.png`,
         "description": "Premium IPTV subscription service for customers in the United States.",
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "customer support",
-          "email": "support@cenlix.com",
+          "email": BUSINESS.supportEmail,
           "availableLanguage": ["en"],
         },
       },
       {
         "@type": "WebSite",
-        "@id": "https://cenlix.com/#website",
-        "url": "https://cenlix.com",
+        "@id": `${SITE_URL}/#website`,
+        "url": SITE_URL,
         "name": "CENLIX",
         "description": "Premium IPTV Subscription Service for United States Viewers",
         "publisher": {
-          "@id": "https://cenlix.com/#organization",
+          "@id": `${SITE_URL}/#organization`,
         },
         "inLanguage": "en-US",
       },

@@ -148,6 +148,85 @@ export default function HowItWorksPage() {
           })}
         </div>
 
+        {/* Before you start / after you order / renewals */}
+        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {[
+            {
+              title: "BEFORE YOU START",
+              items: [
+                "A supported device: Fire TV, Android TV, Apple TV, Samsung or LG TV, phone or computer ([check yours](/devices))",
+                "A player app such as TiviMate, UHF or IPTV Smarters ([compare players](/blog/best-iptv-player-apps))",
+                "Enough internet speed for every screen you'll use at once ([speed calculator](/tools/iptv-speed-calculator))",
+                `${BUSINESS.freeTrial.channel} to order, and an email address you check for your login`,
+              ],
+            },
+            {
+              title: "AFTER YOU ORDER",
+              items: [
+                `You send your order on ${BUSINESS.freeTrial.channel} with your plan and price already filled in`,
+                "We reply with payment instructions for the method you choose",
+                `Your login is emailed, typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation`,
+                "You add it to your player; if anything doesn't work, [contact support](/contact)",
+              ],
+            },
+            {
+              title: "RENEWING, UPGRADING, CANCELLING",
+              items: [
+                "Plans don't renew automatically: to continue, you place a new order before your term ends",
+                "Need more screens mid-plan? Contact support and pay the difference",
+                "Nothing to cancel at the end of a term ([cancellation policy](/cancellation-policy))",
+                "Duplicate charges and problems we can't fix within 72 hours are refunded ([refund policy](/refund-policy))",
+              ],
+            },
+          ].map((col) => (
+            <section key={col.title} className="rounded-4xl bg-white p-8 border border-brand-black/5 shadow-card">
+              <h2 className="font-display uppercase text-2xl text-brand-black mb-4">{col.title}</h2>
+              <ul className="space-y-3">
+                {col.items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm font-sans text-brand-black/85 leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 text-brand-green shrink-0 mt-0.5" />
+                    <span>
+                      <RichText text={item} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        {/* Common questions */}
+        <section className="mt-16 rounded-4xl bg-white p-8 sm:p-12 border border-brand-black/5 shadow-card">
+          <h2 className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-6">COMMON QUESTIONS ABOUT GETTING STARTED</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+            {[
+              {
+                q: "How long does it take to get my login?",
+                a: `Typically within ${BUSINESS.credentialDeliveryMinutes} minutes of payment confirmation. Check your spam folder if it hasn't arrived, then [contact support](/contact).`,
+              },
+              {
+                q: "Can I try CENLIX before paying?",
+                a: `Yes. Request a free ${BUSINESS.freeTrial.hours}-hour trial on ${BUSINESS.freeTrial.channel}. [How the trial works](/free-trial).`,
+              },
+              {
+                q: "How do I pay?",
+                a: `We accept ${paymentMethodsSentence()}. You pay once per plan term.`,
+              },
+              {
+                q: "How long does setup take?",
+                a: "On a Fire TV, most people finish in about 15 minutes. [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
+              },
+            ].map((f) => (
+              <div key={f.q}>
+                <h3 className="font-condensed font-bold text-lg text-brand-black leading-snug">{f.q}</h3>
+                <p className="mt-1 text-base text-brand-gray font-sans leading-relaxed">
+                  <RichText text={f.a} />
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Device Compatibility Card */}
         <div className="mt-16 rounded-4xl bg-[#101010] text-white p-8 sm:p-12 border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="relative z-10 max-w-xl">

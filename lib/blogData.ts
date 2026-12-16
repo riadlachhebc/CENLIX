@@ -1073,7 +1073,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "IPTV WITH MULTIPLE CONNECTIONS: IS IT WORTH IT?",
           body: [
             "A multi-connection plan is worth it when two or more screens really are on at the same time, most evenings. It's usually cheaper per screen than separate subscriptions, it keeps everyone on one login and one renewal date, and nobody's stream gets cut off when someone else starts watching.",
-            "It isn't worth it for devices that are only used when the main TV is off. A phone that's only used in bed after the living-room TV is switched off doesn't need its own connection.",
+            "It isn't worth it for devices that are only used when the main TV is off. (For the other questions to ask before buying, see [how to choose an IPTV service](/blog/how-to-choose-an-iptv-subscription-us).) A phone that's only used in bed after the living-room TV is switched off doesn't need its own connection.",
           ],
           list: [
             "**Sports nights:** if two people want different games at the same time, that's two connections.",
@@ -1084,7 +1084,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           heading: "BANDWIDTH ADDS UP TOO",
           body: [
-            "Every connection is a separate stream, so your internet connection must carry all of them at once. Two Full HD streams need roughly twice the bandwidth of one. Use the [IPTV speed calculator](/tools/iptv-speed-calculator) to check your home can handle the number of connections you're considering.",
+            "Every connection is a separate stream, so your internet connection must carry all of them at once. Two Full HD streams need roughly twice the bandwidth of one. Use the [IPTV speed calculator](/tools/iptv-speed-calculator) to check your home can handle the number of connections you're considering, and [improve your home Wi-Fi](/blog/improving-home-internet-connection-for-streaming) if a TV is far from the router.",
           ],
         },
         {
@@ -1482,7 +1482,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           body: [],
           list: [
             "**A reliable internet connection,** fast enough for every screen you'll use at once. [Check how much speed you need](/blog/iptv-internet-speed-requirements).",
-            "**A compatible device for each TV:** a smart TV with a player app, or a streaming stick such as a Fire TV. [See compatible devices](/devices).",
+            "**A compatible device for each TV:** a smart TV with a player app ([Samsung and LG setup](/blog/iptv-on-samsung-lg-smart-tv)), or a streaming stick such as a Fire TV. [See compatible devices](/devices).",
             "**A player app** on each device. [Compare IPTV player apps](/blog/best-iptv-player-apps).",
             "**An IPTV subscription** with enough [simultaneous connections](/blog/simultaneous-connections-explained) for your household.",
           ],
@@ -1511,7 +1511,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           heading: "HOW TO SWITCH SENSIBLY",
           steps: [
             "Check your internet speed on the TV you watch most.",
-            "Try IPTV on your own devices while you still have cable, using a free trial or a short plan.",
+            "Try IPTV on your own devices while you still have cable, using a free trial or a short plan. [What to check before you pay](/blog/how-to-choose-an-iptv-subscription-us).",
             "Make a list of the channels you actually watch and confirm they work for you during the trial.",
             "Check your cable contract for early-termination fees and the date you can leave without one.",
             "Return any rented cable equipment when you cancel, and keep the receipt.",
@@ -1823,6 +1823,17 @@ function estimateReadTime(post: Omit<BlogPost, "readTime">): string {
   const words = postPlainText(post).split(/\s+/).filter(Boolean).length;
   return `${Math.max(2, Math.ceil(words / 220))} MIN READ`;
 }
+
+/**
+ * Guides shown on the homepage, in this order. Chosen for search value rather
+ * than date: the buyer's guide targets "best iptv service", the Fire TV and
+ * player guides the most common setup searches.
+ */
+export const FEATURED_SLUGS = [
+  "how-to-choose-an-iptv-subscription-us",
+  "iptv-on-fire-tv-compatible-playback-apps",
+  "best-iptv-player-apps",
+] as const;
 
 /**
  * Newest first, by publish date. Posts published on the same day keep their

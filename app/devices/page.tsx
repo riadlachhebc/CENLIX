@@ -161,7 +161,7 @@ export default function DevicesPage() {
             {[
               "**A player app.** CENLIX is a subscription, not an app: you add your login to a third-party IPTV player on each device.",
               "**Your login type.** You'll receive an Xtream Codes login and an M3U playlist URL. [Which one should you use?](/blog/m3u-vs-xtream-codes)",
-              "**Enough bandwidth.** Every screen playing at once needs its own share of your connection. [Work it out with the speed calculator](/tools/iptv-speed-calculator).",
+              "**Enough bandwidth.** Every screen playing at once needs its own share of your connection. [Work it out with the speed calculator](/tools/iptv-speed-calculator), and [improve your Wi-Fi](/blog/improving-home-internet-connection-for-streaming) if the TV is far from the router.",
             ].map((text) => (
               <li
                 key={text}

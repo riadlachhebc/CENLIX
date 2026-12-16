@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://cenlix.com";
+/** Production domain. Change it here and everything else follows. */
+export const SITE_HOST = "cenlixiptv.com";
+export const SITE_URL = `https://${SITE_HOST}`;
 export const SITE_NAME = "CENLIX";
 export const DEFAULT_OG_IMAGE = {
   url: `${SITE_URL}/og-image.png`,
@@ -21,6 +23,8 @@ interface PageMetadataInput {
   robots?: Metadata["robots"];
   /** Extra Open Graph fields (e.g. article dates). */
   openGraph?: Record<string, unknown>;
+  /** Share image; defaults to the site-wide og-image.png. */
+  image?: { url: string; width: number; height: number; alt: string };
 }
 
 /**
@@ -34,6 +38,7 @@ export function pageMetadata({
   description,
   robots,
   openGraph,
+  image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -48,14 +53,14 @@ export function pageMetadata({
       url,
       title,
       description,
-      images: [DEFAULT_OG_IMAGE],
+      images: [image],
       ...openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [image.url],
     },
   };
 }
