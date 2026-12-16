@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
     ],
     apple: "/apple-touch-icon.png",
   },
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: "CENLIX",
     images: [
       {
-        url: `${SITE_URL}/og-image.png`,
+        url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
         alt: "CENLIX - IPTV Subscription Service",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: "CENLIX | Premium IPTV Subscription Service (USA)",
     description:
       "Premium IPTV subscription service for US viewers. Stream 27,000+ live channels, 150,000+ movies & 50,000+ TV series on Firestick, Smart TVs & mobile.",
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/og-image.jpg`],
   },
   robots: {
     index: true,

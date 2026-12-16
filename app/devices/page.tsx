@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import RichText from "@/components/RichText";
 import Link from "next/link";
+import Image from "next/image";
+import livingRoomTv from "@/assets/brand/living-room-tv.webp";
 import {
   Tv,
   Monitor,
@@ -129,6 +131,16 @@ export default function DevicesPage() {
             Access your CENLIX IPTV subscription using your existing streaming hardware and compatible third-party player applications.
           </p>
         </div>
+
+        <figure className="mb-14 max-w-5xl mx-auto">
+          <Image
+            src={livingRoomTv}
+            alt="Living room TV showing an IPTV player's menu, with a streaming stick plugged into the side of the TV"
+            placeholder="blur"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="w-full h-auto rounded-4xl shadow-card"
+          />
+        </figure>
 
         {/* Third-Party Software Clarification Callout */}
         <div className="mb-14 p-6 rounded-3xl bg-white border border-brand-black/5 shadow-card flex items-start gap-4">

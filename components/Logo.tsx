@@ -1,5 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import cenlixMark from "@/assets/brand/cenlix-mark.png";
 
 interface LogoProps {
   variant?: "dark" | "light" | "auto";
@@ -23,9 +25,9 @@ export const Logo: React.FC<LogoProps> = ({
   };
 
   const iconSizes = {
-    sm: "w-6 h-6",
-    md: "w-8 h-8",
-    lg: "w-10 h-10",
+    sm: "w-8 h-8",
+    md: "w-10 h-10",
+    lg: "w-12 h-12",
   };
 
   return (
@@ -34,38 +36,15 @@ export const Logo: React.FC<LogoProps> = ({
       aria-label="CENLIX Home"
       className={`inline-flex items-center gap-2.5 font-display uppercase select-none transition-transform duration-200 hover:scale-[1.02] ${className}`}
     >
-      {/* CENLIX Stream Prism Emblem */}
-      <div className={`relative flex items-center justify-center shrink-0 ${iconSizes[size]}`}>
-        <svg
-          viewBox="0 0 40 40"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full drop-shadow-sm"
-        >
-          {/* Outer faceted geometric emblem */}
-          <rect
-            x="2"
-            y="2"
-            width="36"
-            height="36"
-            rx="10"
-            fill={isLight ? "#1A1A1A" : "#FFFFFF"}
-            stroke={isLight ? "rgba(255,255,255,0.15)" : "rgba(16,16,16,0.1)"}
-            strokeWidth="1.5"
-          />
-          {/* Dynamic forward stream shape / geometric lightning facet in Coral Orange */}
-          <path
-            d="M13 10L24 10L19 20L28 20L15 31L18 22L11 22L13 10Z"
-            fill="#FF4A27"
-          />
-          {/* Subtle accent facet */}
-          <path
-            d="M24 10L27 10L23 18L28 20L21 21L24 10Z"
-            fill="#FFA38F"
-            opacity="0.9"
-          />
-        </svg>
-      </div>
+      {/* CENLIX brand mark */}
+      <Image
+        src={cenlixMark}
+        alt=""
+        aria-hidden="true"
+        priority
+        sizes="48px"
+        className={`shrink-0 object-contain ${iconSizes[size]}`}
+      />
 
       {!showIconOnly && (
         <span

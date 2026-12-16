@@ -17,6 +17,14 @@ export const runtime = "edge";
 const antonFont = fetch(new URL("../../../assets/og-fonts/Anton-Regular.ttf", import.meta.url)).then((r) =>
   r.arrayBuffer()
 );
+const markImage = fetch(new URL("../../../assets/brand/cenlix-mark-og.png", import.meta.url))
+  .then((r) => r.arrayBuffer())
+  .then((buf) => {
+    const bytes = new Uint8Array(buf);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return `data:image/png;base64,${btoa(bin)}`;
+  });
 const barlowFont = fetch(new URL("../../../assets/og-fonts/BarlowCondensed-Bold.ttf", import.meta.url)).then((r) =>
   r.arrayBuffer()
 );
@@ -25,7 +33,7 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
   const post = blogPosts.find((p) => p.slug === params.slug);
   if (!post) return new Response("Not found", { status: 404 });
 
-  const [anton, barlow] = await Promise.all([antonFont, barlowFont]);
+  const [anton, barlow, mark] = await Promise.all([antonFont, barlowFont, markImage]);
 
   const a = ACCENT[post.theme];
   const b = SECOND[post.theme];
@@ -50,7 +58,8 @@ export async function GET(_request: Request, { params }: { params: { slug: strin
         {/* Top row: wordmark and category */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div style={{ width: 22, height: 22, borderRadius: 11, background: "#FF4A27" }} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- rendered by next/og, not the browser */}
+            <img src={mark} width={56} height={56} alt="" />
             <div style={{ fontFamily: "Anton", fontSize: 44, letterSpacing: 2 }}>CENLIX</div>
           </div>
           <div

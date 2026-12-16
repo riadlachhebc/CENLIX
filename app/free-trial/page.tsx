@@ -1,6 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import freeTrialPhone from "@/assets/brand/free-trial-whatsapp.webp";
 import { ArrowLeft, MessageCircle, Mail } from "lucide-react";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import RichText from "@/components/RichText";
@@ -136,6 +138,16 @@ export default function FreeTrialPage() {
             </p>
           </div>
         </header>
+
+        <figure className="mb-16 max-w-2xl mx-auto">
+          <Image
+            src={freeTrialPhone}
+            alt="Viewer typing a WhatsApp message on a phone in the living room, with the TV playing in the background"
+            placeholder="blur"
+            sizes="(min-width: 672px) 672px, 100vw"
+            className="w-full h-auto rounded-4xl shadow-card"
+          />
+        </figure>
 
         <section aria-labelledby="trial-steps" className="mb-16">
           <h2 id="trial-steps" className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-6">

@@ -5,7 +5,7 @@ export const SITE_HOST = "cenlixiptv.com";
 export const SITE_URL = `https://${SITE_HOST}`;
 export const SITE_NAME = "CENLIX";
 export const DEFAULT_OG_IMAGE = {
-  url: `${SITE_URL}/og-image.png`,
+  url: `${SITE_URL}/og-image.jpg`,
   width: 1200,
   height: 630,
   alt: "CENLIX IPTV subscription service",
@@ -23,7 +23,7 @@ interface PageMetadataInput {
   robots?: Metadata["robots"];
   /** Extra Open Graph fields (e.g. article dates). */
   openGraph?: Record<string, unknown>;
-  /** Share image; defaults to the site-wide og-image.png. */
+  /** Share image; defaults to the site-wide og-image.jpg. */
   image?: { url: string; width: number; height: number; alt: string };
 }
 
