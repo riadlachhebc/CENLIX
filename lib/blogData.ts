@@ -1824,10 +1824,16 @@ function estimateReadTime(post: Omit<BlogPost, "readTime">): string {
   return `${Math.max(2, Math.ceil(words / 220))} MIN READ`;
 }
 
-export const blogPosts: BlogPost[] = posts.map((post) => ({
-  ...post,
-  readTime: estimateReadTime(post),
-}));
+/**
+ * Newest first, by publish date. Posts published on the same day keep their
+ * order in the list above (Array.prototype.sort is stable).
+ */
+export const blogPosts: BlogPost[] = posts
+  .map((post) => ({
+    ...post,
+    readTime: estimateReadTime(post),
+  }))
+  .sort((a, b) => Date.parse(b.publishedAtISO) - Date.parse(a.publishedAtISO));
 
 /**
  * Articles that were merged into other pages. Kept here so next.config.mjs
