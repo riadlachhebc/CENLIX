@@ -324,3 +324,23 @@ None of that affects this site. C1 (site not online) and C2 (no mailbox) now app
 - C2: mailbox and DNS records.
 - C3: links and brand mentions.
 - C4: content rights. The FAQ answer "What is CENLIX?" says customers "access authorized video feeds". Confirm that claim as part of C4, or remove it.
+
+---
+
+## Launch check (December 16, 2026)
+
+The site is live on Vercel at https://cenlixiptv.com. The owner says it's verified in Google Search Console and the sitemap is submitted; I didn't have Search Console access to confirm this.
+
+**Verified from outside:**
+- **Redirects:** `http://` and `www` both permanent-redirect to `https://cenlixiptv.com`, keeping the path and query.
+- **Redirect loop fixed:** the first deploy looped between `cenlixiptv.com` and `www`. Vercel's domain settings sent the bare domain to `www`, and `middleware.ts` sent `www` back. The owner changed the Vercel setting.
+- **Indexing:** the production host sends no `X-Robots-Tag`. `robots.txt` allows all and points to the sitemap.
+- **Sitemap pages:** all 26 return 200, carry `index, follow` and have a self-referencing canonical.
+- **Share images:** all 11 article images at `/og/<slug>` return PNG.
+- **Site files:** `og-image.jpg`, icons and `llms.txt` load; unknown URLs return 404; retired article slugs 301 to their replacements.
+
+**Status of the critical findings:**
+- **C1 (site not online): done.**
+- **C2 (no mailbox): still open.** `cenlixiptv.com` has no MX, SPF or DMARC records, so mail to support@cenlixiptv.com bounces. That address is shown on every page and in the schema.
+- **C3 (no links or brand mentions): open.**
+- **C4 (content rights): open, owner decision.**
