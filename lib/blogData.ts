@@ -990,24 +990,24 @@ const posts: Omit<BlogPost, "readTime">[] = [
   },
   {
     slug: "simultaneous-connections-explained",
-    metaTitle: "IPTV Simultaneous Connections Explained: How Many? | CENLIX",
+    metaTitle: "IPTV Connections: What They Mean & How Many You Need | CENLIX",
     metaDescription:
-      "What a simultaneous connection is in IPTV, how many your household needs, what happens if you go over, and how to add more connections to a CENLIX plan.",
+      "IPTV connections are the number of streams that can play at the same time. See how many you need, how multiview counts and what happens if you go over.",
     title: "WHAT ARE SIMULTANEOUS CONNECTIONS IN IPTV? HOW MANY DO YOU NEED?",
     excerpt:
       "A connection is one stream playing at a time, not one device. Here's how to count what your household needs, what happens when you go over, and how to change your plan.",
     category: "SUBSCRIPTIONS",
     publishedAt: "December 10, 2026",
-    updatedAt: "December 15, 2026",
+    updatedAt: "December 23, 2026",
     publishedAtISO: "2026-12-10T00:00:00Z",
-    updatedAtISO: "2026-12-15T00:00:00Z",
+    updatedAtISO: "2026-12-23T00:00:00Z",
     theme: "orange",
     content: {
       intro:
-        "Choosing the number of connections is the one decision that changes the price of a [CENLIX](/) plan more than its length. Pick too few and streams cut out when the family is watching; pick too many and you pay for screens you never use. This guide explains how connections work and how to count the right number.",
+        "In IPTV, **connections are the number of streams that can play at the same time on one subscription**. With 1 connection, one screen can play at a time; with 2 connections, two can. The number of devices you install your player on doesn't matter. It's also a big part of what you pay for a [CENLIX](/) plan. Pick too few and streams cut out when the family is watching; pick too many and you pay for screens you never use. This guide explains how connections work and how to count the right number.",
       sections: [
         {
-          heading: "WHAT A CONNECTION IS",
+          heading: "WHAT DOES A CONNECTION MEAN IN IPTV?",
           body: [
             "A simultaneous connection is **one stream playing at the same time**. It isn't a device limit. You can install your player app and add your [CENLIX](/) login on as many TVs, phones and tablets as you like. The connection count only limits how many of them can play at once.",
             "A paused or closed player doesn't use a connection. A player left running on a channel in an empty room does, so close the app when nobody is watching.",
@@ -1082,6 +1082,18 @@ const posts: Omit<BlogPost, "readTime">[] = [
           ],
         },
         {
+          heading: "DOES IPTV MULTIVIEW USE MORE THAN ONE CONNECTION?",
+          body: [
+            "Usually, yes. Multiview shows several channels on one screen, and each channel is its own stream. **Two channels side by side use two connections and four channels use four**, even though you're watching on a single TV.",
+            "This applies on a Firestick as much as on any other device. If you open more channels than your plan allows, the oldest stream stops, so one of the windows cuts out.",
+          ],
+          list: [
+            "**Check your player app.** Not every IPTV player has multiview, and it's often part of a paid upgrade. [Compare IPTV player apps](/blog/best-iptv-player-apps).",
+            "**Check your device.** It has to decode every channel at once, so a basic streaming stick may struggle where a faster one copes. Start with two channels.",
+            "**Count the other screens.** Two channels in multiview plus a bedroom TV is three connections.",
+          ],
+        },
+        {
           heading: "BANDWIDTH ADDS UP TOO",
           body: [
             "Every connection is a separate stream, so your internet connection must carry all of them at once. Two Full HD streams need roughly twice the bandwidth of one. Use the [IPTV speed calculator](/tools/iptv-speed-calculator) to check your home can handle the number of connections you're considering, and [improve your home Wi-Fi](/blog/improving-home-internet-connection-for-streaming) if a TV is far from the router.",
@@ -1101,7 +1113,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
       ],
       faqs: [
         {
-          q: "What does simultaneous connections mean in IPTV?",
+          q: "What does connections mean in IPTV?",
           a: "It's the number of streams that can play at the same time on one subscription. You can install your login on any number of devices; the connection count limits how many play at once.",
         },
         {
@@ -1111,6 +1123,10 @@ const posts: Omit<BlogPost, "readTime">[] = [
         {
           q: "Does a paused stream use a connection?",
           a: "No. A paused or closed player doesn't use a connection, but a player left playing a channel does, even in an empty room. Close the app when nobody is watching.",
+        },
+        {
+          q: "How many connections do I need for multiview on Firestick?",
+          a: "Usually one for each channel on the screen: two channels need 2 connections and four need 4. Add one more for every other TV or phone playing at the same time.",
         },
         {
           q: "Can I add a connection later?",
@@ -1263,15 +1279,15 @@ const posts: Omit<BlogPost, "readTime">[] = [
     slug: "iptv-on-samsung-lg-smart-tv",
     metaTitle: "How to Set Up IPTV on Samsung & LG Smart TVs | CENLIX",
     metaDescription:
-      "Set up IPTV on a Samsung or LG smart TV: how TV player apps work, the device ID and key activation, adding your playlist, and the limits of TV apps.",
+      "Set up IPTV on a Samsung or LG smart TV: install a player, add your Xtream Codes or M3U login, fix common problems, or move your IPTV to a Fire TV.",
     title: "HOW TO SET UP IPTV ON SAMSUNG AND LG SMART TVS",
     excerpt:
       "Samsung and LG TVs can play IPTV without an extra box, but their player apps work differently from Fire TV or Android. Here's how activation works, how to add your CENLIX login and when a streaming stick is the better choice.",
     category: "DEVICES",
     publishedAt: "December 10, 2026",
-    updatedAt: "December 15, 2026",
+    updatedAt: "December 23, 2026",
     publishedAtISO: "2026-12-10T00:00:00Z",
-    updatedAtISO: "2026-12-15T00:00:00Z",
+    updatedAtISO: "2026-12-23T00:00:00Z",
     theme: "gold",
     content: {
       intro:
@@ -1342,6 +1358,23 @@ const posts: Omit<BlogPost, "readTime">[] = [
           },
         },
         {
+          heading: "HOW TO ADD XTREAM CODES TO AN LG TV",
+          body: [
+            "You add an Xtream Codes login inside a player app, not in the LG TV's own settings. Depending on the player, you type it on the TV or on the developer's website. Either way, you need three details from your activation email: the server URL, the username and the password.",
+          ],
+          steps: [
+            "Install a player that supports Xtream Codes from your LG TV's app store.",
+            "Open it and look for an option such as Xtream Codes, Xtream Codes API or Add playlist. If the app shows a device ID and a web address instead, open that address on your phone and add the login there, as in step 3 above.",
+            "Enter the server URL exactly as written in your email, including http:// and any port number such as :8080.",
+            "Enter your username and password. They're case-sensitive, so check capital letters and remove any space at the end.",
+            "Save, then restart the player and wait for the channels and program guide to load.",
+          ],
+          callout: {
+            type: "tip",
+            text: "If the player only accepts M3U, use your M3U playlist URL instead. If you only have an M3U link, you can often [get the Xtream Codes details from it](/blog/m3u-vs-xtream-codes).",
+          },
+        },
+        {
           heading: "THE LIMITS OF TV APPS",
           body: [
             "TV player apps are convenient, but they're usually more limited than players on Fire TV or Android TV. Menus can be slower, settings fewer, and some apps need a paid activation on every TV. TV processors also vary a lot by model year, so older TVs may struggle with 4K streams.",
@@ -1351,6 +1384,23 @@ const posts: Omit<BlogPost, "readTime">[] = [
             id: "tv-stick-upgrade",
             alt: "A TV with a streaming stick plugged into a spare HDMI port, with three benefits: more player choices, an Ethernet adapter option, and easy to move between TVs.",
             caption: "A streaming stick gives any TV with HDMI the wider choice of Android or Fire TV players.",
+          },
+        },
+        {
+          heading: "HOW TO MOVE YOUR IPTV FROM AN LG TV TO A FIRE TV",
+          body: [
+            "You don't need a new subscription to switch. Your [CENLIX](/) login isn't tied to one TV, so you add the same login to a player on the Fire TV. The same steps work if you're moving from a Samsung TV.",
+          ],
+          steps: [
+            "Find your activation email with the server URL, username and password.",
+            "Plug the Fire TV into a spare HDMI port on your TV and connect it to your Wi-Fi.",
+            "Install a player and add your login, following the [Fire TV setup guide](/blog/iptv-on-fire-tv-compatible-playback-apps).",
+            "Check that your channels and program guide load on the Fire TV.",
+            "Close the player on the LG TV. If both play at once, they use two [connections](/blog/simultaneous-connections-explained).",
+          ],
+          callout: {
+            type: "note",
+            text: "Your login moves, but the old app's setup usually doesn't. Expect to choose your favorites again, and don't count on an activation fee you paid for the LG app covering a player on the Fire TV.",
           },
         },
         {

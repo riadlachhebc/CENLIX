@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/seo";
 const PAGE_UPDATED: Record<string, string> = {
   "/": "2026-12-16",
   "/pricing": "2026-12-16",
-  "/free-trial": "2026-12-10",
+  "/free-trial": "2026-12-23",
   "/features": "2026-12-16",
   "/devices": "2026-12-16",
   "/how-it-works": "2026-12-16",

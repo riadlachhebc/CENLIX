@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
   title: "IPTV Free Trial: Test 24 Hours Before You Buy | CENLIX",
   description:
-    "Request a free 24-hour CENLIX IPTV trial. Check channels, picture quality and your player app on your own device and internet connection before you pay.",
+    "Get a free 24-hour IPTV test from CENLIX. Check channels, picture quality and your player app on your own device and internet connection before you pay.",
 });
 
 // Only facts confirmed in lib/businessFacts.ts belong on this page. Trial
@@ -70,6 +70,10 @@ export default function FreeTrialPage() {
       a: `Yes. Requesting a ${hours}-hour trial costs nothing and doesn't involve any payment. Because every CENLIX plan is a one-time payment, the trial can't turn into a paid plan by itself: when the ${hours} hours are up, it simply ends.`,
     },
     {
+      q: "Is a free IPTV test the same as a free trial?",
+      a: `Yes. Some people call it an IPTV test and others an IPTV free trial. At CENLIX both mean the same thing: a login that works for ${hours} hours, so you can test the service on your own setup before you decide.`,
+    },
+    {
       q: "What happens after the trial?",
       a: "Nothing, unless you choose a plan. If you'd like to keep watching, [compare the plans](/pricing) and send your order. Your login details arrive by email about " +
         `${BUSINESS.credentialDeliveryMinutes} minutes after your payment is confirmed.`,
@@ -120,8 +124,8 @@ export default function FreeTrialPage() {
             <span className="text-brand-orange">IPTV TRIAL.</span>
           </h1>
           <p className="mt-6 text-brand-gray text-base sm:text-lg font-sans leading-relaxed">
-            Test CENLIX free for {hours} hours on your own TV, player app and internet connection
-            before you pay. Request your trial {channel === "whatsapp" ? "on WhatsApp" : "by email"},
+            Get a free IPTV test for {hours} hours and try CENLIX on your own TV, player app and
+            internet connection before you pay. Request your trial {channel === "whatsapp" ? "on WhatsApp" : "by email"},
             add the login to your player, and watch the way you normally would.
           </p>
           <div className="mt-8">
@@ -170,7 +174,7 @@ export default function FreeTrialPage() {
 
         <section aria-labelledby="trial-checks" className="mb-16">
           <h2 id="trial-checks" className="font-display uppercase text-3xl sm:text-4xl text-brand-black mb-3">
-            What to check during your {hours} hours
+            What to check in your {hours}-hour IPTV test
           </h2>
           <p className="text-brand-gray font-sans mb-6">
             A trial is only useful if you test the things that matter to you. Use this checklist:
