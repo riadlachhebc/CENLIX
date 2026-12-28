@@ -110,13 +110,13 @@ const posts: Omit<BlogPost, "readTime">[] = [
             "Install the player app you plan to use on your main TV, and add the trial login. Note how long it takes to load channels and the program guide.",
             "Watch the channels you care about most, at the time you usually watch them. Evening and weekend sport are the best tests.",
             "Open the program guide (EPG) and check that the times match your local time zone.",
-            "If you want more than one connection, play on two devices at once for at least a few minutes.",
+            "If you want more than one connection, ask how many screens the trial covers. If it allows two, play on two devices at once for a few minutes.",
             "Try a few on-demand titles, and skip forward and back to see how quickly playback resumes.",
             "Send the provider one support question, and note how quickly and clearly they answer.",
           ],
           callout: {
             type: "tip",
-            text: "During a trial, test the channels you'll actually watch, try the program guide, and play something on two devices at once if you plan to buy more than one connection.",
+            text: `During a trial, test the channels you'll actually watch and try the program guide. If you plan to buy more than one connection, ask how many screens the trial covers. The [CENLIX trial](/free-trial) covers ${BUSINESS.freeTrial.covers}.`,
           },
         },
         {
@@ -230,7 +230,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
         },
         {
           q: "Is a free IPTV trial worth it?",
-          a: "Yes. A trial is the only way to check playback, the program guide and support on your own setup. Test during busy evening hours, and on two devices at once if you need more than one connection.",
+          a: "Yes. A trial is the only way to check playback, the program guide and support on your own setup. Test during busy evening hours. If you need more than one connection, ask how many screens the trial covers.",
         },
         {
           q: "What's the safest way to pay for IPTV?",
@@ -1107,7 +1107,7 @@ const posts: Omit<BlogPost, "readTime">[] = [
           ],
           callout: {
             type: "tip",
-            text: `Not sure how many you need? During the [${trial}](/free-trial), try playing on all the screens you'd normally use at once.`,
+            text: `Not sure how many you need? Count the screens that are playing at the same moment on your busiest evening. The [${trial}](/free-trial) covers ${BUSINESS.freeTrial.covers}, so use it to check picture quality and your player app.`,
           },
         },
       ],

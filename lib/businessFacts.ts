@@ -15,6 +15,8 @@ export const BUSINESS = {
     available: true,
     hours: 24,
     channel: "WhatsApp",
+    /** What the trial login allows, as it reads in a sentence (confirmed by the owner, December 28, 2026). */
+    covers: "one screen at a time",
   },
 
   /**

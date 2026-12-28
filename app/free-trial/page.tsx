@@ -18,8 +18,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Only facts confirmed in lib/businessFacts.ts belong on this page. Trial
-// details the owner hasn't confirmed yet (what's included, how many screens,
-// how many trials per customer) are deliberately not stated.
+// details the owner hasn't confirmed yet (what's included, how many trials per
+// customer) are deliberately not stated.
 export default function FreeTrialPage() {
   const hours = BUSINESS.freeTrial.hours;
   const channel = orderChannel();
@@ -72,6 +72,10 @@ export default function FreeTrialPage() {
     {
       q: "Is a free IPTV test the same as a free trial?",
       a: `Yes. Some people call it an IPTV test and others an IPTV free trial. At CENLIX both mean the same thing: a login that works for ${hours} hours, so you can test the service on your own setup before you decide.`,
+    },
+    {
+      q: "How many screens can I use during the trial?",
+      a: `The trial covers ${BUSINESS.freeTrial.covers}. If you'd like to watch on more screens at once, choose a plan with 2, 3 or 4 connections. [How connections work](/blog/simultaneous-connections-explained).`,
     },
     {
       q: "What happens after the trial?",
@@ -138,7 +142,7 @@ export default function FreeTrialPage() {
               <span>REQUEST MY FREE TRIAL {viaLabel}</span>
             </a>
             <p className="mt-3 text-xs text-brand-gray font-sans">
-              No payment needed. The trial ends on its own after {hours} hours.
+              No payment needed. The trial covers {BUSINESS.freeTrial.covers} and ends on its own after {hours} hours.
             </p>
           </div>
         </header>
