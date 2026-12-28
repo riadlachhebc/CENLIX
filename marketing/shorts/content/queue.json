@@ -1172,9 +1172,10 @@
         {
           "type": "offer",
           "lines": [
-            "TRY TWO SCREENS",
-            "*AT ONCE"
-          ]
+            "PICK THE PLAN",
+            "*THAT FITS"
+          ],
+          "note2": "THE FREE TRIAL COVERS ONE SCREEN"
         }
       ],
       "angle": "search",

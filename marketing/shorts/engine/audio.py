@@ -259,7 +259,7 @@ PROGRESSIONS = [  # scale degrees in natural minor, as (pad chord, bass root) of
 PENTA = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22]
 
 
-def make(info: dict, seed: int, out_wav: str):
+def make(info: dict, seed: int, out_wav: str, voice=None):
     dur = info["duration"]
     starts = info["scene_starts"]
     kinds = info["scene_kinds"]
@@ -420,6 +420,8 @@ def make(info: dict, seed: int, out_wav: str):
         ir[:, c] = filt(ir[:, c], "lowpass", 6500)
     ir /= np.sqrt((ir ** 2).sum(0))
     wet = np.stack([signal.fftconvolve(m.send[:, c], ir[:, c])[:m.N] for c in range(2)], 1)
+    if voice is not None:
+        return with_voice(m, wet, voice, out_wav)
     mix = m.music * 0.62 + m.sfx + wet * 0.55
     mix = np.stack([filt(mix[:, c], "highpass", 28) for c in range(2)], 1)
     fade = np.ones(m.N)
@@ -431,3 +433,28 @@ def make(info: dict, seed: int, out_wav: str):
     mix *= 10 ** (-1.0 / 20) / np.max(np.abs(mix))
     wavfile.write(out_wav, SR, (mix * 32767).astype(np.int16))
     return {"tonic": tonic, "progression": PROGRESSIONS.index(prog)}
+
+
+def with_voice(m, wet, v, out_wav):
+    """Mix the voice-over on top; the music and effects step back while it speaks."""
+    lp = lambda x, f: signal.sosfiltfilt(sos("lowpass", f, 1), x)
+    v = np.pad(v, (0, max(0, m.N - len(v))))[: m.N]
+    v = filt(v, "highpass", 75)
+    env = np.sqrt(lp(v ** 2, 12).clip(1e-9))
+    v = v * np.minimum(1, (0.12 / np.maximum(env, 0.12)) ** 0.45)              # gentle levelling
+    v = v / np.sqrt(np.mean(v[env > 0.02] ** 2)) * 10 ** (-17 / 20)
+    talk = lp((env > 0.015).astype(float), 2.2).clip(0, 1)[:, None]
+    bed = m.music * 0.62 + wet * 0.55
+    bed = np.stack([filt(bed[:, c], "highpass", 28) for c in range(2)], 1)
+    bed *= 10 ** (-21 / 20) / np.sqrt(np.mean(bed ** 2)) * 10 ** (-10 * talk / 20)
+    fx = m.sfx * 0.24 * 10 ** (-6 * talk / 20)
+    mix = bed + fx
+    fn, fi = int(0.5 * SR), int(0.004 * SR)
+    mix[-fn:] *= np.linspace(1, 0, fn)[:, None] ** 1.5
+    mix[:fi] *= np.linspace(0, 1, fi)[:, None]
+    voiced, db = env > 0.02, lambda x: round(float(10 * np.log10(np.mean(x ** 2) + 1e-12)), 1)
+    levels = {"voice": db(v[voiced]), "music under voice": db(bed[voiced]), "effects under voice": db(fx[voiced])}
+    mix = mix + v[:, None]
+    mix *= 10 ** (-1.0 / 20) / np.max(np.abs(mix))
+    wavfile.write(out_wav, SR, (mix * 32767).astype(np.int16))
+    return levels

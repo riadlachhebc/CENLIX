@@ -8,7 +8,7 @@ Claude Code reads this file at the start of every chat. It carries what earlier 
 - CENLIX sells IPTV subscriptions to viewers in the United States. Site: **https://cenlixiptv.com**. The owner does **not** own cenlix.com; never link or redirect to it.
 - `lib/businessFacts.ts` and `lib/pricingData.ts` are the only sources for facts and prices. Read them; don't quote from memory.
 - Plans: 3, 6 or 12 months, 1 to 4 connections. No 1-month plan. One-time payment, no auto-renewal.
-- Free 24-hour trial, requested on WhatsApp, no payment needed. Plan and trial buttons open WhatsApp with the message filled in.
+- Free 24-hour trial, requested on WhatsApp, no payment needed. **The trial covers one screen only** (owner, December 28, 2026); never suggest testing several screens during it. The wording lives in `BUSINESS.freeTrial.covers`. Plan and trial buttons open WhatsApp with the message filled in.
 - No registered company or postal address yet.
 
 ## Rules the owner set
@@ -30,7 +30,9 @@ Claude Code reads this file at the start of every chat. It carries what earlier 
 
 **SEO reports: `seo-audit/`.** Start with `09-full-seo-audit-2026-12-16.md` (latest audit and what was fixed) and `10-profile-and-outreach-kit-2026-12-19.md` (bios, listings and outreach texts).
 
-**Daily Shorts: running on the owner's first PC only.** `marketing/shorts/`, guide in `SETUP.md`. Windows task "CENLIX daily Short" posts one approved Short at 17:00 Mountain Time. 21 approved Shorts were left on December 27, enough until about January 17, 2027.
+**Daily Shorts: running on the second PC only** (`C:\Users\DELL\Downloads\CENLIX`), moved there on December 28, 2026. The owner turned the task off on the first PC (`C:\Users\Ryad\Downloads\Mybrnd`); don't turn it on again there. `marketing/shorts/`, guide in `SETUP.md`. Windows task "CENLIX daily Short" posts one approved Short at 17:00 on that PC's clock, which is Morocco time (noon Eastern in winter), not Mountain Time. 20 approved Shorts were left after the December 28 post, enough through January 17, 2027.
+
+**Voice-over for Shorts:** asked for by the owner on December 28, 2026. The owner heard the sample and approved it the same day, so it is on (`voice_over` in `config.json`) from the December 29 Short. The spoken text is in `content/voiceover.json`; every new Short needs an entry there.
 
 **Five long videos: uploaded to @cenlixtv, scheduled by the owner in YouTube Studio.** The owner approved the voice.
 
@@ -61,7 +63,7 @@ npm install
 npm run dev
 ```
 
-**Git.** The first PC works on branch `seo-optimization` and pushes with `git push origin seo-optimization:main`. On a fresh clone, work on `main` and use `git push origin main`. Always `git pull` before starting, on both PCs.
+**Git.** The second PC works on `main` and pushes with `git push origin main`. The first PC works on branch `seo-optimization` and pushes with `git push origin seo-optimization:main`. On a fresh clone, work on `main` and use `git push origin main`. Always `git pull` before starting, on both PCs.
 
 **Video tools** (Windows, Python 3.12, Node, Microsoft Edge)
 ```powershell
@@ -78,7 +80,9 @@ These are deliberately not in Git. Copy them from the first PC with a USB drive 
 | `marketing/long/voice/` | voice model, 354 MB, needed to record new speech |
 | `marketing/long/output/` | finished videos and recordings (only text, captions and thumbnails are in Git) |
 
-**Do not run `install_schedule.ps1` or `shorts.py daily` on a second PC.** Each PC keeps its own list of posted Shorts (`state/posted.json`), so the same Short could be posted twice.
+**The second PC** has Python 3.12, the Shorts packages and both YouTube sign-ins (upload and read-only numbers). It also has the voice model and the speech packages.
+
+**Only one PC may run `install_schedule.ps1` or `shorts.py daily`: the second PC.** Each PC keeps its own list of posted Shorts (`state/posted.json`), so the same Short could be posted twice.
 
 ## Making a long video
 

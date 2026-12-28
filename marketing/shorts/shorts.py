@@ -1,8 +1,8 @@
 """CENLIX daily Shorts: render the next approved Short from content/queue.json and post it to YouTube.
 
   python shorts.py list                 queue status
-  python shorts.py check                layout and length check for every Short
-  python shorts.py preview <id|next>    render one Short to output/ (no upload) with scene snapshots
+  python shorts.py check [--voice]      layout and length check for every Short
+  python shorts.py preview <id|next> [--voice]  render one Short to output/ (no upload) with scene snapshots
   python shorts.py approve <id ...|all> mark Shorts as approved for posting
   python shorts.py auth                 one-time Google sign-in (opens the browser)
   python shorts.py daily [--dry-run]    what the scheduled task runs: render + upload the next one
@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "engine"))
 QUEUE = os.path.join(ROOT, "content", "queue.json")
 CONFIG = os.path.join(ROOT, "config.json")
+SPOKEN = os.path.join(ROOT, "content", "voiceover.json")
 STATE = os.path.join(ROOT, "state", "posted.json")
 OUTPUT = os.path.join(ROOT, "output")
 LOGS = os.path.join(ROOT, "logs")
@@ -136,11 +137,26 @@ def with_style(item):
     return dict(item, style=choices[seed_for(item) % len(choices)])
 
 
-def make_video(item, out_dir, previews=False):
+def with_voice(item, on=None):
+    """The Short timed to its voice-over, and the recordings. Without a voice: the Short unchanged, and None."""
+    cfg = config()
+    say = read_json(SPOKEN, {"shorts": {}})["shorts"].get(item["id"])
+    if not say or not (cfg.get("voice_over", False) if on is None else on):
+        return item, None
+    import speech
+
+    try:
+        return speech.plan(item, say, cfg.get("voice", "af_heart"), cfg.get("voice_speed", 1.0), os.path.join(OUTPUT, "takes"))
+    except speech.NoVoice as e:
+        log(f"NO VOICE-OVER for {item['id']}: {e}. Using music only.")
+        return item, None
+
+
+def make_video(item, out_dir, previews=False, voice=None):
     import audio
     import video
 
-    item = with_style(item)
+    item, clips = with_voice(with_style(item), voice)
     os.makedirs(out_dir, exist_ok=True)
     seed = seed_for(item)
     base = os.path.join(out_dir, item["id"])
@@ -151,7 +167,14 @@ def make_video(item, out_dir, previews=False):
         os.makedirs(prev_dir, exist_ok=True)
     t0 = time.time()
     info = video.render(item, silent, seed, prev_dir)
-    audio.make(info, seed, wav)
+    spoken = None
+    if clips:
+        import speech
+
+        spoken = speech.track(clips, info["scene_starts"], info["duration"], audio.SR)
+    levels = audio.make(info, seed, wav, voice=spoken)
+    if clips:
+        log("voice-over levels in dB: " + ", ".join(f"{k} {v}" for k, v in levels.items()))
     target = config().get("loudness_lufs", -14.2)
     meas = subprocess.run([ffmpeg(), "-hide_banner", "-nostats", "-i", wav, "-af", "loudnorm=I=-14:print_format=json", "-f", "null", "-"],
                           capture_output=True, text=True)
@@ -181,12 +204,12 @@ def cmd_list(_):
     print(f"\n{left} approved Short(s) left to post.")
 
 
-def cmd_check(_):
+def cmd_check(a):
     import video
 
     bad = 0
     for it in queue()["shorts"]:
-        issues, total = video.check(it, seed_for(it))
+        issues, total = video.check(with_voice(with_style(it), True if a.voice else None)[0], seed_for(it))
         flag = "OK " if not issues else "FIX"
         if issues:
             bad += 1
@@ -201,7 +224,7 @@ def cmd_preview(a):
     it = find(queue()["shorts"], a.id)
     if not it:
         sys.exit(f"No Short matches {a.id!r}.")
-    path, _ = make_video(it, os.path.join(OUTPUT, "previews"), previews=True)
+    path, _ = make_video(it, os.path.join(OUTPUT, "previews"), previews=True, voice=True if a.voice else None)
     print(path)
 
 
@@ -342,6 +365,7 @@ def cmd_review(_):
     md = ["# Daily Shorts: review sheet", "",
           "Read each Short below. If it's right, approve it (`shorts.py approve 01 02 ...` or `shorts.py approve all`).",
           "To change wording, tell Claude which Short and what to change, or edit `content/queue.json`.", ""]
+    spoken = read_json(SPOKEN, {"shorts": {}})["shorts"]
     for it in queue()["shorts"]:
         _, total = video.check(it, seed_for(it))
         status = "posted" if it["id"] in done else ("approved" if it.get("approved") else "**not approved**")
@@ -350,6 +374,8 @@ def cmd_review(_):
                f"**Look:** {it.get('style', 'picked automatically')}  ", f"**Title:** {it['title']}", ""]
         for n, s in enumerate(it["scenes"] + ([] if it["scenes"][-1]["type"] == "offer" else [{"type": "offer"}]), 1):
             md.append(f"{n}. *{s['type']}*: " + " · ".join(scene_text(s)))
+        if it["id"] in spoken:
+            md += ["", "**Voice-over:** " + " / ".join(" ".join(p) for p in spoken[it["id"]])]
         md += ["", "**Description:**", "", "> " + description(it, cfg).replace("\n", "\n> "), ""]
     path = os.path.join(ROOT, "content", "QUEUE-REVIEW.md")
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -530,8 +556,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list").set_defaults(fn=cmd_list)
-    sub.add_parser("check").set_defaults(fn=cmd_check)
-    sp = sub.add_parser("preview"); sp.add_argument("id"); sp.set_defaults(fn=cmd_preview)
+    sp = sub.add_parser("check"); sp.add_argument("--voice", action="store_true"); sp.set_defaults(fn=cmd_check)
+    sp = sub.add_parser("preview"); sp.add_argument("id"); sp.add_argument("--voice", action="store_true"); sp.set_defaults(fn=cmd_preview)
     sp = sub.add_parser("approve"); sp.add_argument("ids", nargs="+"); sp.set_defaults(fn=cmd_approve)
     sub.add_parser("auth").set_defaults(fn=cmd_auth)
     sub.add_parser("stats-auth").set_defaults(fn=cmd_stats_auth)

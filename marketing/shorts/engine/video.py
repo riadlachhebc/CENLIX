@@ -1613,20 +1613,21 @@ class Myth(Block):
         self.text = stack_lines(lines, "head", size, ST.text + (200,), ST.head_track, gap=10, align="center")
         self.h = self.tag.height + 24 + self.text.height
         self.cx, self.bad = ST.cx, ST.bad
+        self.strike = 1.0
 
     def events(self):
-        return [(self.delay, "item", {}), (self.delay + 1.0, "buzz", {})]
+        return [(self.delay, "item", {}), (self.delay + self.strike, "buzz", {})]
 
     def end_time(self):
-        return self.delay + 1.4
+        return self.delay + self.strike + 0.4
 
     def draw(self, f, y, t):
         a, dy = enter(t, self.delay)
         yy = y + dy
         place(f, self.tag, self.cx, yy + self.tag.height / 2, alpha=a)
         ty = yy + self.tag.height + 24
-        place(f, self.text, self.cx, ty + self.text.height / 2, alpha=a * (1 - 0.45 * clamp((t - self.delay - 1.0) / 0.3)))
-        s = ease_out_cubic((t - self.delay - 1.0) / 0.35)
+        place(f, self.text, self.cx, ty + self.text.height / 2, alpha=a * (1 - 0.45 * clamp((t - self.delay - self.strike) / 0.3)))
+        s = ease_out_cubic((t - self.delay - self.strike) / 0.35)
         if s > 0:
             x0 = self.cx - self.text.width / 2 - 10
             line = Image.new("RGBA", (max(1, int((self.text.width + 20) * s)), 12), self.bad + (255,))
@@ -1675,14 +1676,16 @@ class Compare(Block):
         self.panel, self.line, self.corner = ST.panel, ST.line, ST.corner
         hs = [head.height + 30 + sum(i.height + 26 for i in items) for head, items, _ in self.cols]
         self.h = max(hs)
+        self.heads = [delay, delay + 0.5 + 0.5 * len(self.cols[0][1])]
+        self.steps = [0.5, 0.5]
 
     def item_delay(self, k, j):
-        return self.delay + k * (0.5 + 0.5 * len(self.cols[0][1])) + 0.5 + j * 0.5
+        return self.heads[k] + 0.5 + j * self.steps[k]
 
     def events(self):
         ev = []
         for k, (_, items, _) in enumerate(self.cols):
-            ev.append((self.delay + k * (0.5 + 0.5 * len(self.cols[0][1])), "item", {"i": k * 3}))
+            ev.append((self.heads[k], "item", {"i": k * 3}))
             for j in range(len(items)):
                 ev.append((self.item_delay(k, j), "item", {"i": k * 3 + j + 1}))
         return ev
@@ -1693,7 +1696,7 @@ class Compare(Block):
     def draw(self, f, y, t):
         for k, (head, items, color) in enumerate(self.cols):
             x0 = self.left + k * (self.col_w + 36)
-            hd = self.delay + k * (0.5 + 0.5 * len(self.cols[0][1]))
+            hd = self.heads[k]
             a, dy = enter(t, hd)
             if a > 0.01:
                 box = Image.new("RGBA", (self.col_w, self.h + 40), (0, 0, 0, 0))
@@ -1736,17 +1739,18 @@ class Flow(Block):
         d.polygon([(4, 30), (36, 30), (20, 54)], fill=ST.text + (160,))
         self.h = sum(n.height for n in self.nodes) + (len(self.nodes) - 1) * 70
         self.cx = ST.cx
+        self.at = [delay + k * 0.5 for k in range(len(nodes))]
 
     def events(self):
-        return [(self.delay + k * 0.5, "item", {"i": k}) for k in range(len(self.nodes))]
+        return [(d, "item", {"i": k}) for k, d in enumerate(self.at)]
 
     def end_time(self):
-        return self.delay + 0.5 * len(self.nodes)
+        return self.at[-1] + 0.5
 
     def draw(self, f, y, t):
         yy = y
         for k, n in enumerate(self.nodes):
-            d = self.delay + k * 0.5
+            d = self.at[k]
             pa = clamp((t - d) / 0.2)
             sc = max(0.01, 0.6 + 0.4 * ease_out_back((t - d) / 0.4))
             place(f, n, self.cx, yy + n.height / 2, alpha=pa, scale=sc)
@@ -1793,9 +1797,11 @@ class Pulse(Img):
 
 # ---------------------------------------------------------------- scenes
 class Scene:
-    def __init__(self, blocks, kind, final=False, bars=None):
+    def __init__(self, blocks, kind, final=False, bars=None, talk=None):
         self.blocks, self.kind, self.final = blocks, kind, final
         end = max([b.end_time() for b in blocks] + [0.5])
+        if talk:                                           # with a voice-over: as long as the speech, in whole seconds
+            bars = max(2, math.ceil(max(end + 0.7, talk + (0.9 if final else 0.3)))) / BAR
         need = end + 2.6                                   # time to read before moving on
         self.bars = bars or max(2, math.ceil(need / BAR))
         self.dur = self.bars * BAR
@@ -1901,7 +1907,59 @@ def _sub(lines, delay, step=0.125, size=56):
     return out
 
 
+def follow_voice(blocks, spec):
+    """Show each line when the voice-over says it. spec["_at"] holds the start of every spoken part."""
+    at, k = spec["_at"], spec["type"]
+    on = [max(0.0, a - 0.1) for a in at]                   # on screen just before the words
+
+    def move(bs, start):
+        if bs:
+            shift = start - bs[0].delay
+            for b in bs:
+                b.delay += shift
+
+    if k in ("checklist", "steps", "bars"):
+        rows = [b for b in blocks if isinstance(b, (Row, BarRow))]
+        for j, b in enumerate(rows):
+            b.delay = on[1 + j]
+        rest = blocks[blocks.index(rows[-1]) + 1:]
+        move(rest, on[1 + len(rows)] if len(on) > 1 + len(rows) else rows[-1].delay + 0.75)
+    elif k == "flow":
+        n = next(i for i, b in enumerate(blocks) if isinstance(b, Flow))
+        m = len(blocks[n].nodes)
+        blocks[n].at = on[1:1 + m]
+        move(blocks[n + 1:], on[1 + m] if len(on) > 1 + m else blocks[n].end_time() + 0.25)
+    elif k == "mythfact":
+        blocks[0].strike = max(1.0, on[1] - 0.45)
+        blocks[1].delay = on[1]
+        move(blocks[2:], on[2] if len(on) > 2 else on[1] + 0.75)
+    elif k == "compare":
+        n = next(i for i, b in enumerate(blocks) if isinstance(b, Compare))
+        c = blocks[n]
+        c.heads = [on[1], on[2]]
+        c.steps = [clamp((b - a - 0.7) / len(col[1]), 0.3, 1.1) for a, b, col in zip(on[1:3], on[2:4], c.cols)]
+        move(blocks[n + 1:], on[3])
+    elif k == "stat":
+        n = next(i for i, b in enumerate(blocks) if isinstance(b, Counter) or getattr(b, "event", None) == "big")
+        move(blocks[n + 1:], max(on[1], blocks[n].end_time()))
+    elif k == "hook" and spec.get("sub") and len(on) > 1:
+        n = 1 + len(spec["lines"]) if spec.get("icon") else len(spec["lines"])
+        move(blocks[n:], on[1])
+    elif k == "offer":
+        n = 1 + len(spec.get("lines", ["", ""]))
+        move(blocks[n:n + 2], max(on[1], 1.0))             # TRY CENLIX / FREE FOR 24 HOURS
+        move(blocks[n + 2:], max(on[2], blocks[n + 1].delay + 0.3))   # the site, then the small print
+    return blocks
+
+
 def build_scene(spec: dict, final=False, idx=0) -> Scene:
+    sc = _build_scene(spec, final, idx)
+    if not spec.get("_talk"):
+        return sc
+    return Scene(follow_voice(sc.blocks, spec), sc.kind, final=final, talk=spec["_talk"])
+
+
+def _build_scene(spec: dict, final=False, idx=0) -> Scene:
     k = spec["type"]
     A = ST.accents[0]
     if k == "hook":

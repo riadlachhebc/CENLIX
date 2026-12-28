@@ -13,7 +13,7 @@ Every day at **17:00** (this PC's time), Windows runs `shorts.py daily`. It take
 Run all commands in PowerShell, from this folder:
 
 ```powershell
-cd C:\Users\Ryad\Downloads\Mybrnd\marketing\shorts
+cd C:\Users\DELL\Downloads\CENLIX\marketing\shorts
 ```
 
 ---
@@ -34,7 +34,7 @@ cd C:\Users\Ryad\Downloads\Mybrnd\marketing\shorts
    - Name: `shorts uploader`.
    - Click **Create**, then **Download JSON**.
 7. **Save the key.** Save the downloaded file in this folder's `secrets` folder, renamed to exactly **`client_secret.json`**:
-   `C:\Users\Ryad\Downloads\Mybrnd\marketing\shorts\secrets\client_secret.json`
+   `C:\Users\DELL\Downloads\CENLIX\marketing\shorts\secrets\client_secret.json`
 
 **Keep the `secrets` folder private.** Git already ignores it, so it's never pushed to GitHub.
 
@@ -105,6 +105,13 @@ A second, read-only sign-in lets the system read views, watch time, search terms
 3. Run `.\.venv\Scripts\python.exe shorts.py stats` whenever you want a report. It's saved in `stats/`, which stays out of git.
 
 "Viewed vs. swiped away" isn't in Google's API. It's only in YouTube Studio.
+
+## Voice-over
+
+Set `"voice_over": true` in `config.json` to add a spoken voice to every Short that has text in `content/voiceover.json`, or `false` to go back to music only.
+Each on-screen line appears when it's said, and the music gets quieter under the voice. It's the same voice as the long videos (`af_heart`) and runs on this PC.
+Hear one without uploading it: `.\.venv\Scripts\python.exe shorts.py preview 11 --voice`. Check all lengths: `shorts.py check --voice`.
+It needs the two model files in `marketing/long/voice/`. If they're missing, the Short is posted with music only and the log says so.
 
 ## How each Short gets its own look
 

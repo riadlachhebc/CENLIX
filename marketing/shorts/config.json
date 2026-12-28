@@ -6,5 +6,8 @@
   "site": "https://cenlixiptv.com",
   "hashtags": ["#iptv", "#cordcutting", "#streaming", "#firetv"],
   "loudness_lufs": -14.2,
-  "keep_rendered_days": 14
+  "keep_rendered_days": 14,
+  "voice_over": true,
+  "voice": "af_heart",
+  "voice_speed": 1.0
 }
