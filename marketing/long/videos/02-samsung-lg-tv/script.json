@@ -1,0 +1,91 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "chapters": [
+  {
+   "id": "hook",
+   "title": "Intro",
+   "lines": [
+    "You can watch IPTV on a {sam}Samsung or {lg}LG TV, {nobox}with no extra box. But it doesn't work the way most people expect.",
+    "{wrong}You can't install the apps you see in Firestick videos, {typ}and you usually don't type your login on the TV.",
+    "In this video: {i1}the setup, step by step, {i2}the fixes when your channels don't load, {i3}and when a streaming stick is the smarter choice."
+   ]
+  },
+  {
+   "id": "check",
+   "title": "Check your TV first",
+   "lines": [
+    "First, which system does your TV run? {tiz}Samsung TVs run Tizen. {web}LG TVs run webOS. Each one has its own app store.",
+    "{noand}Neither one runs Android apps. So TiviMate, the app you see in many videos, {notiv}won't install on either.",
+    "{gtv}If your TV says Google TV or Android TV, like many Sony and TCL models, {gtv2}you can use Android apps, and you don't need these steps."
+   ]
+  },
+  {
+   "id": "need",
+   "title": "What you need",
+   "lines": [
+    "You need three things. {n1}Your TV, connected to the internet. {n2}A phone or computer. {n3}And the login from your IPTV provider.",
+    "{xt}That login is either Xtream Codes: a server address, a username and a password. {mu}Or an M3U link, which is one long web address."
+   ]
+  },
+  {
+   "id": "s1",
+   "title": "Step 1: Install a player",
+   "lines": [
+    "Step one. {store}Open the app store on your TV. On Samsung, it's called Apps. On LG, it's Apps, or the Content Store.",
+    "{search}Search for IPTV, or for a player by name. IBO Player and IPTV Smarters are two examples.",
+    "{vary}The list changes by country, model and year, so your TV may show different apps.",
+    "{three}Before you choose, check three things. {c1}Does it accept Xtream Codes? {c2}Is there a free trial? {c3}And what does it cost after that?",
+    "{fee}Many TV players charge an activation fee for each TV. {sep}That money goes to the app's maker, not to your IPTV provider."
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Step 2: Get the device ID",
+   "lines": [
+    "Step two. {oapp}Open the player. {did}Most of them show a device ID, often called a MAC address, {dkey}sometimes a device key, {durl}and a website address.",
+    "{photo}Take a photo of that screen with your phone. {onech}One wrong character, and your channels won't show up."
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Step 3: Add your login",
+   "lines": [
+    "Step three happens on your phone. {url}Type the website address exactly as the TV shows it. {nosearch}Don't search for it, so you land on the real site and not on a copy.",
+    "{ent}Enter the device ID and the key. {add}Then add your login. {usex}Use Xtream Codes if the site offers it. You'll get separate movies and series, and usually the TV guide too.",
+    "{exact}Copy the server address exactly, including the http and the number at the end.",
+    "{save}Save, go back to the TV, and restart the player. {load}The first load can take a few minutes.",
+    "{ontv}Some players let you type the login on the TV instead. The details are the same."
+   ]
+  },
+  {
+   "id": "fix",
+   "title": "If it doesn't work",
+   "lines": [
+    "{f1}No channels? Check the device ID first, then restart the app.",
+    "{f2}App slow or frozen? Restart the TV properly. On Samsung, hold the power button on the remote until the TV turns off and on again. {f2b}On any TV, you can unplug it for thirty seconds.",
+    "{f3}Login refused? Check the capital letters, and look for a space at the end.",
+    "{f4}Buffering? Connect the TV with a network cable if you can."
+   ]
+  },
+  {
+   "id": "pick",
+   "title": "TV app or streaming stick?",
+   "lines": [
+    "So, should you use the TV app at all? {p1}If it runs smoothly, keep it. One remote, and no extra hardware.",
+    "{p2}But if your TV is older, or its store has no good player, plug a streaming stick into an HDMI port. {p2b}You get more players to choose from, and you can move it to any TV.",
+    "{p3}One warning before you buy. The newest Fire TV sticks run Vega OS, and they only install apps from Amazon's own store.",
+    "{same}Your login works the same on both. {same2}Just don't play on both at once if your plan covers one screen."
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Try it on your TV",
+   "lines": [
+    "{cen}This video was made by Cenlix. We sell IPTV subscriptions.",
+    "{trial}If you want to test your own TV first, you can try us free for twenty-four hours, with no payment. {wa}Just message us on WhatsApp. The link is in the description.",
+    "{sub}Subscribe if this helped. {bye}Next, IPTV Smarters, and which login to pick."
+   ]
+  }
+ ]
+}

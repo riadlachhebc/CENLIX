@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>TiviMate (thumbnail)</title>
+<style>*{margin:0}body{background:#070B18;overflow:hidden}svg{display:block}text{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}</style>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>window.onerror=(m,s,l)=>{window.ERR=m+" @"+(s||"").split("/").pop()+":"+l}</script>
+<script src="../../output/04-tivimate/timing.js"></script>
+<script src="../../engine/stage.js"></script><script src="../../engine/art.js"></script><script src="../../engine/kit.js"></script>
+<script src="scene.js"></script>
+<script>
+// drawn with the same tools as the video, then frozen
+scope = { k: 0, nodes: {}, fns: [] }; for (const q of Object.keys(base)) delete base[q];
+const g = (x, y, z, inner, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})">${inner}</g>`;
+let s = "";
+s = `<g transform="scale(.67)">${sky(4)}</g>`;
+s += g(945, 330, .92, nb(-340, -270, 680, 500, VI, "#0A1024", 22) + guide("th", -310, -240, 620, 4, { hole: [1, 2], rh: 100, fs: 25 })) + g(985, 330, 1, nb(-215, -62, 430, 124, RE, "#2A1024") + tm(0, 24, "Empty guide?", 62, WH, { w: 700 }), -5);
+s += T(50, 185, "TiviMate", 122, { w: 700, f: CY }) + T(56, 320, "setup", 110, { w: 700, f: WH }) + T(56, 440, "+ fixes", 110, { w: 700, f: WH });
+s += g(300, 600, 1, nb(-244, -62, 488, 124, AM, GL, 62) + tm(0, 22, "Free vs Premium", 54, AM, { w: 700 })) + g(945, 640, 1, tm(0, 20, "New version 6", 58, LM, { w: 700 }));
+$("stage").innerHTML = s; apply(scope, 3.3); window.seek = () => {}; window.READY = true;
+</script></html>

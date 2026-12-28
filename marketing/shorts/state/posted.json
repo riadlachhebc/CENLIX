@@ -1,0 +1,69 @@
+[
+  {
+    "id": "02-new-fire-tv-christmas",
+    "date": "2026-12-19",
+    "video_id": "__fDZu7tt4s",
+    "url": "https://youtube.com/shorts/__fDZu7tt4s",
+    "posted_at": "2026-12-19T19:09:17",
+    "note": "test upload, made public by the owner in YouTube Studio",
+    "style": "neon"
+  },
+  {
+    "id": "03-buffering-on-firestick",
+    "date": "2026-12-20",
+    "video_id": "zlw39n7KPHI",
+    "url": "https://youtube.com/shorts/zlw39n7KPHI",
+    "posted_at": "2026-12-19T19:10:07",
+    "note": "test upload, made public by the owner in YouTube Studio",
+    "style": "neon"
+  },
+  {
+    "id": "04-freezing-every-10-seconds",
+    "date": "2026-12-21",
+    "video_id": "zby12vxZl7Q",
+    "url": "https://youtube.com/shorts/zby12vxZl7Q",
+    "style": "retro",
+    "posted_at": "2026-12-19T19:41:36",
+    "note": "test upload, scheduled public for Dec 21 5:00 PM by the owner in YouTube Studio"
+  },
+  {
+    "id": "05-streaming-price-hikes-2026",
+    "date": "2026-12-23",
+    "video_id": "pLocCZygaKQ",
+    "url": "https://youtube.com/shorts/pLocCZygaKQ",
+    "style": "receipt",
+    "posted_at": "2026-12-23T18:28:02"
+  },
+  {
+    "id": "06-firestick-slow",
+    "date": "2026-12-24",
+    "video_id": "-QFyAFrwtp8",
+    "url": "https://youtube.com/shorts/-QFyAFrwtp8",
+    "style": "terminal",
+    "posted_at": "2026-12-24T17:14:04"
+  },
+  {
+    "id": "07-free-trial-checklist",
+    "date": "2026-12-25",
+    "video_id": "k2Ca8V7AiT4",
+    "url": "https://youtube.com/shorts/k2Ca8V7AiT4",
+    "style": "corkboard",
+    "posted_at": "2026-12-25T17:18:14"
+  },
+  {
+    "id": "08-fire-tv-remote-reset",
+    "date": "2026-12-26",
+    "video_id": "eIprRgZthYo",
+    "url": "https://youtube.com/shorts/eIprRgZthYo",
+    "style": "blueprint",
+    "posted_at": "2026-12-26T17:00:33"
+  },
+  {
+    "id": "09-game-day-buffering",
+    "date": "2026-12-27",
+    "video_id": "ioAGY3QJYvQ",
+    "url": "https://youtube.com/shorts/ioAGY3QJYvQ",
+    "style": "colorblock",
+    "posted_at": "2026-12-27T17:00:34"
+  }
+]

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Thumbnail</title>
+<style>*{margin:0}body{overflow:hidden}svg{display:block}text{font-family:"Bahnschrift","DIN Alternate",sans-serif}</style>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>window.onerror=(m,s,l)=>{window.ERR=m+" @"+l}</script>
+<script src="../../output/01-what-is-iptv/timing.js"></script>
+<script src="../../engine/stage.js"></script><script src="../../engine/art.js"></script>
+<script>
+const g = (x, y, s, inner, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+const line = (d, c) => L("", d, "#fff", 40) + L("", d, c, 28);
+let s = R(0, 0, 1280, 720, "#121F3A");
+// headline
+s += T(56, 178, "WHAT IS", 124, { w: 700, f: "#fff" });
+"IPTV".split("").forEach((c, i) => { s += O(128 + i * 152, 296, 71, ORANGE) + T(128 + i * 152, 340, c, 122, { a: "middle", w: 700, f: "#fff" }); });
+s += T(664, 350, "?", 178, { w: 700, f: "#fff" });
+// three lines running into the TV
+s += line("M100 460H700H900", GREEN) + line("M100 556H900", BLUE) + line("M100 652H700H900", ORANGE);
+s += R(727, 392, 516, 306, "#fff", 24) + g(985, 545, 1, tv(500, 290, `<g transform="translate(-250 -145)">` + ["sport", "film", "news", "kids"].map((k, i) => tile(k, (i % 2) * 250, Math.floor(i / 2) * 145, 258)).join("") + `</g>`));
+const pill = (x, y, n, col, t, w) => R(x, y - 39, w, 78, col, 39, 'stroke="#fff" stroke-width="7"') + T(x + 34, y + 19, t, 54, { w: 700, f: "#fff" });
+s += pill(56, 460, 1, GREEN, "FREE", 196) + pill(56, 556, 2, BLUE, "PAID MONTHLY", 434) + pill(56, 652, 3, ORANGE, "DEAL OR RIP-OFF?", 530);
+s += g(1018, 178, 1, R(-205, -84, 410, 168, YEL, 18) + T(0, -10, "3 KINDS", 78, { a: "middle", w: 700 }) + T(0, 56, "explained in 5 min", 42, { a: "middle", w: 700 }), 4);
+$("stage").innerHTML = s; window.seek = () => {}; window.READY = true;
+</script></html>

@@ -1,0 +1,10 @@
+# Python packages for marketing/shorts and marketing/long (versions that work on the first PC, Python 3.12)
+google-api-python-client==2.204.1
+google-auth==2.63.7
+google-auth-oauthlib==1.6.0
+imageio-ffmpeg==0.8.2
+kokoro-onnx==0.7.0
+numpy==2.5.5
+pillow==13.0.0
+scipy==1.18.1
+soundfile==0.14.0

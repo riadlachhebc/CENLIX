@@ -1,0 +1,76 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "chapters": [
+    {"id": "hook", "title": "Intro", "lines": [
+      "Your TV can get live channels {nobox}without a cable box, {nodish}without a satellite dish, {noant}and without an antenna.",
+      "It's called {iptv}IPTV.",
+      "But those four letters get used for {three}three very different things. {free}One is free. {big}One is a big-name monthly service. {ind}And one can be great value, or a complete waste of money.",
+      "In the next five minutes, you'll learn {l1}how IPTV works, {l2}which kind is which, {l3}what you need, {l4}and how to avoid getting burned."
+    ]},
+    {"id": "mean", "title": "What IPTV means", "lines": [
+      "{def}IPTV stands for Internet Protocol Television. {plain}In plain English: TV that arrives over your internet connection.",
+      "Think of it as different lines into the same house.",
+      "{cable}Cable TV comes in on your cable company's own network, usually to a box that they provide.",
+      "{sat}Satellite TV comes down to a dish on your roof.",
+      "{ip}IPTV uses the internet connection you already have, and it plays in an app.",
+      "So the box can be something you already own: {d1}a smart TV, {d2}a streaming stick, {d3}a phone, {d4}or a laptop."
+    ]},
+    {"id": "how", "title": "How it works", "lines": [
+      "So what actually happens when you press play?",
+      "{s1}First, you pick a channel in an app.",
+      "{s2}The app asks a server for that channel.",
+      "{s3}The server sends the video back in small pieces, one after another.",
+      "{s4}And your app keeps a few seconds in reserve, then plays them in order. {buf}That reserve is called the buffer.",
+      "{fast}If the pieces arrive faster than you watch them, the picture stays smooth.",
+      "{slow}If they arrive too slowly, the reserve runs out, {spin}and you get the spinning wheel. That's all buffering is."
+    ]},
+    {"id": "kinds", "title": "The 3 kinds of IPTV", "lines": [
+      "Now, the three kinds. This is the part most people mix up.",
+      "{k1}Number one: free services with ads. {pluto}Pluto TV, {tubi}Tubi, {sam}and Samsung TV Plus all have live channels, and they cost nothing.",
+      "{k1c}The trade-off is ads, and you won't get most of the big sports and premium channels.",
+      "{k2}Number two: big-name live TV services, {yt}like YouTube TV {sling}and Sling. They carry major US networks, and you pay every month.",
+      "{price}YouTube TV's main plan, for example, went up to about ninety dollars a month in December 2026.",
+      "{k3}Number three: independent IPTV subscriptions. {k3b}This is what a lot of people mean when they say IPTV.",
+      "{k3c}You pay a provider, {k3d}you get a login, {k3e}and you type it into a player app. It usually costs far less.",
+      "{vary}But quality and legality vary a lot from one provider to the next. So let's talk about that."
+    ]},
+    {"id": "legal", "title": "Is IPTV legal?", "lines": [
+      "Is IPTV legal? {tech}The technology is. {rights}What matters is whether a service has the rights to the channels it shows.",
+      "{some}Some IPTV sellers don't. In the United States, running an unlicensed streaming service for profit can be a federal crime.",
+      "{shut}And when a service like that gets shut down, its customers can lose whatever they've already paid.",
+      "{ask}You can't see a provider's contracts, but you can ask where its channels come from. Ask every provider, including us.",
+      "{vague}If the answer is vague, treat that as your answer."
+    ]},
+    {"id": "need", "title": "What you need", "lines": [
+      "To watch, you need four things.",
+      "{n1}One: a steady internet connection. {hd}Plan on five to eight megabits per second for each HD screen, {uhd}and about twenty-five for 4K.",
+      "{n2}Two: a device, like the ones we just saw.",
+      "{n3}Three: a player app, such as TiviMate or IPTV Smarters. {empty}The app is only a player. It comes empty, with no channels inside.",
+      "{n4}And four: a login from your provider, which fills it. There are two types.",
+      "{xc}Xtream Codes is a server address, a username, and a password. {m3u}An M3U link is one long web address.",
+      "{pick}If your app accepts both, use Xtream Codes. It keeps movies and series sorted, and it usually loads the TV guide for you.",
+      "{conn}Also check the number of connections. That's how many screens can play at the same time."
+    ]},
+    {"id": "pay", "title": "5 checks before you pay", "lines": [
+      "Before you pay anyone, run these five checks.",
+      "{c1}Check one: test it first. Use your own TV, in the evening, when networks are busiest.",
+      "{c2}Check two: find the refund policy, in writing.",
+      "{c3}Check three: ask if it renews automatically.",
+      "{c4}Check four: skip lifetime deals. No service can promise to exist forever.",
+      "{c5}And check five: pay by credit card if you can. In the US, credit cards give you a way to dispute a charge. {crypto}Crypto payments usually can't be reversed."
+    ]},
+    {"id": "choose", "title": "Which one is right for you?", "lines": [
+      "So, which one is right for you?",
+      "{p1}If you just want something on in the background, start with the free services.",
+      "{p2}If you want the big US networks from a household name, choose a live TV service.",
+      "{p3}If you want a wide mix of channels, and you don't mind setting up an app, try an independent provider. But test it first.",
+      "{p4}And if your internet is slow or unreliable, cable may still be the better choice."
+    ]},
+    {"id": "end", "title": "Try it yourself", "lines": [
+      "This guide was made by {cen}Cenlix. We sell IPTV subscriptions, so put us through the same five checks.",
+      "{trial}You can test us free for twenty-four hours, with no payment. {wa}Just message us on WhatsApp. The link is in the description.",
+      "{sub}And if this helped, subscribe. {bye}Next, we'll set up IPTV on Samsung and LG TVs."
+    ]}
+  ]
+}

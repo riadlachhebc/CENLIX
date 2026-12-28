@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>IPTV Smarters Pro (thumbnail)</title>
+<style>*{margin:0}body{background:#0E0B1F;overflow:hidden}svg{display:block}text{font-family:"Consolas","Cascadia Mono",monospace;font-variant-numeric:tabular-nums}svg{shape-rendering:crispEdges}</style>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>window.onerror=(m,s,l)=>{window.ERR=m+" @"+(s||"").split("/").pop()+":"+l}</script>
+<script src="../../output/03-iptv-smarters/timing.js"></script>
+<script src="../../engine/stage.js"></script><script src="../../engine/art.js"></script><script src="../../engine/kit.js"></script>
+<script src="scene.js"></script>
+<script>
+// drawn with the same tools as the video, then frozen
+scope = { k: 0, nodes: {}, fns: [] }; for (const q of Object.keys(base)) delete base[q];
+const g = (x, y, z, inner, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})">${inner}</g>`;
+let s = "";
+s = R(0, 0, 1280, 720, BG) + `<g transform="scale(.67)">${stars(3)}</g>` + R(0, 560, 1280, 160, "#1A1440") + R(0, 560, 1280, 6, LN) + R(0, 610, 1280, 6, LN);
+s += px(640, 40, "IPTV SMARTERS", 13, YL) + px(640, 168, "WHICH LOGIN?", 9, WH);
+s += g(260, 420, 1, sprite(BOT, 24)) + g(1020, 420, 1, sprite(GHO, 24)) + px(640, 350, "VS", 20, YL);
+s += g(290, 645, 1, pan(-245, -52, 490, 104, DK, CY) + px(0, -28, "XTREAM", 8, CY)) + g(990, 645, 1, pan(-245, -52, 490, 104, DK, PK) + px(0, -28, "M3U", 8, PK));
+$("stage").innerHTML = s; apply(scope, 3.3); window.seek = () => {}; window.READY = true;
+</script></html>

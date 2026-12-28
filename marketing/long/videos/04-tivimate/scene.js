@@ -1,0 +1,137 @@
+// "TiviMate" as a night-time TV guide: neon on dark glass, a skyline, and a guide you scroll through between chapters.
+const VI = "#7B6BFF", CY = "#5FE1FF", MG = "#FF5FA8", LM = "#7CF5B0", AM = "#FFC65C", RE = "#FF5A5F", WH = "#F3F5FF", MU = "#98A3CC", GL = "#111936", LN = "#2A3666", DK = "#070B18";
+const tx = (x, y, s, z, f = WH, o = {}) => T(x, y, s, z, { w: 600, f, ...o });
+const tm = (x, y, s, z, f = WH, o = {}) => tx(x, y, s, z, f, { a: "middle", ...o });
+/** Glass panel with a neon edge (stacked strokes instead of a blur, so it renders fast). */
+const nb = (x, y, w, h, col = VI, f = GL, rx = 26) => R(x, y, w, h, "none", rx, `stroke="${col}" stroke-width="22" opacity=".10"`) + R(x, y, w, h, "none", rx, `stroke="${col}" stroke-width="12" opacity=".20"`) + R(x, y, w, h, f, rx, `stroke="${col}" stroke-width="4"`);
+const ok = (r = 44) => O(0, 0, r, "none", `stroke="${LM}" stroke-width="${r * 0.16}"`) + L("", `M${-r * 0.42} 0L${-r * 0.1} ${r * 0.34}L${r * 0.46} ${-r * 0.32}`, LM, r * 0.2);
+const no = (r = 44) => O(0, 0, r, "none", `stroke="${RE}" stroke-width="${r * 0.16}"`) + L("", `M${-r * 0.36} ${-r * 0.36}L${r * 0.36} ${r * 0.36}M${r * 0.36} ${-r * 0.36}L${-r * 0.36} ${r * 0.36}`, RE, r * 0.2);
+const sky = (k) => { let h = `<rect x="-60" y="-60" width="2040" height="1200" fill="url(#ng)"/>`, x = -60, i = k * 13; while (x < 1980) { const w = 90 + ((i * 53) % 110), t = 60 + ((i * 97) % 170); h += R(x, 1080 - t, w - 8, t + 60, "#0C1228"); for (let q = 0; q < 5; q++) { const a = (i * 31 + q * 17) % (w - 30), b = (i * 23 + q * 41) % Math.max(20, t - 20); h += R(x + 8 + a, 1092 - t + b, 8, 11, (i + q) % 4 ? "#24305C" : AM, 1, `opacity="${(i + q) % 4 ? 1 : 0.7}"`); } x += w; i++; } for (let q = 0; q < 26; q++) h += O((q * 733 + k * 211) % 1920, (q * 379 + k * 61) % 700, q % 4 ? 2 : 3.5, "#4B5A93"); return h; };
+const remote = () => R(-48, -160, 96, 320, "#1A2348", 40, `stroke="${CY}" stroke-width="4"`) + O(0, -120, 10, RE) + O(0, -50, 34, "none", `stroke="${CY}" stroke-width="6"`) + O(0, -50, 12, CY) + [0, 1, 2].map((r) => [-1, 1].map((c) => O(c * 20, 30 + r * 42, 10, MU)).join("")).join("");
+const ntv = (w, h, inner, col = VI) => R(-60, h / 2 + 8, 120, 34, "#1A2348", 6) + R(-150, h / 2 + 38, 300, 12, "#1A2348", 6) + nb(-w / 2, -h / 2, w, h, col, "#0A1024", 22) + clipTo(R(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, "#000", 14), inner);
+const SHOWS = ["Evening News", "Football Live", "Late Movie", "Cooking Hour", "Kids Club", "Weather", "Quiz Night", "Nature", "Music Hits", "Drama", "Travel", "Talk Show", "Comedy", "History", "Tennis"];
+const GP = [[0.3, 0.42, 0.28], [0.5, 0.22, 0.28], [0.26, 0.36, 0.38], [0.4, 0.34, 0.26], [0.28, 0.3, 0.42]];
+/** A TV guide. at: when the blocks fill in (null = there from the start); hole: rows that stay empty. */
+function guide(pre, x, y, w, n, { at = null, step = 0.09, rh = 96, hole = [], hot = null, fs = 34 } = {}) {
+  let h = ""; const cw = 150, bw = w - cw - 12;
+  for (let r = 0; r < n; r++) { const yy = y + r * (rh + 10); h += G(pre + "n" + r, x + cw / 2, yy + rh / 2, R(-cw / 2, -rh / 2, cw, rh, "#18224A", 12) + tm(0, 14, String(101 + r), 42, CY)); let bx = x + cw + 12;
+    GP[r % 5].forEach((q, c) => { const bb = q * bw - 10, id = pre + r + "_" + c; h += R(bx, yy, bb, rh, "#0F1631", 12, `stroke="${LN}" stroke-width="2"`);
+      if (!hole.includes(r)) { h += G(id, bx + bb / 2, yy + rh / 2, clipTo(R(-bb / 2, -rh / 2, bb, rh, "#000", 12), R(-bb / 2, -rh / 2, bb, rh, hot === r + "_" + c ? VI : ["#1D2A5C", "#243377", "#1B2550"][(r + c) % 3]) + tx(-bb / 2 + 20, 12, SHOWS[(r * 3 + c) % 15], fs))); if (at !== null) enter(id, at + (r * 3 + c) * step, "fade", 0.25, c === 0); } bx += bb + 10; }); }
+  return h; }
+const chip = (x, y, s, col = CY, z = 46) => { const w = s.length * z * 0.56 + 70; return nb(x - w / 2, y - z * 0.95, w, z * 1.9, col, GL, z) + tm(x, y + z * 0.35, s, z, col); };
+const hd = (k) => { enter("hd" + k, CH[k].start + 0.05, "left", 0.5); return G("hd" + k, 90, 96, R(0, -44, 96, 88, VI, 18) + tm(48, 18, String(k), 54, "#fff", { w: 700 }) + tx(126, 20, CH[k].title, 60, WH, { w: 700 })); };
+const inp = (x, y, w, name, id, val, at, cps = 22, col = CY) => { type(id, at, cps); ev(at, "type", { dur: Math.min(2, val.length / cps) }); return tx(x, y - 16, name, 34, MU, { w: 400 }) + R(x, y, w, 84, "#0A1024", 14, `stroke="${LN}" stroke-width="3"`) + tx(x + 28, y + 56, val, 42, col, { id }); };
+
+// ---------------------------------------------------------------- 0
+scene(0, DK, (s) => {
+  const b0 = line(0, 1) - 0.15, c0 = line(0, 2) - 0.15;
+  const a = sky(0) + G("t0", 860, 520, ntv(1400, 780, R(-700, -390, 1400, 780, "#0A1024") + tx(-650, -300, "TV guide", 58, WH, { w: 700 }) + tx(560, -300, "8:00", 46, MU, { a: "end" }) + guide("ga", -660, -250, 1320, 5, { at: 1.0, step: 0.22, hot: "1_0" }) + `<rect id="cur0" rx="12" fill="none" stroke="${AM}" stroke-width="8"/>`)) + word("w0", 860, 1010, "TiviMate", 84, 0.2, { ...mid({ f: CY }), kin: "fade", snd: false }) + put("r0", 1730, 600, remote(), C.rem, "right", { s: 1.3, r: 12 });
+  for (let r = 0; r < 5; r++) pulse("gan" + r, C.ordr + 0.1 + r * 0.16, 0.3, 0.4);
+  on((t) => { const j = Math.max(0, Math.floor((t - C.rem - 0.2) / 0.45)), P0 = [[1, 0], [1, 1], [2, 1], [3, 1], [3, 2], [4, 2]], [r, c] = P0[Math.min(5, j)], bw = 1320 - 162; let x = -660 + 162; for (let i = 0; i < c; i++) x += GP[r][i] * bw; const e = $("cur0"); e.style.display = t > C.rem ? "" : "none"; e.setAttribute("x", x); e.setAttribute("y", -250 + r * 106); e.setAttribute("width", GP[r][c] * bw - 10); e.setAttribute("height", 96); });
+  const b = sky(20) + put("v6", 960, 470, tm(0, 120, "6", 520, VI, { w: 700 }), b0 + 0.1, "pop") + word("v6a", 960, 760, "Version 6", 110, C.six, mid({ f: WH })) + word("v6b", 960, 870, "December 2026: a new look", 64, C.six + 1.4, mid({ f: MU, w: 400 }));
+  let c = sky(21) + word("tw", 960, 190, "Tonight’s program", 84, c0 + 0.1, mid({ f: WH }));
+  [["i1", "Set it up", CY, `<g transform="translate(0 -10)">${O(-44, 0, 34, "none", `stroke="${CY}" stroke-width="14"`)}${L("", "M-10 0H80M50 0V28M78 0V34", CY, 14)}</g>`], ["i2", "Fix an empty guide", MG, [0, 1, 2].map((r) => R(-90, -62 + r * 44, 70, 34, LN, 6) + R(-12, -62 + r * 44, 104, 34, r === 1 ? MG : LN, 6)).join("")], ["i3", "Free or Premium?", AM, `<g>${coin(66)}</g>`]].forEach(([q, t, col, ic], i) => { c += put("pc" + i, 370 + i * 590, 600, nb(-260, -270, 520, 540, col) + `<g transform="translate(0 -70) scale(1.35)">${ic}</g>` + tm(0, 190, t, 54, WH), C[q] - 0.1, "rise"); });
+  return shot("h0", s - 9, b0 + 0.25, a, null) + shot("h1", b0, c0 + 0.25, b) + shot("h2", c0, 1e6, c);
+});
+// ---------------------------------------------------------------- 1
+scene(1, DK, (s) => {
+  const b0 = C.works - 0.15;
+  const a = put("t1", 600, 580, ntv(860, 520, tm(0, -20, "TiviMate", 120, CY, { w: 700 }) + tm(0, 70, "a player for big screens", 50, MU, { w: 400 }) + G("zc", 0, 180, chip(0, 0, "0 channels included", MG, 44))), s + 0.2, "rise") + put("q1", 1440, 560, nb(-350, -260, 700, 520, AM) + tm(0, -150, "The paid upgrade", 58, WH) + `<g transform="translate(-230 -20)">${ok(40)}</g>` + tx(-160, 0, "more features", 58, LM) + `<g transform="translate(-230 120)">${no(40)}</g>` + tx(-160, 140, "no channels", 58, RE), C.nochan2 + 0.2, "right"); enter("zc", C.nochan, "stamp", 0.3);
+  const col = (id, x, t, c, at) => put(id, x, 600, nb(-400, -380, 800, 790, c) + tm(0, -280, t, 70, c), at, "rise");
+  const row = (id, x, y, t, good, at) => put(id, x, y, `${good ? ok(38) : no(38)}` + tx(76, 20, t, 58), at, "left");
+  const b = col("y1", 510, "It runs on", LM, b0 + 0.1) + row("y1a", 210, 480, "Google TV", 1, C.works + 0.9) + row("y1b", 210, 620, "Android TV", 1, C.works + 1.8) + row("y1c", 210, 760, "Most Fire TV devices", 1, C.works2) + col("y2", 1410, "It doesn’t run on", RE, C.notw - 0.1) + row("y2a", 1110, 460, "Samsung TVs", 0, C.notw + 1.0) + row("y2b", 1110, 580, "LG TVs", 0, C.notw + 2.0) + row("y2c", 1110, 700, "Apple devices", 0, C.notw2) + row("y2d", 1110, 820, "Vega OS Fire sticks", 0, C.notw3);
+  return sky(1) + hd(1) + shot("c0", s, b0 + 0.25, a) + shot("c1", b0, 1e6, b);
+});
+// ---------------------------------------------------------------- 2
+scene(2, DK, (s) => {
+  const b0 = C.gone - 0.15, c0 = C.ft - 0.15, d0 = C.mod - 0.15;
+  const a = put("g1", 960, 580, nb(-640, -320, 1280, 640, CY) + tx(-560, -210, "Google Play", 50, MU, { w: 400 }) + R(-560, -140, 260, 260, "#18224A", 50) + tm(-430, 30, "TM", 110, CY, { w: 700 }) + tx(-240, -40, "TiviMate", 110, WH, { w: 700 }) + G("dv", -240, 60, tx(0, 0, "Armobsoft", 72, LM)) + R(-240, 130, 320, 100, LM, 50) + tm(-80, 198, "Install", 54, DK, { w: 700 }), s + 0.2, "rise") + put("g1o", 330, 625, ok(40), C.dev + 1.6, "stamp", { d: 0.3 }) + word("g1t", 960, 990, "Check the developer name", 60, C.dev + 0.3, mid({ f: AM })); base.g1o.x = 1180; pulse("dv", C.dev + 1.4, 0.15); enter("dv", C.gp + 0.2, "fade");
+  let b = L("tl", "M260 480H1660", LN, 10); [["In the store", 360, LM, C.gone, ok(56)], ["Summer 2026: gone", 960, RE, C.gone + 1.0, no(56)], ["Back again", 1560, LM, C.gone + 3.0, ok(56)]].forEach(([t, x, col, at, ic], i) => { b += put("tp" + i, x, 480, O(0, 0, 76, DK) + ic + tm(0, 150, t, 56, col), at, "pop"); }); draw("tl", C.gone, 2.6); b += put("tn", 960, 850, nb(-680, -80, 1360, 160, AM) + tm(0, 22, "Can’t find it? Don’t grab the first copy you see", 58, WH), C.gone + 5.0, "rise");
+  const c = put("f1", 520, 560, nb(-360, -280, 720, 560, RE) + tm(0, -150, "Amazon’s app store", 58, WH) + `<g transform="translate(0 60)">${no(110)}</g>`, c0 + 0.2, "left") + put("f2", 1400, 560, nb(-360, -280, 720, 560, LM) + tm(0, -150, "Downloader app", 58, WH) + L("", "M0 -80V60M-60 6L0 66L60 6", LM, 20) + tm(0, 180, "the developer’s website", 50, LM), C.ft2, "right") + word("f3", 960, 970, "Fire TV", 80, c0 + 0.3, mid({ f: AM }));
+  const d = put("m1", 960, 420, nb(-520, -150, 1040, 300, RE, "#2A1024") + tm(0, -20, "TiviMate Premium FREE", 80, WH, { w: 700 }) + tm(0, 80, "modded copy", 56, RE), d0 + 0.1, "drop") + put("m2", 960, 420, no(130), C.mod + 1.4, "stamp", { d: 0.3, out: C.mod2 }) + put("m3", 560, 800, chip(0, 0, "your login", CY, 58), C.mod2 + 1.2, "left") + L("m4", "M780 800H1060M1020 760l42 40-42 40", RE, 12) + put("m5", 1360, 800, chip(0, 0, "a stranger", RE, 58), C.mod2 + 1.6, "right"); draw("m4", C.mod2 + 1.5, 0.6);
+  return sky(2) + hd(2) + shot("d0", s, b0 + 0.25, a) + shot("d1", b0, c0 + 0.25, b) + shot("d2", c0, d0 + 0.25, c) + shot("d3", d0, 1e6, d);
+});
+// ---------------------------------------------------------------- 3
+scene(3, DK, (s) => {
+  const cut = [s, C.a2 - 0.1, C.a3 - 0.1, C.a5 - 0.1, C.a7 - 0.1], q0 = C.qr - 0.15, S = (i, h) => shot("ss" + i, cut[i], (cut[i + 1] ?? 1e6) + 0.25, h);
+  const btn = (y, t, on1, col = VI) => R(-420, y, 840, 120, on1 ? col : "#18224A", 24) + tm(0, y + 78, t, 58, on1 ? "#fff" : MU);
+  const scr = S(0, tm(0, -90, "TiviMate", 120, CY, { w: 700 }) + G("ab", 0, 80, btn(-60, "+  Add playlist", 1))) + S(1, tm(0, -210, "Playlist type", 58, MU) + btn(-150, "M3U playlist", 0) + G("xb", 0, 60, btn(-60, "Xtream Codes", 1)) + btn(150, "Other", 0))
+    + S(2, inp(-560, -260, 1120, "Server address", "z1", "http://server.example.com:8080", C.a3 + 0.4, 18) + inp(-560, -100, 1120, "Username", "z2", "your-name", C.a4 + 0.3, 16, LM) + inp(-560, 60, 1120, "Password", "z3", "••••••••", C.a4 + 1.3, 18, AM) + `<g transform="translate(0 260) scale(.8)">${btn(-60, "Next", 1)}</g>`)
+    + S(3, tm(0, -170, "Channels found", 60, MU) + tm(0, 0, "0", 170, LM, { id: "cnt", w: 700 }) + tm(0, 70, "example", 36, MU, { w: 400 }) + inp(-420, 180, 840, "Playlist name", "z4", "Living room", C.a6 + 0.5, 14, WH))
+    + S(4, tx(-620, -240, "TV guide", 56, WH, { w: 700 }) + tx(620, -240, "loading…", 46, AM, { a: "end" }) + guide("gb", -620, -190, 1240, 5, { at: C.a7 + 0.5, step: 0.3, rh: 90 }));
+  pulse("ab", C.a1 + 1.4, 0.08); pulse("xb", C.a2 + 1.0, 0.08);
+  on((t) => { $("cnt").textContent = Math.round(1200 * P(t, C.a5 + 0.3, 2.0)).toLocaleString("en-US"); });
+  let qr = R(-190, -190, 380, 380, "#fff", 20); for (let i = 0; i < 169; i++) { const c = i % 13, r = Math.floor(i / 13), f = (a, b) => c >= a && c < a + 4 && r >= b && r < b + 4; if (f(0, 0) || f(9, 0) || f(0, 9)) continue; if ((i * 37 + (i >> 2) * 11) % 7 < 3) qr += R(-162 + c * 25, -162 + r * 25, 25.5, 25.5, DK); } [[0, 0], [9, 0], [0, 9]].forEach(([a, b]) => { qr += R(-162 + a * 25, -162 + b * 25, 100, 100, DK, 8) + R(-148 + a * 25, -148 + b * 25, 72, 72, "#fff", 6) + R(-132 + a * 25, -132 + b * 25, 40, 40, DK, 4); });
+  const b = put("qt", 700, 560, ntv(980, 600, tm(0, -230, "Scan to add a playlist", 52, WH) + `<g transform="translate(0 40)">${qr}</g>`), q0 + 0.1, "left") + put("qp", 1540, 580, phone(660, R(-165, -330, 330, 660, "#0A1024") + tm(0, -190, "Add playlist", 44, CY) + [0, 1, 2].map((i) => R(-125, -130 + i * 100, 250, 70, "#18224A", 12) + R(-105, -104 + i * 100, [160, 110, 130][i], 16, MU, 8)).join("") + R(-125, 200, 250, 80, LM, 40) + tm(0, 254, "Send", 42, DK)), C.qr + 1.2, "right") + `<rect id="scan" x="500" width="400" height="8" rx="4" fill="${MG}"/>` + word("qw", 700, 1000, "New in version 6", 60, C.qr + 0.2, mid({ f: AM }));
+  on((t) => $("scan").setAttribute("y", 600 + Math.sin(t * 3) * 170));
+  return sky(3) + hd(3) + shot("e0", s, q0 + 0.25, G("t3", 960, 580, ntv(1400, 760, scr))) + shot("e1", q0, 1e6, b);
+});
+// ---------------------------------------------------------------- 4
+scene(4, DK, (s) => {
+  const c = [C.g1 - 0.15, C.g2 - 0.15, C.g3 - 0.15, C.g4 - 0.15];
+  const fx = (n, t, at) => put("fx" + n, 960, 215, chip(0, 0, "Fix " + n + ": " + t, AM, 50), at, "drop");
+  const a = guide("gc", 260, 240, 1400, 5, { hole: [0, 1, 2, 3, 4], rh: 130 }) + put("gx", 1030, 580, nb(-420, -90, 840, 180, RE, "#2A1024") + tm(0, 26, "No information", 80, WH, { w: 700 }), C.g0 + 0.3, "stamp", { d: 0.3 });
+  let path = ""; ["Settings", "TV guide", "Update"].forEach((t, i) => { path += put("pt" + i, 420 + i * 540, 390, nb(-220, -70, 440, 140, i === 2 ? LM : VI) + tm(0, 22, t, 60, i === 2 ? LM : WH), C.g1 + [2.8, 4.0, 5.0][i], "left"); if (i) path += put("pa" + i, 150 + i * 540, 390, L("", "M-20 -26L14 0L-20 26", MU, 10), C.g1 + [0, 3.8, 4.8][i], "fade"); });
+  const b = fx(1, "wait, then update it", c[0] + 0.1) + path + guide("gd", 260, 520, 1400, 4, { at: C.g1 + 5.2, step: 0.1, rh: 100 });
+  const d = fx(2, "check your login type", c[1] + 0.1) + put("l1", 520, 620, nb(-370, -290, 740, 600, CY) + tm(0, -190, "Xtream Codes", 72, CY) + guide("gm", -300, -130, 600, 3, { rh: 80, fs: 21 }) + `<g transform="translate(-180 225)">${ok(38)}</g>` + tx(-120, 243, "guide included", 52, LM), C.g2 + 1.6, "left") + put("l2", 1400, 620, nb(-370, -290, 740, 600, MG) + tm(0, -190, "M3U", 72, MG) + R(-300, -120, 600, 100, "#0A1024", 14, `stroke="${LN}" stroke-width="3"`) + tx(-272, -55, "playlist link", 46, WH) + tm(0, 44, "+", 80, MU) + G("gl", 0, 120, R(-300, -50, 600, 100, "#0A1024", 14, `stroke="${AM}" stroke-width="5" stroke-dasharray="18 12"`) + tx(-272, 16, "guide link?", 46, AM)) + tm(0, 250, "ask your provider", 46, MU, { w: 400 }), C.g2b, "right"); pulse("gl", C.g2b + 1.6, 0.1);
+  const e = fx(3, "clear the app’s cache", c[2] + 0.1) + put("k1", 960, 460, nb(-560, -90, 1120, 180, LM) + tx(-480, 24, "Clear cache", 72, WH) + `<g transform="translate(450 0)">${ok(54)}</g>`, C.g3 + 0.8, "left") + put("k2", 960, 700, nb(-560, -90, 1120, 180, RE, "#2A1024") + tx(-480, 24, "Clear data", 72, WH) + `<g transform="translate(450 0)">${no(54)}</g>`, C.g3b + 0.8, "left") + word("k3", 960, 900, "Clearing data removes your login", 62, C.g3b + 2.0, mid({ f: RE }));
+  const f = guide("ge", 260, 240, 1400, 5, { hole: [1, 3], rh: 130 }) + [1, 3].map((r) => put("hn" + r, 1040, 305 + r * 140, tm(0, 18, "No information", 54, MG), C.g4 + 0.4 + r * 0.2, "fade")).join("") + word("hw", 960, 1010, "No guide data from the provider for these", 58, C.g4 + 2.0, mid({ f: AM }));
+  return sky(4) + hd(4) + shot("f0", s, c[0] + 0.25, a) + shot("f1x", c[0], c[1] + 0.25, b) + shot("f2x", c[1], c[2] + 0.25, d) + shot("f3x", c[2], c[3] + 0.25, e) + shot("f4x", c[3], 1e6, f);
+});
+// ---------------------------------------------------------------- 5
+scene(5, DK, (s) => {
+  let ck = O(0, 0, 230, "#0A1024", `stroke="${CY}" stroke-width="10"`) + O(0, 0, 244, "none", `stroke="${CY}" stroke-width="18" opacity=".15"`); for (let i = 0; i < 12; i++) ck += `<rect x="-5" y="-205" width="10" height="${i % 3 ? 22 : 40}" fill="${i % 3 ? MU : WH}" transform="rotate(${i * 30})"/>`;
+  ck += `<rect id="hh" x="-9" y="-120" width="18" height="140" rx="9" fill="${WH}"/><rect id="mh" x="-6" y="-180" width="12" height="200" rx="6" fill="${AM}"/>` + O(0, 0, 16, AM);
+  on((t) => { const u = P(t, C.t3 + 1.4, 1.0, E.io), m = 60 * (1 - u); $("hh").setAttribute("transform", `rotate(${240 + m / 2})`); $("mh").setAttribute("transform", `rotate(${m * 6})`); $("bl").setAttribute("transform", `translate(${280 * (1 - u)} 0)`); $("shv").textContent = u > 0.5 ? "−1 hour" : "0"; });
+  const a = put("c5", 420, 560, ck, s + 0.2, "pop") + put("s5a", 1270, 330, nb(-520, -90, 1040, 180, VI) + tx(-460, 20, "Clock and time zone", 62, WH) + `<g transform="translate(440 0)">${ok(44)}</g>`, C.t1 + 0.2, "right") + put("s5b", 1270, 560, nb(-520, -90, 1040, 180, AM) + tx(-460, 20, "Guide time shift", 62, WH) + tx(460, 20, "0", 62, AM, { a: "end", id: "shv" }), C.t2 + 0.2, "right");
+  const tl = put("s5c", 1270, 830, R(-520, -110, 1040, 220, "#0F1631", 20) + ["7:00", "8:00", "9:00"].map((t, i) => tx(-490 + i * 280, -62, t, 38, MU) + R(-500 + i * 280, -40, 3, 130, LN)).join("") + `<g id="bl">${R(-220, -34, 330, 110, MG, 14) + tx(-196, 36, "Football Live", 44, "#fff")}</g>`, C.t2 + 1.0, "rise");
+  return sky(5) + hd(5) + a + tl;
+});
+// ---------------------------------------------------------------- 6
+scene(6, DK, (s) => {
+  const b0 = C.pr - 0.15, c0 = C.v1 - 0.15;
+  const li = (id, x, y, t, at, col) => put(id, x, y, ok(34).replaceAll(LM, col) + tx(66, 20, t, 58), at, "left");
+  const a = put("p1", 510, 600, nb(-400, -380, 800, 790, CY) + tm(0, -250, "Free", 110, CY, { w: 700 }), s + 0.2, "rise") + li("p1a", 210, 500, "1 playlist", C.p0 + 1.4, CY) + li("p1b", 210, 630, "The full TV guide", C.p0 + 2.4, CY) + put("p1c", 510, 850, chip(0, 0, "enough for many", LM, 50), C.p0 + 4.2, "pop") + put("p2", 1410, 600, nb(-400, -380, 800, 790, AM) + tm(0, -250, "Premium", 110, AM, { w: 700 }), s + 0.4, "rise") + li("p2a", 1110, 500, "Favorites", C.p1 + 0.5, AM) + li("p2b", 1110, 620, "Recording", C.p2, AM) + li("p2c", 1110, 740, "Catch-up", C.p3, AM) + li("p2d", 1110, 860, "More playlists", C.p4, AM);
+  const b = word("pd", 960, 260, "Listed in December 2026", 56, b0 + 0.1, mid({ f: MU, w: 400 })) + put("pa", 560, 480, nb(-340, -160, 680, 320, CY) + tm(0, 20, "$9.99", 150, WH, { w: 700 }) + tm(0, 110, "a year", 58, CY), C.pr1 - 0.1, "drop") + word("por", 960, 500, "or", 70, C.pr2, mid({ f: MU })) + put("pb", 1360, 480, nb(-340, -160, 680, 320, AM) + tm(0, 20, "$33.99", 150, WH, { w: 700 }) + tm(0, 110, "once", 58, AM), C.pr2, "drop") + [0, 1, 2, 3, 4].map((i) => put("pt" + i + "v", 560 + i * 200, 770, R(-80, -50, 160, 96, "#18224A", 10, `stroke="${VI}" stroke-width="5"`) + R(-30, 52, 60, 10, VI, 5), C.pr3 + 0.6 + i * 0.12, "pop", { snd: i % 2 === 0, out: C.pr4 - 0.1 })).join("") + word("ptt", 960, 910, "up to 5 devices", 60, C.pr3 + 1.0, { ...mid({ f: WH }), out: C.pr4 - 0.1 }) + put("pq", 960, 750, nb(-620, -80, 1240, 160, VI) + tm(0, 22, "Prices change: check the screen first", 60, WH), C.pr4, "rise") + put("pq2", 960, 940, tm(0, 0, "This pays for the app, not for channels", 60, AM), C.pr4 + 3.0, "rise");
+  let c = word("vv", 960, 260, "Our advice", 100, c0 + 0.1, mid({ f: CY })); for (let i = 0; i < 7; i++) c += put("dy" + i, 420 + i * 180, 460, R(-74, -74, 148, 148, "#18224A", 20, `stroke="${VI}" stroke-width="4"`) + tm(0, 20, ["M", "T", "W", "T", "F", "S", "S"][i], 60, WH), C.v1 + 0.3 + i * 0.1, "pop", { snd: i % 2 === 0 });
+  c += word("v7", 960, 630, "one free week", 60, C.v1 + 1.0, mid({ f: MU })) + put("v8", 520, 830, nb(-380, -110, 760, 220, AM) + tm(0, -14, "Missing favorites?", 54, WH) + tm(0, 66, "Upgrade", 70, AM, { w: 700 }), C.v2, "left") + put("v9", 1400, 830, nb(-380, -110, 760, 220, LM) + tm(0, -14, "Not missing them?", 54, WH) + tm(0, 66, "Keep your money", 70, LM, { w: 700 }), C.v3, "right");
+  return sky(6) + hd(6) + shot("j0", s, b0 + 0.25, a) + shot("j1", b0, c0 + 0.25, b) + shot("j2", c0, 1e6, c);
+});
+// ---------------------------------------------------------------- 7
+scene(7, DK, (s) => {
+  const c = [C.u1 - 0.15, C.u2 - 0.15, C.u3 - 0.15], nm = (n, t, at) => put("nm" + n, 960, 235, `<g transform="translate(-560 0)">${O(0, 0, 54, VI)}${tm(0, 22, String(n), 64, "#fff", { w: 700 })}</g>` + tx(-470, 24, t, 72, WH, { w: 700 }), at, "left");
+  const z = [0, 1, 2].map((i) => put("z7" + i, 420 + i * 540, 580, nb(-200, -200, 400, 400, [CY, MG, AM][i]) + tm(0, 70, String(i + 1), 220, [CY, MG, AM][i], { w: 700 }), s + 0.3 + i * 0.25, "pop")).join("");
+  let a = nm(1, "Hide groups you never watch", c[0] + 0.1); ["Sports", "Shopping", "Movies", "Music radio", "Kids", "Weather"].forEach((t, i) => { const bad = i % 2, id = "gr" + i; a += put(id, 960, 380 + i * 106, R(-480, -45, 960, 90, bad ? "#0F1631" : "#1D2A5C", 16) + tx(-440, 18, t, 50, bad ? MU : WH) + (bad ? tx(440, 16, "hide", 44, RE, { a: "end" }) : ""), c[0] + 0.3 + i * 0.07, "left", { snd: false }); if (bad) leave(id, C.u1 + 1.6 + i * 0.12, "left", 0.4); else move(id, C.u1 + 2.3, 0.6, { y: -53 * i }); });
+  const b = nm(2, "Start on your last channel", c[1] + 0.1) + put("lc", 960, 640, ntv(1080, 610, G("lcp", 0, 0, `<g transform="translate(-540 -305)">${tile("sport", 0, 0, 1085)}</g>` + R(-500, 170, 520, 100, "#070B18E0", 16) + tx(-470, 236, "102  Football Live", 52, WH))), c[1] + 0.2, "rise") + put("lr", 1700, 720, remote(), C.u2 + 0.4, "right", { r: 10 }); enter("lcp", C.u2 + 1.8, "fade", 0.25); ev(C.u2 + 1.8, "ding");
+  let d = nm(3, "Auto frame rate: on", c[2] + 0.1); ["OFF", "ON"].forEach((t, r) => { const y = 480 + r * 300, col = r ? LM : RE; d += put("fr" + r, 0, 0, nb(180, y - 110, 1560, 220, col) + tx(230, y + 20, t, 60, col, { w: 700 }) + L("", `M430 ${y + 60}H1690`, LN, 6) + O(0, y, 44, col, `id="ba${r}"`), C.u3 + (r ? 1.4 : 0.4), "rise"); on((q) => { const u = (q * 0.32) % 1, v = r ? u : Math.floor(u * 9 + 0.35 * Math.sin(q * 9)) / 9; $("ba" + r).setAttribute("cx", 480 + clamp(v) * 1160); }); });
+  d += word("fw", 960, 980, "Smoother motion", 64, C.u3 + 3.6, mid({ f: LM }));
+  return sky(7) + hd(7) + shot("k0", s, c[0] + 0.25, z) + shot("k1x", c[0], c[1] + 0.25, a) + shot("k2x", c[1], c[2] + 0.25, b) + shot("k3x", c[2], 1e6, d);
+});
+// ---------------------------------------------------------------- 8
+scene(8, DK, (s) => {
+  const b0 = C.trial - 0.15, c0 = C.sub - 0.12;
+  const a = put("l8", 960, 390, LOGO(160, 60), s + 0.1, "pop") + word("l8n", 960, 720, "CENLIX", 170, C.cen + 0.4, mid({ f: WH, ls: 10 })) + word("l8t", 960, 830, "We sell IPTV subscriptions", 62, C.cen + 1.6, mid({ w: 400, f: MU }));
+  const b = put("t8", 540, 540, ntv(820, 520, tm(0, -40, "24 hours", 150, CY, { w: 700 }) + tm(0, 100, "free", 150, LM, { w: 700 })), b0 + 0.2, "left") + word("t8b", 1040, 440, "Test it in TiviMate", 82, C.trial + 1.0, { w: 700, f: WH }) + word("t8c", 1040, 550, "No payment needed", 66, C.trial + 3.8, { w: 400, f: AM }) + put("t8d", 1420, 740, nb(-400, -100, 800, 200, LM, "#0F2A2A", 60) + `<g transform="translate(-300 0)">${chat(62)}</g>` + tx(-210, 0, "Message us on WhatsApp", 48, WH) + tx(-210, 54, "Link in the description", 38, MU, { w: 400 }), C.wa, "rise"); ev(C.wa, "ding");
+  const c = put("s8", 430, 420, O(0, 0, 166, "none", `stroke="${VI}" stroke-width="10"`) + LOGO(150, 150), c0 + 0.1) + put("s8b", 430, 690, R(-190, -54, 380, 108, RE, 54) + tm(0, 20, "Subscribe", 58, "#fff"), c0 + 0.3) + put("x8", 1270, 490, nb(-446, -256, 892, 512, CY, "#F3E7CF", 20) + `<g transform="translate(-190 20)">${R(-120, -150, 240, 300, "#fff", 20, 'stroke="#17404A" stroke-width="14"')}${R(-106, 60, 212, 76, "#2FA8D8", 8)}</g>` + `<g>${T(150, -30, "Stop", 110, { a: "middle", w: 700, f: "#17404A" })}${T(150, 80, "buffering", 90, { a: "middle", w: 700, f: "#C2512F" })}</g>`, C.bye, "rise") + word("x8t", 1270, 180, "Up next", 66, C.bye + 0.2, mid({ f: WH })) + word("x8u", 960, 950, "cenlixiptv.com", 70, C.bye + 1.4, mid({ f: CY })); pulse("s8b", c0 + 1.2, 0.12);
+  return sky(8) + shot("v8a", s, b0 + 0.25, a) + shot("v8b", b0, c0 + 0.25, b) + shot("v8c", c0, 1e6, c);
+});
+
+// ---------------------------------------------------------------- between chapters: shrink to a small picture above the guide, pick the next programme, open it
+const BW = 660, BX = 330, RY = 700, PS = 0.36, PX = 90, PY = 70;
+const fake = (y, off) => [...Array(12).keys()].map((i) => R(BX - 500 + off + i * 470, y, 450, 104, "#111936", 14) + tx(BX - 470 + off + i * 470, y + 64, SHOWS[(i * 4 + off) % 15 | 0] ?? "Drama", 38, "#53609A")).join("");
+mount({
+  font: '600 40px "Segoe UI Variable Display"', sound: "flap",
+  under: `<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B18"/><stop offset="1" stop-color="#161B45"/></linearGradient><clipPath id="full"><rect width="1920" height="1080"/></clipPath></defs>`
+    + `<g id="epg">` + R(0, 0, W, H, "#070B18") + tx(860, 170, "", 44, CY, { id: "in1" }) + tx(860, 270, "", 86, WH, { id: "in2", w: 700 }) + `<g id="grid">` + ["7:00", "7:30", "8:00", "8:30", "9:00", "9:30", "10:00", "10:30", "11:00", "11:30"].map((h, i) => tx(BX + i * BW, 545, h, 40, MU)).join("") + fake(572, 0) + CH.map((c, i) => R(BX + i * BW, RY, BW - 16, 128, "#1D2A5C", 16) + clipTo(R(BX + i * BW, RY, BW - 26, 128, "#000"), tx(BX + 30 + i * BW, RY + 82, i ? c.title : "TiviMate", 50, WH))).join("") + fake(852, 120) + fake(974, 260) + `</g>` + R(0, 480, BX - 24, 620, "#070B18") + ["100", "101", "102", "103"].map((n, i) => R(90, [572, RY, 852, 974][i], 200, i === 1 ? 128 : 104, i === 1 ? VI : "#18224A", 14) + tm(190, [572, RY, 852, 974][i] + (i === 1 ? 82 : 68), n, 48, WH)).join("") + `<rect id="sel" y="${RY - 6}" height="140" width="${BW - 4}" rx="20" fill="none" stroke="${AM}" stroke-width="10"/></g>`,
+  over: `<rect id="pip" fill="none" stroke="${CY}" stroke-width="6"/>`,
+  gap(t, k, u, set) {
+    $("epg").style.display = u > 0 ? "" : "none"; $("pip").style.display = "none";
+    for (const s of scenes) u > 0 ? $("sc" + s.k).setAttribute("clip-path", "url(#full)") : $("sc" + s.k).removeAttribute("clip-path");
+    if (!(u > 0)) return;
+    const f = u < 0.5 ? P(u, 0, 0.26, E.io) : 1 - P(u, 0.72, 0.28, E.io), next = u >= 0.5, z = lerp(1, PS, f), x = PX * f, y = PY * f;
+    set(next ? k + 1 : k, `translate(${x} ${y}) scale(${z})`); set(next ? k : k + 1, null);
+    const p = $("pip"); p.style.display = f > 0.02 ? "" : "none"; p.setAttribute("x", x); p.setAttribute("y", y); p.setAttribute("width", 1920 * z); p.setAttribute("height", 1080 * z);
+    const hop = P(u, 0.36, 0.14, E.io), sc = k + P(u, 0.5, 0.2, E.io); $("grid").setAttribute("transform", `translate(${-sc * BW} 0)`); $("sel").setAttribute("x", BX - 6 + (k + hop - sc) * BW);
+    $("in1").textContent = hop > 0.5 ? "Up next" : "You watched"; $("in2").textContent = hop > 0.5 ? CH[k + 1].title : k ? CH[k].title : "TiviMate";
+  },
+});

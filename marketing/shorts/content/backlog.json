@@ -1,0 +1,631 @@
+{
+  "_readme": "Shorts kept for a later batch.",
+  "shorts": [
+    {
+      "id": "01-youtube-tv-price",
+      "approved": false,
+      "angle": "trend",
+      "why": "News Dec 3, 2026; 'youtube tv price increase 2026' in Google autocomplete. Source: MacRumors, Dec 3, 2026.",
+      "title": "YouTube TV just went up to $89.99 a month #shorts",
+      "summary": "On December 3, 2026, YouTube TV raised its base plan from $82.99 to $89.99 a month (MacRumors). That's $7 more a month, or $84 more a year. Before you pay more for TV, list what you actually watch and test the alternatives with free trials.",
+      "link": "/blog/iptv-vs-cable",
+      "tags": [
+        "youtube tv price",
+        "youtube tv price increase",
+        "cord cutting",
+        "streaming prices"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "card",
+          "lines": [
+            "YOUTUBE TV",
+            "*JUST WENT UP"
+          ],
+          "sub": [
+            "DECEMBER 3, 2026"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "bars",
+          "tag": "BASE PLAN, PER MONTH",
+          "title": [
+            "THE NEW PRICE"
+          ],
+          "max": 100,
+          "rows": [
+            {
+              "label": "BEFORE",
+              "value": 82.99,
+              "fmt": "${:.2f}"
+            },
+            {
+              "label": "NOW",
+              "value": 89.99,
+              "fmt": "${:.2f}"
+            }
+          ],
+          "source": "SOURCE: MACRUMORS, DEC 3, 2026"
+        },
+        {
+          "type": "stat",
+          "big": "+$84 A YEAR",
+          "lines": [
+            "$7 MORE EVERY MONTH",
+            "BEFORE TAXES AND ADD-ONS"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "BEFORE YOU",
+            "*PAY MORE"
+          ],
+          "items": [
+            "LIST THE CHANNELS YOU ACTUALLY WATCH",
+            "TEST ALTERNATIVES WITH A FREE TRIAL"
+          ]
+        },
+        {
+          "type": "offer",
+          "lines": [
+            "COMPARE IT",
+            "*FOR FREE"
+          ]
+        }
+      ],
+      "post_by": "2027-01-31",
+      "removed": "2026-12-19: removed from the queue by the owner"
+    },
+    {
+      "id": "05-stream-cut-out",
+      "approved": false,
+      "title": "IPTV stream cut out when someone else started watching? #shorts",
+      "summary": "If more screens play than your plan allows, the oldest stream stops. Close players nobody is watching, or add a connection.",
+      "link": "/blog/simultaneous-connections-explained",
+      "tags": [
+        "iptv connections",
+        "iptv stream stops",
+        "iptv troubleshooting",
+        "simultaneous streams"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "clock",
+          "lines": [
+            "STREAM CUT OUT",
+            "*WHEN SOMEONE",
+            "*ELSE STARTED?"
+          ],
+          "size": 140,
+          "bars": 2
+        },
+        {
+          "type": "flow",
+          "title": [
+            "ON A 2-SCREEN PLAN"
+          ],
+          "nodes": [
+            "7:00 PM  LIVING ROOM TV",
+            "7:30 PM  BEDROOM TV",
+            "8:15 PM  A PHONE STARTS"
+          ],
+          "note": "WITH CENLIX, THE OLDEST STREAM STOPS: THE LIVING ROOM TV"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "*THE FIX"
+          ],
+          "items": [
+            "CLOSE PLAYERS NOBODY IS WATCHING",
+            "OR ADD A CONNECTION AND PAY THE DIFFERENCE"
+          ]
+        },
+        {
+          "type": "offer",
+          "lines": [
+            "ENOUGH SCREENS",
+            "*FOR EVERYONE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07-fire-tv-3-steps",
+      "approved": false,
+      "title": "IPTV on Fire TV Stick in 3 steps #shorts",
+      "summary": "Install a player app from the Amazon Appstore or with Downloader, add your Xtream Codes login, and let the program guide load. Most people finish in about 15 minutes.",
+      "link": "/blog/iptv-on-fire-tv-compatible-playback-apps",
+      "tags": [
+        "firestick iptv",
+        "fire tv",
+        "iptv setup",
+        "tivimate"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "tv",
+          "lines": [
+            "IPTV ON",
+            "*FIRE TV STICK",
+            "IN 3 STEPS"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "steps",
+          "title": [
+            "THE SETUP"
+          ],
+          "items": [
+            "INSTALL A PLAYER APP (APPSTORE OR DOWNLOADER)",
+            "ADD YOUR XTREAM CODES LOGIN",
+            "LET THE PROGRAM GUIDE LOAD"
+          ]
+        },
+        {
+          "type": "stat",
+          "big": "ABOUT 15 MIN",
+          "lines": [
+            "FOR MOST PEOPLE, START TO FINISH"
+          ]
+        },
+        {
+          "type": "offer",
+          "lines": [
+            "SET IT UP",
+            "*FOR FREE"
+          ],
+          "note2": "STEP-BY-STEP FIRE TV GUIDE ON THE SITE"
+        }
+      ]
+    },
+    {
+      "id": "08-vega-os-fire-tv",
+      "approved": false,
+      "title": "Bought a new Fire TV Stick? Check this before IPTV #shorts",
+      "summary": "Some newer Fire TV models run Vega OS instead of Android-based Fire OS, starting with the Fire TV Stick 4K Select. They only install Amazon Appstore apps, so the Downloader method doesn't work. Check in Settings > My Fire TV > About.",
+      "link": "/blog/iptv-on-fire-tv-compatible-playback-apps",
+      "tags": [
+        "fire tv stick",
+        "vega os",
+        "firestick iptv",
+        "downloader"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "warning",
+          "lines": [
+            "BOUGHT A NEW",
+            "*FIRE TV STICK?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "stat",
+          "tag": "CHECK THIS FIRST",
+          "big": "VEGA OS",
+          "lines": [
+            "SOME NEW MODELS DON'T RUN FIRE OS",
+            "APPSTORE APPS ONLY: NO DOWNLOADER",
+            "FIRST MODEL: FIRE TV STICK 4K SELECT"
+          ]
+        },
+        {
+          "type": "steps",
+          "title": [
+            "HOW TO CHECK"
+          ],
+          "items": [
+            "SETTINGS > MY FIRE TV > ABOUT",
+            "VEGA OS? PICK A PLAYER LISTED IN THE APPSTORE"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "11-guide-wrong-times",
+      "approved": false,
+      "title": "IPTV guide an hour out? Here's the fix #shorts",
+      "summary": "Your player builds the guide from data supplied with your login, so clock settings matter. Check the device's time zone first, then the player's EPG time shift.",
+      "link": "/blog/what-is-an-electronic-program-guide-epg",
+      "tags": [
+        "iptv epg",
+        "epg time shift",
+        "tv guide wrong time",
+        "iptv tips"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "clock",
+          "lines": [
+            "GUIDE",
+            "*AN HOUR OUT?"
+          ],
+          "size": 160,
+          "bars": 2
+        },
+        {
+          "type": "stat",
+          "tag": "WHY IT HAPPENS",
+          "big": "GUIDE DATA",
+          "lines": [
+            "YOUR PLAYER BUILDS THE GUIDE",
+            "FROM DATA SENT WITH YOUR LOGIN",
+            "SO YOUR CLOCK SETTINGS MATTER"
+          ]
+        },
+        {
+          "type": "steps",
+          "title": [
+            "FIX IT IN 2 STEPS"
+          ],
+          "items": [
+            "CHECK THE DEVICE'S TIME ZONE FIRST",
+            "THEN THE PLAYER'S EPG TIME SHIFT, E.G. -1 HOUR"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "13-router-placement",
+      "approved": false,
+      "title": "Where you put your router matters for streaming #shorts",
+      "summary": "Walls, floors and metal weaken Wi-Fi. Keep the router in an open, central spot, raised off the floor and out of cabinets, and away from the TV, fish tanks, mirrors and microwaves.",
+      "link": "/blog/improving-home-internet-connection-for-streaming",
+      "tags": [
+        "router placement",
+        "wifi tips",
+        "streaming wifi",
+        "buffering"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "router",
+          "lines": [
+            "WHERE'S",
+            "*YOUR ROUTER?"
+          ],
+          "size": 160,
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "*DO"
+          ],
+          "style": "check",
+          "items": [
+            "AN OPEN, CENTRAL SPOT",
+            "RAISED OFF THE FLOOR",
+            "OUT OF CABINETS"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "*AVOID"
+          ],
+          "style": "cross",
+          "items": [
+            "BEHIND THE TV",
+            "NEXT TO A FISH TANK OR MIRROR",
+            "BESIDE A MICROWAVE"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "16-ping-myth",
+      "approved": false,
+      "title": "Does ping matter for IPTV? #shorts",
+      "summary": "Watching IPTV is almost all download. Upload speed and ping matter much less than for gaming, because players keep a few seconds of video in a buffer. If streams stutter, check Wi-Fi signal and other devices first.",
+      "link": "/blog/iptv-internet-speed-requirements",
+      "tags": [
+        "iptv ping",
+        "upload speed",
+        "iptv speed",
+        "iptv myths"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "question",
+          "lines": [
+            "IS YOUR PING",
+            "*TOO HIGH",
+            "FOR IPTV?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "mythfact",
+          "myth": "IPTV NEEDS LOW PING LIKE GAMING",
+          "fact": "IPTV IS ALMOST ALL DOWNLOAD",
+          "note": "PLAYERS KEEP A FEW SECONDS OF VIDEO IN RESERVE"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "STILL STUTTERING?"
+          ],
+          "items": [
+            "CHECK THE WI-FI SIGNAL AT THE TV",
+            "CHECK WHAT ELSE IS USING THE NETWORK"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "19-streaming-stick-upgrade",
+      "approved": false,
+      "title": "Smart TV IPTV app slow? The simple upgrade #shorts",
+      "summary": "TV player apps are often more limited than players on Fire TV or Android TV. A streaming stick in a spare HDMI port gives you more player choices, an Ethernet adapter option and is easy to move between TVs.",
+      "link": "/blog/iptv-on-samsung-lg-smart-tv",
+      "tags": [
+        "smart tv slow",
+        "streaming stick",
+        "iptv tips",
+        "fire tv"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "tv",
+          "lines": [
+            "SMART TV APP",
+            "*SLOW?"
+          ],
+          "size": 160,
+          "bars": 2
+        },
+        {
+          "type": "stat",
+          "tag": "THE SIMPLE UPGRADE",
+          "big": "A STREAMING STICK",
+          "lines": [
+            "IN A SPARE HDMI PORT"
+          ]
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "*WHY IT HELPS"
+          ],
+          "items": [
+            "MORE PLAYER APPS TO CHOOSE FROM",
+            "AN ETHERNET ADAPTER OPTION",
+            "EASY TO MOVE BETWEEN TVS"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "21-player-has-no-channels",
+      "approved": false,
+      "title": "Do IPTV player apps include channels? #shorts",
+      "summary": "No. A player app contains no channels of its own: it's empty until you add a login from your provider. Paid player upgrades unlock features only.",
+      "link": "/blog/best-iptv-player-apps",
+      "tags": [
+        "iptv player",
+        "iptv explained",
+        "tivimate",
+        "iptv myths"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "question",
+          "lines": [
+            "DOES THE APP",
+            "*INCLUDE",
+            "*CHANNELS?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "mythfact",
+          "myth": "A PLAYER APP COMES WITH CHANNELS",
+          "fact": "IT'S EMPTY UNTIL YOU ADD A LOGIN",
+          "note": "PAID UPGRADES UNLOCK FEATURES ONLY"
+        },
+        {
+          "type": "flow",
+          "title": [
+            "HOW IT WORKS"
+          ],
+          "nodes": [
+            "IPTV PROVIDER",
+            "YOUR LOGIN",
+            "PLAYER APP",
+            "YOUR SCREEN"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "23-keep-login-private",
+      "approved": false,
+      "title": "Your IPTV link contains your password #shorts",
+      "summary": "An M3U playlist URL contains your username and password, so anyone with it can use your subscription. Don't post screenshots or share it outside your household. Streams stopping with nobody else watching can mean someone else has it.",
+      "link": "/blog/m3u-vs-xtream-codes",
+      "tags": [
+        "iptv security",
+        "m3u",
+        "iptv login",
+        "account safety"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "lock",
+          "lines": [
+            "YOUR M3U LINK",
+            "*HAS YOUR",
+            "*PASSWORD IN IT"
+          ],
+          "size": 140,
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "SO DON'T"
+          ],
+          "style": "cross",
+          "items": [
+            "POST SCREENSHOTS OF IT",
+            "SHARE IT OUTSIDE YOUR HOUSEHOLD"
+          ]
+        },
+        {
+          "type": "stat",
+          "tag": "WARNING SIGN",
+          "big": "SHARED LOGIN?",
+          "lines": [
+            "STREAMS STOPPING WITH NOBODY",
+            "ELSE WATCHING CAN MEAN",
+            "SOMEONE ELSE HAS IT"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    },
+    {
+      "id": "24-cable-vs-iptv-equipment",
+      "approved": false,
+      "title": "Cable box per TV vs IPTV: the equipment difference #shorts",
+      "summary": "Cable usually needs a box for each TV, often rented, but isn't affected by your home internet. IPTV uses apps on devices you own and you pay for how many screens play at once, but it depends on your internet.",
+      "link": "/blog/iptv-vs-cable",
+      "tags": [
+        "iptv vs cable",
+        "cord cutting",
+        "cable box",
+        "iptv explained"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "tv",
+          "lines": [
+            "A CABLE BOX",
+            "*FOR EVERY TV?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "compare",
+          "title": [
+            "CABLE VS IPTV"
+          ],
+          "left": {
+            "name": "CABLE",
+            "items": [
+              "A BOX FOR EACH TV, OFTEN RENTED",
+              "NOT AFFECTED BY HOME INTERNET"
+            ]
+          },
+          "right": {
+            "name": "IPTV",
+            "items": [
+              "APPS ON DEVICES YOU OWN",
+              "DEPENDS ON YOUR INTERNET"
+            ]
+          },
+          "verdict": "PICK WHAT FITS YOUR HOME"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "COMPARE YOUR",
+            "*REAL CABLE BILL"
+          ],
+          "style": "dot",
+          "items": [
+            "PACKAGE AND PROGRAMMING FEES",
+            "BOX RENTAL FOR EVERY TV",
+            "TV-RELATED TAXES"
+          ]
+        },
+        {
+          "type": "offer",
+          "lines": [
+            "TRY IT BEFORE",
+            "*YOU CANCEL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "29-more-channels-myth",
+      "approved": false,
+      "title": "More IPTV channels = better service? #shorts",
+      "summary": "Channel counts measure size, not quality. A list that plays reliably in the evening is worth more than a huge one full of duplicates and dead links. Test the channels you actually watch, at peak time.",
+      "link": "/blog/how-to-choose-an-iptv-subscription-us",
+      "tags": [
+        "best iptv",
+        "iptv channels",
+        "iptv myths",
+        "buying iptv"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "lines": [
+            "MORE CHANNELS",
+            "*= BETTER?"
+          ],
+          "size": 160,
+          "bars": 2
+        },
+        {
+          "type": "mythfact",
+          "myth": "MORE CHANNELS MEANS A BETTER SERVICE",
+          "fact": "RELIABLE AT PEAK TIME BEATS HUGE AND FULL OF DEAD LINKS",
+          "note": "COUNTS MEASURE SIZE, NOT QUALITY"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "TEST WHAT MATTERS"
+          ],
+          "items": [
+            "THE CHANNELS YOU ACTUALLY WATCH",
+            "IN THE EVENING AND DURING WEEKEND SPORT"
+          ]
+        },
+        {
+          "type": "offer"
+        }
+      ]
+    }
+  ]
+}

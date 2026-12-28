@@ -1,0 +1,10 @@
+{
+  "_readme": "Settings for shorts.py. privacy: public, unlisted or private. category 26 = Howto & Style. post_time is used by install_schedule.ps1 (24-hour, this PC's time zone).",
+  "privacy": "public",
+  "category": "26",
+  "post_time": "17:00",
+  "site": "https://cenlixiptv.com",
+  "hashtags": ["#iptv", "#cordcutting", "#streaming", "#firetv"],
+  "loudness_lufs": -14.2,
+  "keep_rendered_days": 14
+}

@@ -1,0 +1,97 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "chapters": [
+  {
+   "id": "hook",
+   "title": "Intro",
+   "lines": [
+    "IPTV Smarters Pro asks you one question before you can watch anything. {q1}Xtream Codes, {q2}or M3U?",
+    "{pick}Pick the wrong one, and you can end up with {l1}no TV guide, {l2}messy movies, {l3}or a login that fails.",
+    "So let's settle it, {rr}round by round. Then you'll get {set}the setup, {err}and the fixes for the most common errors."
+   ]
+  },
+  {
+   "id": "what",
+   "title": "What the app is",
+   "lines": [
+    "IPTV Smarters Pro is a player. {empty}It comes with no channels. {prov}You add a login from a provider, and it plays what that login gives you.",
+    "{free}The app itself is a free download. {stopp}So if someone wants money just for the app, stop, and check who they are."
+   ]
+  },
+  {
+   "id": "real",
+   "title": "Get the real app",
+   "lines": [
+    "Now, get the real one. {play}The Android version isn't in the Google Play store. Apps there with similar names come from other publishers.",
+    "{ios}On iPhone and iPad, the maker's app is called Smarters Player Lite. {whm}Check the developer name: WHMCS Smarters.",
+    "{stv}On a Samsung or LG TV, look in the TV's own app store.",
+    "{fire}On a Fire TV stick, you install it from the maker's website, with the free Downloader app. {vega}The newest sticks, with Vega OS, can't do that.",
+    "{mod}And skip any version that says modded, or premium unlocked. {mod2}You'd be typing your login into a stranger's app."
+   ]
+  },
+  {
+   "id": "r1",
+   "title": "Round 1: Typing it in",
+   "lines": [
+    "Round one: typing it in. {x1}Xtream Codes is three short things: a server address, a username, and a password.",
+    "{m1}M3U is one very long link. {w1}With a TV remote, that's an easy point for Xtream."
+   ]
+  },
+  {
+   "id": "r2",
+   "title": "Round 2: The TV guide",
+   "lines": [
+    "Round two: the TV guide. {x2}With Xtream Codes, the guide usually loads by itself.",
+    "{m2}With M3U, you may have to add a second link, just for the guide. {w2}Xtream again."
+   ]
+  },
+  {
+   "id": "r3",
+   "title": "Round 3: Movies and series",
+   "lines": [
+    "Round three: movies and series. {x3}Xtream gives the app sorted lists: live TV, movies, and series with seasons.",
+    "{m3}M3U is one single list, so the app has to work out what goes where. {w3}Three rounds to Xtream."
+   ]
+  },
+  {
+   "id": "r4",
+   "title": "Round 4: Works everywhere",
+   "lines": [
+    "So why does M3U still exist? {m4}Because almost every player can open it. If an app has no Xtream option, M3U still works. {w4}That round goes to M3U.",
+    "{verdict}The verdict: in IPTV Smarters, use Xtream Codes, and keep M3U as your backup.",
+    "{trick}And if you only have an M3U link, look inside it. The server, the username and the password are often right there.",
+    "{warn}That also means you should never share that link. It is your login."
+   ]
+  },
+  {
+   "id": "setup",
+   "title": "The setup",
+   "lines": [
+    "The setup takes a couple of minutes. {s1}Open the app, and accept the terms. {s2}Choose Login with Xtream Codes API.",
+    "{s3}Type any name you like. {s4}Then your username, {s4b}your password, {s4c}and the server address, with the http and the number at the end.",
+    "{s5}Press Add User, and wait while everything loads. {s6}Then open Live TV, and pick a category.",
+    "{s7}Your screen may look a little different, but the details you need are the same."
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Fix the errors",
+   "lines": [
+    "Login refused? Check four things. {e1}A capital letter. {e2}A space at the end. {e3}The number after the server address. {e4}And whether your plan has ended.",
+    "{e5}Guide empty? Wait a few minutes, then refresh it in the app's settings.",
+    "{e6}Black screen, but you hear sound? Switch the video decoder in the player settings.",
+    "{e7}Stops when someone else watches? You may be over your number of screens."
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Try it yourself",
+   "lines": [
+    "{cen}This video was made by Cenlix. We sell IPTV subscriptions, and our logins come with both types.",
+    "{trial}You can test one in IPTV Smarters, free for twenty-four hours, with no payment. {wa}Just message us on WhatsApp. The link is in the description.",
+    "{sub}If this helped, subscribe. {bye}Next up: TiviMate."
+   ]
+  }
+ ]
+}

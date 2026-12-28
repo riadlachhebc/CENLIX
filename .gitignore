@@ -32,3 +32,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# daily Shorts pipeline: Google login keys, Python env, rendered videos and logs stay local
+/marketing/shorts/secrets/
+/marketing/shorts/.venv/
+/marketing/shorts/output/
+/marketing/shorts/logs/
+/marketing/shorts/stats/
+
+# long videos: voice model (354 MB) and rendered files stay local; only the YouTube text, captions and thumbnails are kept
+/marketing/long/voice/
+/marketing/long/output/*/*
+!/marketing/long/output/*/youtube.txt
+!/marketing/long/output/*/captions.srt
+!/marketing/long/output/*/thumbnail.jpg
+
+# Python cache and loose test videos
+__pycache__/
+/marketing/*.mp4

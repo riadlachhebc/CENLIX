@@ -1,0 +1,303 @@
+1
+00:00:00,350 --> 00:00:01,491
+The picture freezes.
+
+2
+00:00:01,751 --> 00:00:02,726
+The wheel spins.
+
+3
+00:00:02,986 --> 00:00:05,445
+And it always seems to happen right before the goal.
+
+4
+00:00:05,945 --> 00:00:09,460
+It's easy to blame the provider, or to pay for faster internet.
+
+5
+00:00:09,720 --> 00:00:13,324
+But the real problem is often between your router and your TV.
+
+6
+00:00:13,824 --> 00:00:15,875
+In this video, you'll find out where the
+
+7
+00:00:15,875 --> 00:00:18,079
+problem is, and fix it in the right order.
+
+8
+00:00:20,379 --> 00:00:21,782
+Think of video as water.
+
+9
+00:00:22,042 --> 00:00:24,783
+It flows from a server, through the pipes, to your TV.
+
+10
+00:00:25,283 --> 00:00:27,784
+Your app keeps a small tank of it, called the buffer.
+
+11
+00:00:28,044 --> 00:00:31,956
+As long as the tank fills faster than it empties, the picture is smooth.
+
+12
+00:00:32,456 --> 00:00:36,606
+If the flow drops for too long, the tank runs dry, and the picture stops.
+
+13
+00:00:37,106 --> 00:00:40,937
+So every fix does one of two things: more flow, or less demand.
+
+14
+00:00:43,237 --> 00:00:45,300
+Before you change anything, do this test.
+
+15
+00:00:45,560 --> 00:00:46,897
+Switch to another channel.
+
+16
+00:00:47,157 --> 00:00:50,422
+If only one channel freezes, the problem is that channel.
+
+17
+00:00:50,682 --> 00:00:53,562
+Nothing in your house will fix it, so tell your provider.
+
+18
+00:00:54,062 --> 00:00:57,557
+Then try another device, like your phone, on the same Wi-Fi.
+
+19
+00:00:57,817 --> 00:01:02,064
+If only the TV struggles, the problem is the TV, or its connection.
+
+20
+00:01:02,564 --> 00:01:05,744
+If everything struggles, look at your router, or your internet.
+
+21
+00:01:08,044 --> 00:01:09,449
+Start with the free fixes.
+
+22
+00:01:09,709 --> 00:01:12,580
+Restart your router, and wait until it's back online.
+
+23
+00:01:12,840 --> 00:01:15,056
+Restart your TV or your streaming stick.
+
+24
+00:01:15,316 --> 00:01:18,069
+Close the player app completely, and open it again.
+
+25
+00:01:18,569 --> 00:01:19,813
+Pause big downloads.
+
+26
+00:01:20,073 --> 00:01:22,711
+One game update can use most of your connection.
+
+27
+00:01:23,211 --> 00:01:24,693
+And check who else is watching.
+
+28
+00:01:24,953 --> 00:01:28,808
+If you go over your plan's number of screens, a stream can stop, and it
+
+29
+00:01:28,808 --> 00:01:30,219
+looks just like buffering.
+
+30
+00:01:32,519 --> 00:01:33,296
+Now, measure.
+
+31
+00:01:33,556 --> 00:01:37,821
+Run a speed test on the TV itself, not on a phone next to the router.
+
+32
+00:01:38,321 --> 00:01:40,733
+On Fire TV, open Settings, then Network,
+
+33
+00:01:40,733 --> 00:01:43,326
+highlight your connection, and press Play.
+
+34
+00:01:43,826 --> 00:01:46,469
+You want five to eight megabits per second
+
+35
+00:01:46,469 --> 00:01:48,861
+for HD, and about twenty-five for 4K.
+
+36
+00:01:49,121 --> 00:01:50,323
+That's for each screen.
+
+37
+00:01:50,823 --> 00:01:53,282
+Then test again in the evening, when it freezes.
+
+38
+00:01:53,542 --> 00:01:57,609
+If it's fast at noon and slow at nine, the network is busy, not broken.
+
+39
+00:01:59,909 --> 00:02:03,810
+If it's fast at the router and slow at the TV, the leak is your Wi-Fi.
+
+40
+00:02:04,310 --> 00:02:06,162
+The best fix is a network cable.
+
+41
+00:02:06,422 --> 00:02:07,219
+No cable?
+
+42
+00:02:07,479 --> 00:02:09,352
+Use the 5 gigahertz network.
+
+43
+00:02:09,612 --> 00:02:11,736
+It's faster, but it doesn't reach as far.
+
+44
+00:02:12,236 --> 00:02:16,248
+Move the router into the open, away from thick walls and the microwave.
+
+45
+00:02:16,748 --> 00:02:20,945
+And if the TV is far from the router, a mesh system can help more than a
+
+46
+00:02:20,945 --> 00:02:22,170
+faster internet plan.
+
+47
+00:02:24,470 --> 00:02:26,429
+Speed looks good, but it still freezes?
+
+48
+00:02:26,689 --> 00:02:27,515
+Look at the app.
+
+49
+00:02:27,775 --> 00:02:29,718
+Clear the player's cache, and update it.
+
+50
+00:02:30,218 --> 00:02:32,720
+If there's a buffer size setting, try a bigger one.
+
+51
+00:02:32,980 --> 00:02:35,976
+Channels start a little slower, but short dips don't show.
+
+52
+00:02:36,476 --> 00:02:39,474
+Try the other video decoder: hardware, or software.
+
+53
+00:02:39,734 --> 00:02:41,072
+Or try a different player.
+
+54
+00:02:41,332 --> 00:02:43,431
+If that one works, you've found the problem.
+
+55
+00:02:43,931 --> 00:02:47,368
+And if a channel comes in HD and 4K, choose HD.
+
+56
+00:02:47,628 --> 00:02:48,813
+It needs far less.
+
+57
+00:02:51,113 --> 00:02:53,245
+Sometimes, it really is the provider.
+
+58
+00:02:53,505 --> 00:02:54,427
+Here's the sign.
+
+59
+00:02:54,687 --> 00:02:57,252
+Your speed is good, other apps stream fine,
+
+60
+00:02:57,252 --> 00:02:59,877
+and many channels freeze at the same hours.
+
+61
+00:03:00,377 --> 00:03:04,098
+Send them the channel name, the time, your device, and your speed test.
+
+62
+00:03:04,358 --> 00:03:06,275
+If the only answer you ever get is,
+
+63
+00:03:06,275 --> 00:03:08,905
+restart your router, treat that as your answer.
+
+64
+00:03:09,405 --> 00:03:10,576
+What about a VPN?
+
+65
+00:03:10,836 --> 00:03:13,657
+It can help if your internet company slows video down.
+
+66
+00:03:13,917 --> 00:03:17,264
+But it can also slow you down, so test with it on, and with it off.
+
+67
+00:03:19,564 --> 00:03:21,390
+This video was made by Cenlix.
+
+68
+00:03:21,650 --> 00:03:23,714
+We sell IPTV subscriptions.
+
+69
+00:03:24,214 --> 00:03:27,720
+The best way to know if a service buffers in your home is to test it
+
+70
+00:03:27,720 --> 00:03:28,854
+there, in the evening.
+
+71
+00:03:29,114 --> 00:03:32,357
+You can try us free for twenty-four hours, with no payment.
+
+72
+00:03:32,617 --> 00:03:34,151
+Just message us on WhatsApp.
+
+73
+00:03:34,411 --> 00:03:35,947
+The link is in the description.
+
+74
+00:03:36,447 --> 00:03:37,837
+Subscribe if this helped.
+
+75
+00:03:38,097 --> 00:03:39,040
+New to all this?
+
+76
+00:03:39,300 --> 00:03:40,941
+Watch our beginner's guide next.

@@ -1,0 +1,407 @@
+1
+00:00:00,350 --> 00:00:04,623
+Your TV can get live channels without a cable box, without a satellite
+
+2
+00:00:04,623 --> 00:00:06,393
+dish, and without an antenna.
+
+3
+00:00:06,893 --> 00:00:08,404
+It's called IPTV.
+
+4
+00:00:08,904 --> 00:00:12,267
+But those four letters get used for three very different things.
+
+5
+00:00:12,527 --> 00:00:13,396
+One is free.
+
+6
+00:00:13,656 --> 00:00:15,564
+One is a big-name monthly service.
+
+7
+00:00:15,824 --> 00:00:18,997
+And one can be great value, or a complete waste of money.
+
+8
+00:00:19,497 --> 00:00:23,604
+In the next five minutes, you'll learn how IPTV works, which kind is
+
+9
+00:00:23,604 --> 00:00:26,865
+which, what you need, and how to avoid getting burned.
+
+10
+00:00:29,165 --> 00:00:32,637
+IPTV stands for Internet Protocol Television.
+
+11
+00:00:32,897 --> 00:00:36,744
+In plain English: TV that arrives over your internet connection.
+
+12
+00:00:37,244 --> 00:00:39,713
+Think of it as different lines into the same house.
+
+13
+00:00:40,213 --> 00:00:44,790
+Cable TV comes in on your cable company's own network, usually to a box
+
+14
+00:00:44,790 --> 00:00:45,950
+that they provide.
+
+15
+00:00:46,450 --> 00:00:49,380
+Satellite TV comes down to a dish on your roof.
+
+16
+00:00:49,880 --> 00:00:52,307
+IPTV uses the internet connection you
+
+17
+00:00:52,307 --> 00:00:54,799
+already have, and it plays in an app.
+
+18
+00:00:55,299 --> 00:00:59,636
+So the box can be something you already own: a smart TV, a streaming
+
+19
+00:00:59,636 --> 00:01:01,421
+stick, a phone, or a laptop.
+
+20
+00:01:03,721 --> 00:01:05,890
+So what actually happens when you press play?
+
+21
+00:01:06,390 --> 00:01:08,230
+First, you pick a channel in an app.
+
+22
+00:01:08,730 --> 00:01:10,605
+The app asks a server for that channel.
+
+23
+00:01:11,105 --> 00:01:14,937
+The server sends the video back in small pieces, one after another.
+
+24
+00:01:15,437 --> 00:01:18,916
+And your app keeps a few seconds in reserve, then plays them in order.
+
+25
+00:01:19,176 --> 00:01:20,781
+That reserve is called the buffer.
+
+26
+00:01:21,281 --> 00:01:25,282
+If the pieces arrive faster than you watch them, the picture stays smooth.
+
+27
+00:01:25,782 --> 00:01:27,814
+If they arrive too slowly, the reserve
+
+28
+00:01:27,814 --> 00:01:30,060
+runs out, and you get the spinning wheel.
+
+29
+00:01:30,320 --> 00:01:31,516
+That's all buffering is.
+
+30
+00:01:33,816 --> 00:01:35,026
+Now, the three kinds.
+
+31
+00:01:35,286 --> 00:01:37,338
+This is the part most people mix up.
+
+32
+00:01:37,838 --> 00:01:40,012
+Number one: free services with ads.
+
+33
+00:01:40,272 --> 00:01:42,971
+Pluto TV, Tubi, and Samsung TV Plus all
+
+34
+00:01:42,971 --> 00:01:45,946
+have live channels, and they cost nothing.
+
+35
+00:01:46,446 --> 00:01:48,900
+The trade-off is ads, and you won't get most
+
+36
+00:01:48,900 --> 00:01:51,130
+of the big sports and premium channels.
+
+37
+00:01:51,630 --> 00:01:56,206
+Number two: big-name live TV services, like YouTube TV and Sling.
+
+38
+00:01:56,466 --> 00:01:59,753
+They carry major US networks, and you pay every month.
+
+39
+00:02:00,253 --> 00:02:05,115
+YouTube TV's main plan, for example, went up to about ninety dollars a
+
+40
+00:02:05,115 --> 00:02:06,713
+month in December 2026.
+
+41
+00:02:07,213 --> 00:02:10,513
+Number three: independent IPTV subscriptions.
+
+42
+00:02:10,773 --> 00:02:14,156
+This is what a lot of people mean when they say IPTV.
+
+43
+00:02:14,656 --> 00:02:18,547
+You pay a provider, you get a login, and you type it into a player app.
+
+44
+00:02:18,807 --> 00:02:20,424
+It usually costs far less.
+
+45
+00:02:20,924 --> 00:02:24,974
+But quality and legality vary a lot from one provider to the next.
+
+46
+00:02:25,234 --> 00:02:26,540
+So let's talk about that.
+
+47
+00:02:28,840 --> 00:02:30,254
+Is IPTV legal?
+
+48
+00:02:30,514 --> 00:02:31,673
+The technology is.
+
+49
+00:02:31,933 --> 00:02:35,463
+What matters is whether a service has the rights to the channels it shows.
+
+50
+00:02:35,963 --> 00:02:37,735
+Some IPTV sellers don't.
+
+51
+00:02:37,995 --> 00:02:42,292
+In the United States, running an unlicensed streaming service for profit
+
+52
+00:02:42,292 --> 00:02:43,665
+can be a federal crime.
+
+53
+00:02:44,165 --> 00:02:47,749
+And when a service like that gets shut down, its customers can lose
+
+54
+00:02:47,749 --> 00:02:49,354
+whatever they've already paid.
+
+55
+00:02:49,854 --> 00:02:51,766
+You can't see a provider's contracts,
+
+56
+00:02:51,766 --> 00:02:54,142
+but you can ask where its channels come from.
+
+57
+00:02:54,402 --> 00:02:56,273
+Ask every provider, including us.
+
+58
+00:02:56,773 --> 00:02:59,316
+If the answer is vague, treat that as your answer.
+
+59
+00:03:01,616 --> 00:03:03,178
+To watch, you need four things.
+
+60
+00:03:03,678 --> 00:03:05,649
+One: a steady internet connection.
+
+61
+00:03:05,909 --> 00:03:10,439
+Plan on five to eight megabits per second for each HD screen, and about
+
+62
+00:03:10,439 --> 00:03:11,651
+twenty-five for 4K.
+
+63
+00:03:12,151 --> 00:03:14,611
+Two: a device, like the ones we just saw.
+
+64
+00:03:15,111 --> 00:03:19,170
+Three: a player app, such as TiviMate or IPTV Smarters.
+
+65
+00:03:19,430 --> 00:03:20,742
+The app is only a player.
+
+66
+00:03:21,002 --> 00:03:23,504
+It comes empty, with no channels inside.
+
+67
+00:03:24,004 --> 00:03:26,861
+And four: a login from your provider, which fills it.
+
+68
+00:03:27,121 --> 00:03:28,195
+There are two types.
+
+69
+00:03:28,695 --> 00:03:32,540
+Xtream Codes is a server address, a username, and a password.
+
+70
+00:03:32,800 --> 00:03:35,431
+An M3U link is one long web address.
+
+71
+00:03:35,931 --> 00:03:38,559
+If your app accepts both, use Xtream Codes.
+
+72
+00:03:38,819 --> 00:03:40,830
+It keeps movies and series sorted,
+
+73
+00:03:40,830 --> 00:03:43,373
+and it usually loads the TV guide for you.
+
+74
+00:03:43,873 --> 00:03:45,735
+Also check the number of connections.
+
+75
+00:03:45,995 --> 00:03:48,267
+That's how many screens can play at the same time.
+
+76
+00:03:50,567 --> 00:03:53,141
+Before you pay anyone, run these five checks.
+
+77
+00:03:53,641 --> 00:03:55,112
+Check one: test it first.
+
+78
+00:03:55,372 --> 00:03:58,733
+Use your own TV, in the evening, when networks are busiest.
+
+79
+00:03:59,233 --> 00:04:02,053
+Check two: find the refund policy, in writing.
+
+80
+00:04:02,553 --> 00:04:04,989
+Check three: ask if it renews automatically.
+
+81
+00:04:05,489 --> 00:04:07,470
+Check four: skip lifetime deals.
+
+82
+00:04:07,730 --> 00:04:09,974
+No service can promise to exist forever.
+
+83
+00:04:10,474 --> 00:04:13,173
+And check five: pay by credit card if you can.
+
+84
+00:04:13,433 --> 00:04:16,905
+In the US, credit cards give you a way to dispute a charge.
+
+85
+00:04:17,165 --> 00:04:19,557
+Crypto payments usually can't be reversed.
+
+86
+00:04:21,857 --> 00:04:23,445
+So, which one is right for you?
+
+87
+00:04:23,945 --> 00:04:25,771
+If you just want something on in the
+
+88
+00:04:25,771 --> 00:04:27,902
+background, start with the free services.
+
+89
+00:04:28,402 --> 00:04:30,730
+If you want the big US networks from a
+
+90
+00:04:30,730 --> 00:04:33,303
+household name, choose a live TV service.
+
+91
+00:04:33,803 --> 00:04:37,701
+If you want a wide mix of channels, and you don't mind setting up an app,
+
+92
+00:04:37,701 --> 00:04:39,197
+try an independent provider.
+
+93
+00:04:39,457 --> 00:04:40,509
+But test it first.
+
+94
+00:04:41,009 --> 00:04:43,435
+And if your internet is slow or unreliable,
+
+95
+00:04:43,435 --> 00:04:45,578
+cable may still be the better choice.
+
+96
+00:04:47,878 --> 00:04:49,654
+This guide was made by Cenlix.
+
+97
+00:04:49,914 --> 00:04:54,248
+We sell IPTV subscriptions, so put us through the same five checks.
+
+98
+00:04:54,748 --> 00:04:58,043
+You can test us free for twenty-four hours, with no payment.
+
+99
+00:04:58,303 --> 00:04:59,868
+Just message us on WhatsApp.
+
+100
+00:05:00,128 --> 00:05:01,665
+The link is in the description.
+
+101
+00:05:02,165 --> 00:05:03,733
+And if this helped, subscribe.
+
+102
+00:05:03,993 --> 00:05:08,073
+Next, we'll set up IPTV on Samsung and LG TVs.

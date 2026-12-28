@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>IPTV on Samsung and LG TVs (thumbnail)</title>
+<style>*{margin:0}body{background:#E9E2D2;overflow:hidden}svg{display:block}text{font-family:"Century Gothic","Futura",sans-serif;font-variant-numeric:tabular-nums}</style>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720"></svg>
+<script>window.onerror=(m,s,l)=>{window.ERR=m+" @"+(s||"").split("/").pop()+":"+l}</script>
+<script src="../../output/02-samsung-lg-tv/timing.js"></script>
+<script src="../../engine/stage.js"></script><script src="../../engine/art.js"></script><script src="../../engine/kit.js"></script>
+<script src="scene.js"></script>
+<script>
+// drawn with the same tools as the video, then frozen
+scope = { k: 0, nodes: {}, fns: [] }; for (const q of Object.keys(base)) delete base[q];
+const g = (x, y, z, inner, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})">${inner}</g>`;
+let s = "";
+s = R(0, 0, 1280, 720, PAP) + R(0, 0, 1280, 26, AC) + R(0, 694, 1280, 26, AC);
+s += T(60, 190, "IPTV on", 118, { w: 700, f: K }) + T(60, 330, "Samsung", 138, { w: 700, f: AC }) + T(60, 470, "& LG TV", 138, { w: 700, f: AC });
+[1, 2, 3].forEach((n, i) => { s += g(125 + i * 150, 590, 1, numb(n, 60)); if (i) s += L("", `M${192 + (i - 1) * 150} 590H${208 + (i - 1) * 150}`, K, 10); });
+s += T(510, 612, "easy steps", 60, { w: 700, f: K });
+s += g(975, 310, 1, ltv(520, 360, art("sport", 620))) + g(1175, 520, 1.05, lremote(), 14);
+$("stage").innerHTML = s; apply(scope, 3.3); window.seek = () => {}; window.READY = true;
+</script></html>

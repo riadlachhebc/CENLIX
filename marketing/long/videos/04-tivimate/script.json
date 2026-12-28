@@ -1,0 +1,94 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "chapters": [
+  {
+   "id": "hook",
+   "title": "Intro",
+   "lines": [
+    "TiviMate turns an IPTV login into something that feels like cable TV. {grid}A proper TV guide, {ordr}channels in order, {rem}and it all works with a remote.",
+    "{six}Version six arrived in December 2026, with a new look.",
+    "In this video: {i1}how to set it up, {i2}how to fix an empty TV guide, {i3}and whether Premium is worth paying for."
+   ]
+  },
+  {
+   "id": "what",
+   "title": "What TiviMate is",
+   "lines": [
+    "TiviMate is a player for big screens. {nochan}It has no channels of its own. {nochan2}Its store page says that even the paid upgrade unlocks features, not channels.",
+    "{works}It runs on Google TV, Android TV, {works2}and most Fire TV devices.",
+    "{notw}It doesn't run on Samsung or LG TVs, {notw2}on Apple devices, {notw3}or on the newest Fire TV sticks, with Vega OS."
+   ]
+  },
+  {
+   "id": "inst",
+   "title": "Install it safely",
+   "lines": [
+    "On Google TV or Android TV, {gp}it's in the Google Play store. {dev}Check the developer name: Armobsoft.",
+    "{gone}It disappeared from the store in the summer of 2026, and then came back. So if you can't find it, don't grab the first copy you see.",
+    "{ft}On Fire TV, it isn't in Amazon's store. {ft2}You install it from the developer's website, with the free Downloader app.",
+    "{mod}And avoid files that promise free Premium. {mod2}They've been changed by strangers, and you'd be typing your login into them."
+   ]
+  },
+  {
+   "id": "add",
+   "title": "Add your playlist",
+   "lines": [
+    "{a1}Open TiviMate, and choose Add playlist. {a2}Pick Xtream Codes.",
+    "{a3}Enter the server address, with the http and the number at the end. {a4}Then your username and password. Capital letters matter.",
+    "{a5}TiviMate tells you how many channels it found. {a6}Give the playlist a name, and you're done.",
+    "{a7}The guide loads last. The first time, that can take a few minutes.",
+    "{qr}In version six, you can also scan a QR code, and add the playlist from your phone."
+   ]
+  },
+  {
+   "id": "epg",
+   "title": "Fix an empty TV guide",
+   "lines": [
+    "Now, the problem so many people ask about. {g0}The guide is empty.",
+    "{g1}Fix one: wait a few minutes, then update it. Open the settings, find the TV guide section, and run an update.",
+    "{g2}Fix two: check your login type. With Xtream Codes, the guide usually comes with it. {g2b}With M3U, you may need a separate guide link from your provider.",
+    "{g3}Fix three: clear the app's cache in your device settings, and open it again. {g3b}Clear the cache, not the data. Clearing the data removes your login.",
+    "{g4}And if only some channels are empty, your provider may not have guide data for them."
+   ]
+  },
+  {
+   "id": "time",
+   "title": "Fix the wrong times",
+   "lines": [
+    "Shows at the wrong time? {t1}First, check the clock and the time zone on your device.",
+    "{t2}Then look for a time shift setting for the guide. {t3}If everything is one hour late, move it by one hour."
+   ]
+  },
+  {
+   "id": "prem",
+   "title": "Free or Premium?",
+   "lines": [
+    "Free, or Premium? {p0}The free version gives you one playlist, and the full TV guide. For many people, that's enough.",
+    "{p1}Premium adds favorites, {p2}recording, {p3}catch-up, {p4}and more playlists.",
+    "{pr}In December 2026, it was listed at {pr1}$9.99 a year, {pr2}or $33.99 once. {pr3}One plan covers up to five devices.",
+    "{pr4}Prices change, so check the screen before you pay. And that money goes to TiviMate, not to your channel provider.",
+    "{v1}Our advice: use it free for a week. {v2}If you keep missing favorites, upgrade. {v3}If you don't, keep your money."
+   ]
+  },
+  {
+   "id": "tune",
+   "title": "3 settings to change",
+   "lines": [
+    "If you do go Premium, change three things first.",
+    "{u1}One: hide the groups you never watch, so the list is short.",
+    "{u2}Two: start on your last channel, so the TV comes on the way it used to.",
+    "{u3}Three: turn on auto frame rate. It matches your screen to the video, so motion looks smoother."
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Try it yourself",
+   "lines": [
+    "{cen}This video was made by Cenlix. We sell IPTV subscriptions.",
+    "{trial}If you need a login to test in TiviMate, you can try ours free for twenty-four hours, with no payment. {wa}Just message us on WhatsApp. The link is in the description.",
+    "{sub}Subscribe if this helped. {bye}Next, how to stop buffering."
+   ]
+  }
+ ]
+}

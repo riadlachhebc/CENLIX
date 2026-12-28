@@ -1,0 +1,91 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "chapters": [
+  {
+   "id": "hook",
+   "title": "Intro",
+   "lines": [
+    "The picture freezes. {spin}The wheel spins. {goal}And it always seems to happen right before the goal.",
+    "{guess}It's easy to blame the provider, {guess2}or to pay for faster internet. {often}But the real problem is often between your router and your TV.",
+    "In this video, {i1}you'll find out where the problem is, {i2}and fix it in the right order."
+   ]
+  },
+  {
+   "id": "why",
+   "title": "Why it buffers",
+   "lines": [
+    "Think of video as water. {w1}It flows from a server, through the pipes, to your TV.",
+    "{w2}Your app keeps a small tank of it, called the buffer. {w3}As long as the tank fills faster than it empties, the picture is smooth.",
+    "{w4}If the flow drops for too long, the tank runs dry, {w5}and the picture stops.",
+    "{w6}So every fix does one of two things: {w7}more flow, {w8}or less demand."
+   ]
+  },
+  {
+   "id": "test",
+   "title": "The one-minute test",
+   "lines": [
+    "Before you change anything, do this test. {t1}Switch to another channel. {t2}If only one channel freezes, the problem is that channel. Nothing in your house will fix it, so tell your provider.",
+    "{t3}Then try another device, like your phone, on the same Wi-Fi. {t4}If only the TV struggles, the problem is the TV, or its connection.",
+    "{t5}If everything struggles, look at your router, or your internet."
+   ]
+  },
+  {
+   "id": "quick",
+   "title": "Quick fixes first",
+   "lines": [
+    "Start with the free fixes. {r1}Restart your router, and wait until it's back online. {r2}Restart your TV or your streaming stick. {r3}Close the player app completely, and open it again.",
+    "{r4}Pause big downloads. One game update can use most of your connection.",
+    "{r5}And check who else is watching. If you go over your plan's number of screens, a stream can stop, and it looks just like buffering."
+   ]
+  },
+  {
+   "id": "speed",
+   "title": "Check your speed",
+   "lines": [
+    "Now, measure. {s1}Run a speed test on the TV itself, {s1b}not on a phone next to the router.",
+    "{s2}On Fire TV, open Settings, then Network, {s2b}highlight your connection, and press Play.",
+    "{s3}You want five to eight megabits per second for HD, {s4}and about twenty-five for 4K. That's for each screen.",
+    "{s5}Then test again in the evening, when it freezes. {s6}If it's fast at noon and slow at nine, the network is busy, not broken."
+   ]
+  },
+  {
+   "id": "wifi",
+   "title": "Fix the Wi-Fi",
+   "lines": [
+    "If it's fast at the router and slow at the TV, the leak is your Wi-Fi.",
+    "{f1}The best fix is a network cable. {f2}No cable? Use the 5 gigahertz network. It's faster, but it doesn't reach as far.",
+    "{f3}Move the router into the open, {f4}away from thick walls and the microwave.",
+    "{f5}And if the TV is far from the router, a mesh system can help more than a faster internet plan."
+   ]
+  },
+  {
+   "id": "app",
+   "title": "Fix the app",
+   "lines": [
+    "Speed looks good, but it still freezes? Look at the app. {a1}Clear the player's cache, and update it.",
+    "{a2}If there's a buffer size setting, try a bigger one. Channels start a little slower, but short dips don't show.",
+    "{a3}Try the other video decoder: hardware, or software. {a4}Or try a different player. If that one works, you've found the problem.",
+    "{a5}And if a channel comes in HD and 4K, choose HD. It needs far less."
+   ]
+  },
+  {
+   "id": "prov",
+   "title": "Is it the provider?",
+   "lines": [
+    "Sometimes, it really is the provider. {p1}Here's the sign. Your speed is good, {p1b}other apps stream fine, {p1c}and many channels freeze at the same hours.",
+    "{p2}Send them the channel name, {p2b}the time, {p2c}your device, {p2d}and your speed test. {p3}If the only answer you ever get is, restart your router, treat that as your answer.",
+    "{p5}What about a VPN? {p6}It can help if your internet company slows video down. {p7}But it can also slow you down, so test with it on, and with it off."
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Test before you pay",
+   "lines": [
+    "{cen}This video was made by Cenlix. We sell IPTV subscriptions.",
+    "{trial}The best way to know if a service buffers in your home is to test it there, in the evening. You can try us free for twenty-four hours, with no payment. {wa}Just message us on WhatsApp. The link is in the description.",
+    "{sub}Subscribe if this helped. {bye}New to all this? Watch our beginner's guide next."
+   ]
+  }
+ ]
+}

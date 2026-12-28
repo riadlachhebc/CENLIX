@@ -1,0 +1,291 @@
+1
+00:00:00,350 --> 00:00:05,506
+TiviMate turns an IPTV login into something that feels like cable TV.
+
+2
+00:00:05,766 --> 00:00:09,789
+A proper TV guide, channels in order, and it all works with a remote.
+
+3
+00:00:10,289 --> 00:00:14,176
+Version six arrived in December 2026, with a new look.
+
+4
+00:00:14,676 --> 00:00:19,297
+In this video: how to set it up, how to fix an empty TV guide, and whether
+
+5
+00:00:19,297 --> 00:00:21,045
+Premium is worth paying for.
+
+6
+00:00:23,345 --> 00:00:25,384
+TiviMate is a player for big screens.
+
+7
+00:00:25,644 --> 00:00:27,277
+It has no channels of its own.
+
+8
+00:00:27,537 --> 00:00:29,779
+Its store page says that even the paid
+
+9
+00:00:29,779 --> 00:00:32,138
+upgrade unlocks features, not channels.
+
+10
+00:00:32,638 --> 00:00:37,620
+It runs on Google TV, Android TV, and most Fire TV devices.
+
+11
+00:00:38,120 --> 00:00:43,797
+It doesn't run on Samsung or LG TVs, on Apple devices, or on the newest
+
+12
+00:00:43,797 --> 00:00:46,115
+Fire TV sticks, with Vega OS.
+
+13
+00:00:48,415 --> 00:00:52,484
+On Google TV or Android TV, it's in the Google Play store.
+
+14
+00:00:52,744 --> 00:00:55,029
+Check the developer name: Armobsoft.
+
+15
+00:00:55,529 --> 00:00:59,881
+It disappeared from the store in the summer of 2026, and then came back.
+
+16
+00:01:00,141 --> 00:01:03,318
+So if you can't find it, don't grab the first copy you see.
+
+17
+00:01:03,818 --> 00:01:06,734
+On Fire TV, it isn't in Amazon's store.
+
+18
+00:01:06,994 --> 00:01:10,907
+You install it from the developer's website, with the free Downloader app.
+
+19
+00:01:11,407 --> 00:01:13,724
+And avoid files that promise free Premium.
+
+20
+00:01:13,984 --> 00:01:15,727
+They've been changed by strangers,
+
+21
+00:01:15,727 --> 00:01:17,879
+and you'd be typing your login into them.
+
+22
+00:01:20,179 --> 00:01:22,629
+Open TiviMate, and choose Add playlist.
+
+23
+00:01:22,889 --> 00:01:24,091
+Pick Xtream Codes.
+
+24
+00:01:24,591 --> 00:01:28,544
+Enter the server address, with the http and the number at the end.
+
+25
+00:01:28,804 --> 00:01:30,450
+Then your username and password.
+
+26
+00:01:30,710 --> 00:01:32,009
+Capital letters matter.
+
+27
+00:01:32,509 --> 00:01:35,034
+TiviMate tells you how many channels it found.
+
+28
+00:01:35,294 --> 00:01:37,158
+Give the playlist a name, and you're done.
+
+29
+00:01:37,658 --> 00:01:38,917
+The guide loads last.
+
+30
+00:01:39,177 --> 00:01:41,550
+The first time, that can take a few minutes.
+
+31
+00:01:42,050 --> 00:01:44,718
+In version six, you can also scan a QR code,
+
+32
+00:01:44,718 --> 00:01:47,023
+and add the playlist from your phone.
+
+33
+00:01:49,323 --> 00:01:51,794
+Now, the problem so many people ask about.
+
+34
+00:01:52,054 --> 00:01:53,184
+The guide is empty.
+
+35
+00:01:53,684 --> 00:01:55,995
+Fix one: wait a few minutes, then update it.
+
+36
+00:01:56,255 --> 00:02:00,067
+Open the settings, find the TV guide section, and run an update.
+
+37
+00:02:00,567 --> 00:02:02,407
+Fix two: check your login type.
+
+38
+00:02:02,667 --> 00:02:05,534
+With Xtream Codes, the guide usually comes with it.
+
+39
+00:02:05,794 --> 00:02:09,584
+With M3U, you may need a separate guide link from your provider.
+
+40
+00:02:10,084 --> 00:02:12,181
+Fix three: clear the app's cache in your
+
+41
+00:02:12,181 --> 00:02:14,069
+device settings, and open it again.
+
+42
+00:02:14,329 --> 00:02:15,925
+Clear the cache, not the data.
+
+43
+00:02:16,185 --> 00:02:18,232
+Clearing the data removes your login.
+
+44
+00:02:18,732 --> 00:02:20,685
+And if only some channels are empty,
+
+45
+00:02:20,685 --> 00:02:23,288
+your provider may not have guide data for them.
+
+46
+00:02:25,588 --> 00:02:26,808
+Shows at the wrong time?
+
+47
+00:02:27,068 --> 00:02:30,191
+First, check the clock and the time zone on your device.
+
+48
+00:02:30,691 --> 00:02:32,867
+Then look for a time shift setting for the guide.
+
+49
+00:02:33,127 --> 00:02:36,076
+If everything is one hour late, move it by one hour.
+
+50
+00:02:38,376 --> 00:02:39,560
+Free, or Premium?
+
+51
+00:02:39,820 --> 00:02:43,450
+The free version gives you one playlist, and the full TV guide.
+
+52
+00:02:43,710 --> 00:02:45,262
+For many people, that's enough.
+
+53
+00:02:45,762 --> 00:02:49,497
+Premium adds favorites, recording, catch-up, and more playlists.
+
+54
+00:02:49,997 --> 00:02:56,362
+In December 2026, it was listed at $9.99 a year, or $33.99 once.
+
+55
+00:02:56,622 --> 00:02:58,925
+One plan covers up to five devices.
+
+56
+00:02:59,425 --> 00:03:02,178
+Prices change, so check the screen before you pay.
+
+57
+00:03:02,438 --> 00:03:05,912
+And that money goes to TiviMate, not to your channel provider.
+
+58
+00:03:06,412 --> 00:03:08,417
+Our advice: use it free for a week.
+
+59
+00:03:08,677 --> 00:03:10,707
+If you keep missing favorites, upgrade.
+
+60
+00:03:10,967 --> 00:03:12,428
+If you don't, keep your money.
+
+61
+00:03:14,728 --> 00:03:17,321
+If you do go Premium, change three things first.
+
+62
+00:03:17,821 --> 00:03:20,885
+One: hide the groups you never watch, so the list is short.
+
+63
+00:03:21,385 --> 00:03:25,469
+Two: start on your last channel, so the TV comes on the way it used to.
+
+64
+00:03:25,969 --> 00:03:27,785
+Three: turn on auto frame rate.
+
+65
+00:03:28,045 --> 00:03:31,111
+It matches your screen to the video, so motion looks smoother.
+
+66
+00:03:33,411 --> 00:03:35,237
+This video was made by Cenlix.
+
+67
+00:03:35,497 --> 00:03:37,561
+We sell IPTV subscriptions.
+
+68
+00:03:38,061 --> 00:03:42,014
+If you need a login to test in TiviMate, you can try ours free for
+
+69
+00:03:42,014 --> 00:03:44,111
+twenty-four hours, with no payment.
+
+70
+00:03:44,371 --> 00:03:45,904
+Just message us on WhatsApp.
+
+71
+00:03:46,164 --> 00:03:47,701
+The link is in the description.
+
+72
+00:03:48,201 --> 00:03:49,591
+Subscribe if this helped.
+
+73
+00:03:49,851 --> 00:03:51,382
+Next, how to stop buffering.
