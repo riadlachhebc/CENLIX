@@ -662,45 +662,46 @@
       "style": "glass"
     },
     {
-      "id": "13-login-failed",
+      "id": "18-tv-guide-empty",
       "approved": true,
-      "title": "IPTV app says login failed? Check these 3 #shorts",
-      "summary": "Most 'invalid login' errors are typos: enter the server with http:// and the port, match capital letters exactly, and remove any space at the end.",
-      "link": "/blog/iptv-troubleshooting",
+      "title": "IPTV EPG not working? Fix the empty TV guide #shorts",
+      "summary": "Give the player a few minutes after your first login, then refresh the EPG in its settings. On an M3U setup, add the EPG (XMLTV) URL or switch to an Xtream Codes login.",
+      "link": "/blog/what-is-an-electronic-program-guide-epg",
       "tags": [
-        "iptv login failed",
-        "invalid credentials",
-        "xtream codes",
+        "iptv epg",
+        "tv guide empty",
+        "xmltv",
         "iptv troubleshooting"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "lock",
+          "icon": "epg",
           "lines": [
-            "*LOGIN FAILED",
-            "ON YOUR IPTV APP?"
+            "TV GUIDE",
+            "*EMPTY?"
           ],
-          "glitch": true,
+          "size": 170,
           "bars": 2
         },
         {
-          "type": "checklist",
+          "type": "steps",
           "title": [
-            "CHECK THESE 3"
+            "FIX IT"
           ],
-          "style": "num",
           "items": [
-            "SERVER WITH http:// AND THE PORT, E.G. :8080",
-            "CAPITAL LETTERS EXACTLY AS IN YOUR EMAIL",
-            "NO SPACE AT THE END"
+            "WAIT A FEW MINUTES AFTER YOUR FIRST LOGIN",
+            "REFRESH OR UPDATE THE EPG IN SETTINGS",
+            "ON M3U: ADD THE EPG URL, OR USE XTREAM CODES"
           ]
         },
         {
           "type": "stat",
-          "big": "COPY, DON'T TYPE",
+          "tag": "THEN",
+          "big": "UPDATE DAILY",
           "lines": [
-            "COPY THE DETAILS FROM YOUR EMAIL EXACTLY"
+            "SET AN AUTOMATIC EPG UPDATE",
+            "SO THE GUIDE STAYS CURRENT"
           ]
         },
         {
@@ -709,45 +710,109 @@
         }
       ],
       "angle": "search",
-      "why": "Autocomplete: 'iptv smarters pro not working', 'why is my iptv smarters not working'.",
-      "style": "phone"
+      "why": "Autocomplete: 'iptv epg not working', 'iptv epg failed', 'iptv epg url'.",
+      "style": "retro"
     },
     {
-      "id": "14-vpn-for-iptv",
+      "id": "30-why-iptv-buffers",
       "approved": true,
-      "title": "IPTV not working with a VPN? Read this #shorts",
-      "summary": "No. A VPN isn't needed to watch IPTV. It sends traffic on a longer route, which can lower speed and add buffering. If you use one, test playback with it on and off.",
-      "link": "/blog/improving-home-internet-connection-for-streaming",
+      "title": "Why is my IPTV buffering? The cause and the fix #shorts",
+      "summary": "Your player keeps a few seconds of video in reserve. When delivery slows, the reserve runs out and the picture freezes. Ethernet, 5 GHz Wi-Fi and pausing big downloads fix most of it.",
+      "link": "/blog/iptv-troubleshooting",
       "tags": [
-        "vpn iptv",
         "iptv buffering",
-        "streaming speed",
-        "iptv myths"
+        "fix buffering",
+        "iptv freezing",
+        "streaming tips"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "shield",
+          "icon": "spinner",
           "lines": [
-            "DO YOU NEED",
-            "*A VPN FOR IPTV?"
+            "WHY DOES",
+            "*IPTV BUFFER?"
           ],
-          "bars": 2
+          "glitch": true,
+          "sub": [
+            "MOST OF THE TIME IT'S THE LAST",
+            "FEW YARDS BEFORE YOUR TV"
+          ],
+          "bars": 3
         },
         {
-          "type": "mythfact",
-          "myth": "YOU NEED A VPN TO WATCH IPTV",
-          "fact": "NO. IT CAN EVEN ADD BUFFERING",
-          "note": "IT SENDS YOUR TRAFFIC ON A LONGER ROUTE"
+          "type": "stat",
+          "tag": "THE BUFFER",
+          "big": "A FEW SECONDS",
+          "lines": [
+            "OF VIDEO YOUR PLAYER KEEPS IN RESERVE",
+            "WHEN DELIVERY SLOWS, IT RUNS OUT",
+            "AND THE PICTURE FREEZES"
+          ]
         },
         {
           "type": "checklist",
           "title": [
-            "USING ONE ANYWAY?"
+            "FIX IT",
+            "*FOR GOOD"
           ],
           "items": [
-            "TEST PLAYBACK WITH IT ON AND OFF",
-            "SMOOTHER WITHOUT IT? THAT'S YOUR ANSWER"
+            "USE AN ETHERNET CABLE IF YOU CAN",
+            "OR 5 GHZ WI-FI, ROUTER IN THE OPEN",
+            "PAUSE BIG DOWNLOADS WHILE YOU WATCH"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true,
+          "note2": "FREE BUFFERING GUIDE ON THE SITE"
+        }
+      ],
+      "angle": "search",
+      "why": "Autocomplete: 'why is my iptv buffering', 'iptv buffering fix'.",
+      "style": "chalkboard"
+    },
+    {
+      "id": "22-samsung-lg-setup",
+      "approved": true,
+      "title": "How to install IPTV on a Samsung TV or LG TV #shorts",
+      "summary": "Samsung (Tizen) and LG (webOS) TVs can't run Android apps. Install a player from the TV's own store, note the device ID, add your playlist on the player's website, then restart the app.",
+      "link": "/blog/iptv-on-samsung-lg-smart-tv",
+      "tags": [
+        "samsung iptv",
+        "lg iptv",
+        "smart tv iptv",
+        "iptv setup"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "tv",
+          "lines": [
+            "IPTV ON",
+            "*SAMSUNG OR LG?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "stat",
+          "tag": "FIRST, KNOW THIS",
+          "big": "NO ANDROID APPS",
+          "lines": [
+            "SAMSUNG (TIZEN) AND LG (WEBOS)",
+            "USE THEIR OWN APP STORES"
+          ]
+        },
+        {
+          "type": "steps",
+          "title": [
+            "THE SETUP"
+          ],
+          "items": [
+            "INSTALL A PLAYER FROM THE TV'S APP STORE",
+            "NOTE THE DEVICE ID (AND KEY)",
+            "ADD YOUR PLAYLIST ON THE PLAYER'S WEBSITE",
+            "RESTART THE APP ON THE TV"
           ]
         },
         {
@@ -756,13 +821,13 @@
         }
       ],
       "angle": "search",
-      "why": "Autocomplete: 'iptv not working with vpn', 'iptv buffering with vpn', 'iptv vpn needed'; Semrush 'best vpn for iptv' 1,000.",
-      "style": "news"
+      "why": "Autocomplete: 'iptv on samsung tv not working', 'best iptv app for samsung tv', 'best iptv app for lg tv'.",
+      "style": "paper"
     },
     {
       "id": "15-player-by-device",
       "approved": true,
-      "title": "Which IPTV app for Firestick, Apple TV or Samsung? #shorts",
+      "title": "IPTV player for Firestick, Apple TV or Samsung TV: where to start #shorts",
       "summary": "Where to start: TiviMate on Fire TV and Android TV, UHF or IPTVX on Apple devices, Kodi or VLC on computers, and a player from the TV's own store on Samsung and LG. CENLIX isn't affiliated with any player app.",
       "link": "/blog/best-iptv-player-apps",
       "tags": [
@@ -828,155 +893,45 @@
       "style": "neon"
     },
     {
-      "id": "16-red-flags",
+      "id": "13-login-failed",
       "approved": true,
-      "title": "Is your IPTV seller legit? Watch for these red flags #shorts",
-      "summary": "Walk away, or ask hard questions, if you see countdown timers, 'lifetime' subscriptions, crypto or gift cards only, no written refund policy, or modified 'premium unlocked' apps.",
-      "link": "/blog/how-to-choose-an-iptv-subscription-us",
+      "title": "IPTV Smarters login problem? Check these 3 things #shorts",
+      "summary": "Most 'invalid login' errors are typos: enter the server with http:// and the port, match capital letters exactly, and remove any space at the end.",
+      "link": "/blog/iptv-troubleshooting",
       "tags": [
-        "iptv red flags",
-        "best iptv",
-        "iptv scams",
-        "buying iptv"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "warning",
-          "lines": [
-            "BUYING IPTV?",
-            "*WATCH FOR",
-            "*THESE"
-          ],
-          "size": 140,
-          "bars": 2
-        },
-        {
-          "type": "checklist",
-          "title": [
-            "RED FLAGS"
-          ],
-          "style": "cross",
-          "items": [
-            "COUNTDOWN TIMERS",
-            "\"LIFETIME\" SUBSCRIPTIONS",
-            "CRYPTO OR GIFT CARDS ONLY",
-            "NO WRITTEN REFUND POLICY",
-            "MODIFIED \"PREMIUM UNLOCKED\" APPS"
-          ]
-        },
-        {
-          "type": "stat",
-          "tag": "WHY \"LIFETIME\" IS RISKY",
-          "big": "NOTHING IS FOREVER",
-          "lines": [
-            "NO SERVICE CAN PROMISE TO EXIST FOREVER",
-            "IF IT DISAPPEARS, THE MONEY IS GONE"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true,
-          "note2": "FULL BUYER'S CHECKLIST ON THE SITE"
-        }
-      ],
-      "angle": "search",
-      "why": "Autocomplete: 'iptv scam', 'is iptv legit', 'is iptv safe'.",
-      "style": "news"
-    },
-    {
-      "id": "17-starlink-buffering",
-      "approved": true,
-      "angle": "search",
-      "why": "Autocomplete: 'iptv buffering on starlink'. Sources: Starlink-streaming guides (obstruction map, wired connection).",
-      "title": "IPTV buffering on Starlink? Check this first #shorts",
-      "summary": "Open the obstruction map in the Starlink app and look for trees or roof edges in the dish's view. Use a wired connection for the TV device if you can. Live streams keep a small buffer, so short dropouts can freeze them.",
-      "link": "/blog/improving-home-internet-connection-for-streaming",
-      "tags": [
-        "starlink buffering",
-        "starlink streaming",
-        "iptv buffering",
-        "satellite internet"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "dish",
-          "lines": [
-            "BUFFERING",
-            "*ON STARLINK?"
-          ],
-          "size": 160,
-          "bars": 2
-        },
-        {
-          "type": "checklist",
-          "title": [
-            "CHECK THESE"
-          ],
-          "items": [
-            "THE OBSTRUCTION MAP IN THE STARLINK APP",
-            "TREES OR ROOF EDGES IN THE DISH'S VIEW",
-            "A WIRED CONNECTION FOR THE TV DEVICE"
-          ]
-        },
-        {
-          "type": "stat",
-          "tag": "WHY LIVE TV SUFFERS",
-          "big": "SHORT DROPOUTS",
-          "lines": [
-            "LIVE STREAMS KEEP A SMALL BUFFER,",
-            "SO BRIEF DROPS CAN FREEZE THEM"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "style": "blueprint"
-    },
-    {
-      "id": "18-tv-guide-empty",
-      "approved": true,
-      "title": "IPTV guide (EPG) not working? Fix the empty TV guide #shorts",
-      "summary": "Give the player a few minutes after your first login, then refresh the EPG in its settings. On an M3U setup, add the EPG (XMLTV) URL or switch to an Xtream Codes login.",
-      "link": "/blog/what-is-an-electronic-program-guide-epg",
-      "tags": [
-        "iptv epg",
-        "tv guide empty",
-        "xmltv",
+        "iptv login failed",
+        "invalid credentials",
+        "xtream codes",
         "iptv troubleshooting"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "epg",
+          "icon": "lock",
           "lines": [
-            "TV GUIDE",
-            "*EMPTY?"
+            "*LOGIN FAILED",
+            "ON YOUR IPTV APP?"
           ],
-          "size": 170,
+          "glitch": true,
           "bars": 2
         },
         {
-          "type": "steps",
+          "type": "checklist",
           "title": [
-            "FIX IT"
+            "CHECK THESE 3"
           ],
+          "style": "num",
           "items": [
-            "WAIT A FEW MINUTES AFTER YOUR FIRST LOGIN",
-            "REFRESH OR UPDATE THE EPG IN SETTINGS",
-            "ON M3U: ADD THE EPG URL, OR USE XTREAM CODES"
+            "SERVER WITH http:// AND THE PORT, E.G. :8080",
+            "CAPITAL LETTERS EXACTLY AS IN YOUR EMAIL",
+            "NO SPACE AT THE END"
           ]
         },
         {
           "type": "stat",
-          "tag": "THEN",
-          "big": "UPDATE DAILY",
+          "big": "COPY, DON'T TYPE",
           "lines": [
-            "SET AN AUTOMATIC EPG UPDATE",
-            "SO THE GUIDE STAYS CURRENT"
+            "COPY THE DETAILS FROM YOUR EMAIL EXACTLY"
           ]
         },
         {
@@ -985,45 +940,204 @@
         }
       ],
       "angle": "search",
-      "why": "Autocomplete: 'iptv epg not working', 'iptv epg failed', 'iptv epg url'.",
-      "style": "retro"
+      "why": "Autocomplete: 'iptv smarters pro not working', 'why is my iptv smarters not working'.",
+      "style": "phone"
     },
     {
-      "id": "19-connection-is-not-a-device",
+      "id": "14-vpn-for-iptv",
       "approved": true,
-      "title": "How many devices can you use with IPTV? #shorts",
-      "summary": "A connection is one stream playing at the same time, not a device. You can add your login to as many TVs and phones as you like; the connection count limits how many play at once.",
-      "link": "/blog/simultaneous-connections-explained",
+      "title": "Do you need a VPN for IPTV? #shorts",
+      "summary": "No. A VPN isn't needed to watch IPTV. It sends traffic on a longer route, which can lower speed and add buffering. If you use one, test playback with it on and off.",
+      "link": "/blog/improving-home-internet-connection-for-streaming",
       "tags": [
-        "iptv connections",
-        "iptv devices",
-        "simultaneous streams",
-        "iptv explained"
+        "vpn iptv",
+        "iptv buffering",
+        "streaming speed",
+        "iptv myths"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "multi",
+          "icon": "shield",
           "lines": [
-            "HOW MANY DEVICES",
-            "*CAN YOU USE?"
+            "DO YOU NEED",
+            "*A VPN FOR IPTV?"
           ],
           "bars": 2
         },
         {
           "type": "mythfact",
-          "myth": "1 CONNECTION = 1 DEVICE",
-          "fact": "1 CONNECTION = 1 STREAM PLAYING AT ONCE",
-          "note": "ADD YOUR LOGIN TO AS MANY DEVICES AS YOU LIKE"
+          "myth": "YOU NEED A VPN TO WATCH IPTV",
+          "fact": "NO. IT CAN EVEN ADD BUFFERING",
+          "note": "IT SENDS YOUR TRAFFIC ON A LONGER ROUTE"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "USING ONE ANYWAY?"
+          ],
+          "items": [
+            "TEST PLAYBACK WITH IT ON AND OFF",
+            "SMOOTHER WITHOUT IT? THAT'S YOUR ANSWER"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
+      "angle": "search",
+      "why": "Autocomplete: 'iptv not working with vpn', 'iptv buffering with vpn', 'iptv vpn needed'; Semrush 'best vpn for iptv' 1,000.",
+      "style": "news"
+    },
+    {
+      "id": "25-wifi-bands",
+      "approved": true,
+      "title": "2.4 vs 5GHz Wi-Fi: which is better for your TV? #shorts",
+      "summary": "2.4 GHz reaches furthest but is slower and crowded. 5 GHz is the best all-round choice for a TV in the same room or one room away. 6 GHz is fastest but has the shortest range and needs newer devices.",
+      "link": "/blog/improving-home-internet-connection-for-streaming",
+      "tags": [
+        "wifi bands",
+        "5ghz wifi",
+        "streaming wifi",
+        "iptv tips"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "wifi",
+          "lines": [
+            "WHICH WI-FI BAND",
+            "*FOR YOUR TV?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "2.4 VS 5 VS 6 GHZ"
+          ],
+          "style": "dot",
+          "items": [
+            "2.4 GHZ: LONGEST RANGE, SLOWEST, MOST CROWDED",
+            "5 GHZ: GOOD SPEED, MEDIUM RANGE",
+            "6 GHZ: FASTEST, SHORTEST RANGE, NEWER DEVICES ONLY"
+          ]
+        },
+        {
+          "type": "stat",
+          "tag": "FOR MOST TVS",
+          "big": "5 GHZ",
+          "lines": [
+            "IN THE SAME ROOM AS THE ROUTER",
+            "OR ONE ROOM AWAY"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
+      "angle": "problem",
+      "why": "Autocomplete: 'iptv not working on wifi', 'firestick slow wifi'.",
+      "style": "blueprint"
+    },
+    {
+      "id": "28-speed-test-right",
+      "approved": true,
+      "title": "Firestick or smart TV speed test: do it the right way #shorts",
+      "summary": "Test on the TV or on a phone right next to it, at the time you usually watch, with a simple test such as Fast.com. Evening peak hours are often slower than the middle of the day.",
+      "link": "/blog/iptv-internet-speed-requirements",
+      "tags": [
+        "speed test",
+        "internet speed",
+        "iptv speed",
+        "streaming tips"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "gauge",
+          "lines": [
+            "RUNNING YOUR",
+            "*SPEED TEST",
+            "WRONG?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "TEST IT RIGHT"
+          ],
+          "items": [
+            "ON THE TV, OR A PHONE RIGHT NEXT TO IT",
+            "AT THE TIME YOU USUALLY WATCH",
+            "WITH A SIMPLE TEST SUCH AS FAST.COM"
+          ]
+        },
+        {
+          "type": "stat",
+          "tag": "WHY THE TIME MATTERS",
+          "big": "PEAK HOURS",
+          "lines": [
+            "EVENINGS ARE OFTEN SLOWER",
+            "THAN THE MIDDLE OF THE DAY"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true,
+          "note2": "FREE SPEED CALCULATOR ON THE SITE"
+        }
+      ],
+      "angle": "problem",
+      "why": "Autocomplete: 'firestick slow download speed', 'firestick slow internet speed'.",
+      "style": "neon"
+    },
+    {
+      "id": "27-pay-safely",
+      "approved": true,
+      "title": "How to pay for an IPTV subscription safely #shorts",
+      "summary": "The FTC advises paying by credit card where possible: under the Fair Credit Billing Act you can dispute a charge in writing within 60 days of the statement that first shows it. Crypto is typically not reversible and payment apps work more like cash.",
+      "link": "/blog/how-to-choose-an-iptv-subscription-us",
+      "tags": [
+        "pay safely",
+        "credit card dispute",
+        "buyer protection",
+        "buying iptv"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "card",
+          "lines": [
+            "PAYING FOR",
+            "*A SUBSCRIPTION",
+            "ONLINE?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "stat",
+          "tag": "CREDIT CARDS",
+          "big": "60 DAYS",
+          "lines": [
+            "TO DISPUTE A CHARGE IN WRITING,",
+            "FROM THE STATEMENT THAT FIRST SHOWS IT",
+            "(FAIR CREDIT BILLING ACT)"
+          ]
         },
         {
           "type": "checklist",
           "title": [
             "*GOOD TO KNOW"
           ],
+          "style": "dot",
           "items": [
-            "A PAUSED OR CLOSED PLAYER USES NO CONNECTION",
-            "A PLAYER LEFT ON IN AN EMPTY ROOM STILL COUNTS"
+            "CRYPTO IS TYPICALLY NOT REVERSIBLE",
+            "PAYMENT APPS WORK MORE LIKE CASH",
+            "CHECK PAYPAL'S BUYER PROTECTION TERMS"
           ]
         },
         {
@@ -1031,9 +1145,58 @@
           "short": true
         }
       ],
+      "angle": "problem",
+      "why": "Autocomplete: 'iptv scam', 'is iptv legit'.",
+      "style": "receipt"
+    },
+    {
+      "id": "26-fake-player-apps",
+      "approved": true,
+      "title": "\"Premium unlocked\" IPTV APK? Check this before you install #shorts",
+      "summary": "Before installing a player, check the developer name matches, download only from an official store or the developer's site, avoid modified 'premium unlocked' copies, and try the free version first.",
+      "link": "/blog/best-iptv-player-apps",
+      "tags": [
+        "iptv apps",
+        "app safety",
+        "iptv player",
+        "streaming safety"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "apps",
+          "lines": [
+            "*\"PREMIUM UNLOCKED\"",
+            "PLAYER APPS?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "BEFORE YOU INSTALL"
+          ],
+          "items": [
+            "THE DEVELOPER NAME MATCHES",
+            "OFFICIAL STORE OR DEVELOPER SITE",
+            "NOT A MODIFIED \"UNLOCKED\" COPY",
+            "FREE VERSION TRIED FIRST"
+          ]
+        },
+        {
+          "type": "mythfact",
+          "myth": "A PLAYER WITH CHANNELS INCLUDED IS THE REAL APP",
+          "fact": "THAT'S A RESELLER, NOT THE DEVELOPER",
+          "note": "PLAYER APPS CONTAIN NO CHANNELS"
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
       "angle": "search",
-      "why": "Semrush: 'iptv with multiple connections', 'iptv 2 connections'; common buyer question.",
-      "style": "chalkboard"
+      "why": "Autocomplete: 'iptv smarters pro apk', 'tivimate apk', 'is iptv app safe'.",
+      "style": "phone"
     },
     {
       "id": "20-m3u-vs-xtream-codes",
@@ -1103,197 +1266,9 @@
       "style": "terminal"
     },
     {
-      "id": "21-how-many-screens",
-      "approved": true,
-      "title": "How many IPTV screens does your family need? #shorts",
-      "summary": "Count the screens playing at the same moment on your busiest evening, not the devices you own. One person usually needs 1, a family of three 2, a family of four with teenagers 3 or 4.",
-      "link": "/blog/simultaneous-connections-explained",
-      "tags": [
-        "iptv connections",
-        "how many screens",
-        "family iptv",
-        "iptv plans"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "devices",
-          "lines": [
-            "HOW MANY",
-            "*SCREENS",
-            "DO YOU NEED?"
-          ],
-          "bars": 2
-        },
-        {
-          "type": "checklist",
-          "tag": "YOUR BUSIEST EVENING",
-          "title": [
-            "MOST HOMES NEED"
-          ],
-          "style": "dot",
-          "items": [
-            {
-              "t": "ONE PERSON",
-              "v": "1"
-            },
-            {
-              "t": "COUPLE WITH ONE TV",
-              "v": "1-2"
-            },
-            {
-              "t": "FAMILY OF THREE",
-              "v": "2"
-            },
-            {
-              "t": "FAMILY OF FOUR, TEENS",
-              "v": "3-4"
-            }
-          ],
-          "note": "COUNT SCREENS PLAYING AT ONCE, NOT DEVICES"
-        },
-        {
-          "type": "stat",
-          "tag": "REMEMBER",
-          "big": "PLAYING, NOT OWNED",
-          "lines": [
-            "A PHONE USED ONLY AFTER THE TV IS OFF",
-            "DOESN'T NEED ITS OWN CONNECTION"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true,
-          "note2": "THE FREE TRIAL COVERS ONE SCREEN"
-        }
-      ],
-      "angle": "search",
-      "why": "Common buyer question; pricing page queries.",
-      "style": "glass"
-    },
-    {
-      "id": "22-samsung-lg-setup",
-      "approved": true,
-      "title": "IPTV on a Samsung or LG TV: why it's different #shorts",
-      "summary": "Samsung (Tizen) and LG (webOS) TVs can't run Android apps. Install a player from the TV's own store, note the device ID, add your playlist on the player's website, then restart the app.",
-      "link": "/blog/iptv-on-samsung-lg-smart-tv",
-      "tags": [
-        "samsung iptv",
-        "lg iptv",
-        "smart tv iptv",
-        "iptv setup"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "tv",
-          "lines": [
-            "IPTV ON",
-            "*SAMSUNG OR LG?"
-          ],
-          "bars": 2
-        },
-        {
-          "type": "stat",
-          "tag": "FIRST, KNOW THIS",
-          "big": "NO ANDROID APPS",
-          "lines": [
-            "SAMSUNG (TIZEN) AND LG (WEBOS)",
-            "USE THEIR OWN APP STORES"
-          ]
-        },
-        {
-          "type": "steps",
-          "title": [
-            "THE SETUP"
-          ],
-          "items": [
-            "INSTALL A PLAYER FROM THE TV'S APP STORE",
-            "NOTE THE DEVICE ID (AND KEY)",
-            "ADD YOUR PLAYLIST ON THE PLAYER'S WEBSITE",
-            "RESTART THE APP ON THE TV"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "angle": "search",
-      "why": "Autocomplete: 'iptv on samsung tv not working', 'best iptv app for samsung tv', 'best iptv app for lg tv'.",
-      "style": "paper"
-    },
-    {
-      "id": "23-iptv-data-usage",
-      "approved": true,
-      "title": "How much data does IPTV use per hour? #shorts",
-      "summary": "At the FCC planning figures, an hour of HD uses about 2.25 GB, Full HD about 3.6 GB and 4K about 11.25 GB. Formula: Mbps x 3,600 / 8 = MB per hour.",
-      "link": "/blog/iptv-internet-speed-requirements",
-      "tags": [
-        "iptv data usage",
-        "data cap",
-        "streaming data",
-        "4k data"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "download",
-          "lines": [
-            "HOW MUCH DATA",
-            "*DOES IPTV USE?"
-          ],
-          "sub": [
-            "IMPORTANT IF YOUR PLAN HAS A DATA CAP"
-          ],
-          "bars": 2
-        },
-        {
-          "type": "bars",
-          "tag": "PER HOUR OF WATCHING",
-          "title": [
-            "GB PER HOUR"
-          ],
-          "rows": [
-            {
-              "label": "HD  720p",
-              "value": 2.25,
-              "unit": "GB"
-            },
-            {
-              "label": "FULL HD  1080p",
-              "value": 3.6,
-              "unit": "GB"
-            },
-            {
-              "label": "4K ULTRA HD",
-              "value": 11.25,
-              "unit": "GB"
-            }
-          ]
-        },
-        {
-          "type": "stat",
-          "tag": "THE MATHS",
-          "big": "MBPS x 3,600 / 8",
-          "lines": [
-            "= MEGABYTES PER HOUR",
-            "8 MBPS x 3,600 / 8 = 3,600 MB = 3.6 GB"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "angle": "problem",
-      "why": "Data caps; 'iptv data usage' style questions.",
-      "style": "colorblock"
-    },
-    {
       "id": "24-switch-from-cable",
       "approved": true,
-      "title": "Cancel cable but keep your internet: the right order #shorts",
+      "title": "How to cancel cable TV but keep your internet #shorts",
       "summary": "Test your speed at the TV, try IPTV while cable is still on, check your contract end date, then cancel cable TV and return rented boxes. Keep your internet plan.",
       "link": "/blog/iptv-vs-cable",
       "tags": [
@@ -1345,217 +1320,66 @@
       "style": "corkboard"
     },
     {
-      "id": "25-wifi-bands",
+      "id": "16-red-flags",
       "approved": true,
-      "title": "2.4 vs 5 vs 6 GHz: which Wi-Fi band for your TV? #shorts",
-      "summary": "2.4 GHz reaches furthest but is slower and crowded. 5 GHz is the best all-round choice for a TV in the same room or one room away. 6 GHz is fastest but has the shortest range and needs newer devices.",
-      "link": "/blog/improving-home-internet-connection-for-streaming",
-      "tags": [
-        "wifi bands",
-        "5ghz wifi",
-        "streaming wifi",
-        "iptv tips"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "wifi",
-          "lines": [
-            "WHICH WI-FI BAND",
-            "*FOR YOUR TV?"
-          ],
-          "bars": 2
-        },
-        {
-          "type": "checklist",
-          "title": [
-            "2.4 VS 5 VS 6 GHZ"
-          ],
-          "style": "dot",
-          "items": [
-            "2.4 GHZ: LONGEST RANGE, SLOWEST, MOST CROWDED",
-            "5 GHZ: GOOD SPEED, MEDIUM RANGE",
-            "6 GHZ: FASTEST, SHORTEST RANGE, NEWER DEVICES ONLY"
-          ]
-        },
-        {
-          "type": "stat",
-          "tag": "FOR MOST TVS",
-          "big": "5 GHZ",
-          "lines": [
-            "IN THE SAME ROOM AS THE ROUTER",
-            "OR ONE ROOM AWAY"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "angle": "problem",
-      "why": "Autocomplete: 'iptv not working on wifi', 'firestick slow wifi'.",
-      "style": "blueprint"
-    },
-    {
-      "id": "26-fake-player-apps",
-      "approved": true,
-      "title": "\"Premium unlocked\" IPTV apps: check this first #shorts",
-      "summary": "Before installing a player, check the developer name matches, download only from an official store or the developer's site, avoid modified 'premium unlocked' copies, and try the free version first.",
-      "link": "/blog/best-iptv-player-apps",
-      "tags": [
-        "iptv apps",
-        "app safety",
-        "iptv player",
-        "streaming safety"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "apps",
-          "lines": [
-            "*\"PREMIUM UNLOCKED\"",
-            "PLAYER APPS?"
-          ],
-          "bars": 2
-        },
-        {
-          "type": "checklist",
-          "title": [
-            "BEFORE YOU INSTALL"
-          ],
-          "items": [
-            "THE DEVELOPER NAME MATCHES",
-            "OFFICIAL STORE OR DEVELOPER SITE",
-            "NOT A MODIFIED \"UNLOCKED\" COPY",
-            "FREE VERSION TRIED FIRST"
-          ]
-        },
-        {
-          "type": "mythfact",
-          "myth": "A PLAYER WITH CHANNELS INCLUDED IS THE REAL APP",
-          "fact": "THAT'S A RESELLER, NOT THE DEVELOPER",
-          "note": "PLAYER APPS CONTAIN NO CHANNELS"
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "angle": "search",
-      "why": "Autocomplete: 'iptv smarters pro apk', 'tivimate apk', 'is iptv app safe'.",
-      "style": "phone"
-    },
-    {
-      "id": "27-pay-safely",
-      "approved": true,
-      "title": "Paying for a subscription online? Know this #shorts",
-      "summary": "The FTC advises paying by credit card where possible: under the Fair Credit Billing Act you can dispute a charge in writing within 60 days of the statement that first shows it. Crypto is typically not reversible and payment apps work more like cash.",
+      "title": "Buying an IPTV subscription? 5 red flags to check first #shorts",
+      "summary": "Walk away, or ask hard questions, if you see countdown timers, 'lifetime' subscriptions, crypto or gift cards only, no written refund policy, or modified 'premium unlocked' apps.",
       "link": "/blog/how-to-choose-an-iptv-subscription-us",
       "tags": [
-        "pay safely",
-        "credit card dispute",
-        "buyer protection",
+        "iptv red flags",
+        "best iptv",
+        "iptv scams",
         "buying iptv"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "card",
+          "icon": "warning",
           "lines": [
-            "PAYING FOR",
-            "*A SUBSCRIPTION",
-            "ONLINE?"
+            "BUYING IPTV?",
+            "*WATCH FOR",
+            "*THESE"
           ],
-          "bars": 2
-        },
-        {
-          "type": "stat",
-          "tag": "CREDIT CARDS",
-          "big": "60 DAYS",
-          "lines": [
-            "TO DISPUTE A CHARGE IN WRITING,",
-            "FROM THE STATEMENT THAT FIRST SHOWS IT",
-            "(FAIR CREDIT BILLING ACT)"
-          ]
-        },
-        {
-          "type": "checklist",
-          "title": [
-            "*GOOD TO KNOW"
-          ],
-          "style": "dot",
-          "items": [
-            "CRYPTO IS TYPICALLY NOT REVERSIBLE",
-            "PAYMENT APPS WORK MORE LIKE CASH",
-            "CHECK PAYPAL'S BUYER PROTECTION TERMS"
-          ]
-        },
-        {
-          "type": "offer",
-          "short": true
-        }
-      ],
-      "angle": "problem",
-      "why": "Autocomplete: 'iptv scam', 'is iptv legit'.",
-      "style": "receipt"
-    },
-    {
-      "id": "28-speed-test-right",
-      "approved": true,
-      "title": "You might be running your speed test wrong #shorts",
-      "summary": "Test on the TV or on a phone right next to it, at the time you usually watch, with a simple test such as Fast.com. Evening peak hours are often slower than the middle of the day.",
-      "link": "/blog/iptv-internet-speed-requirements",
-      "tags": [
-        "speed test",
-        "internet speed",
-        "iptv speed",
-        "streaming tips"
-      ],
-      "scenes": [
-        {
-          "type": "hook",
-          "icon": "gauge",
-          "lines": [
-            "RUNNING YOUR",
-            "*SPEED TEST",
-            "WRONG?"
-          ],
+          "size": 140,
           "bars": 2
         },
         {
           "type": "checklist",
           "title": [
-            "TEST IT RIGHT"
+            "RED FLAGS"
           ],
+          "style": "cross",
           "items": [
-            "ON THE TV, OR A PHONE RIGHT NEXT TO IT",
-            "AT THE TIME YOU USUALLY WATCH",
-            "WITH A SIMPLE TEST SUCH AS FAST.COM"
+            "COUNTDOWN TIMERS",
+            "\"LIFETIME\" SUBSCRIPTIONS",
+            "CRYPTO OR GIFT CARDS ONLY",
+            "NO WRITTEN REFUND POLICY",
+            "MODIFIED \"PREMIUM UNLOCKED\" APPS"
           ]
         },
         {
           "type": "stat",
-          "tag": "WHY THE TIME MATTERS",
-          "big": "PEAK HOURS",
+          "tag": "WHY \"LIFETIME\" IS RISKY",
+          "big": "NOTHING IS FOREVER",
           "lines": [
-            "EVENINGS ARE OFTEN SLOWER",
-            "THAN THE MIDDLE OF THE DAY"
+            "NO SERVICE CAN PROMISE TO EXIST FOREVER",
+            "IF IT DISAPPEARS, THE MONEY IS GONE"
           ]
         },
         {
           "type": "offer",
           "short": true,
-          "note2": "FREE SPEED CALCULATOR ON THE SITE"
+          "note2": "FULL BUYER'S CHECKLIST ON THE SITE"
         }
       ],
-      "angle": "problem",
-      "why": "Autocomplete: 'firestick slow download speed', 'firestick slow internet speed'.",
-      "style": "neon"
+      "angle": "search",
+      "why": "Autocomplete: 'iptv scam', 'is iptv legit', 'is iptv safe'.",
+      "style": "news"
     },
     {
       "id": "29-price-per-screen",
       "approved": true,
-      "title": "More screens, less per screen: IPTV plan maths #shorts",
+      "title": "IPTV subscription price per screen: 1 to 4 screens #shorts",
       "summary": "CENLIX 3-month plans: 1 screen $33.99, 2 screens $54.99 ($27.50 each), 3 screens $74.99 ($25.00 each), 4 screens $94.99 ($23.75 each). Worth it only if those screens are on at the same time.",
       "link": "/pricing",
       "tags": [
@@ -1625,63 +1449,239 @@
       "style": "glass"
     },
     {
-      "id": "30-why-iptv-buffers",
+      "id": "17-starlink-buffering",
       "approved": true,
-      "title": "Why does IPTV buffer? (and how to fix it for good) #shorts",
-      "summary": "Your player keeps a few seconds of video in reserve. When delivery slows, the reserve runs out and the picture freezes. Ethernet, 5 GHz Wi-Fi and pausing big downloads fix most of it.",
-      "link": "/blog/iptv-troubleshooting",
+      "angle": "search",
+      "why": "Autocomplete: 'iptv buffering on starlink'. Sources: Starlink-streaming guides (obstruction map, wired connection).",
+      "title": "Starlink buffering issues with IPTV? Check this first #shorts",
+      "summary": "Open the obstruction map in the Starlink app and look for trees or roof edges in the dish's view. Use a wired connection for the TV device if you can. Live streams keep a small buffer, so short dropouts can freeze them.",
+      "link": "/blog/improving-home-internet-connection-for-streaming",
       "tags": [
+        "starlink buffering",
+        "starlink streaming",
         "iptv buffering",
-        "fix buffering",
-        "iptv freezing",
-        "streaming tips"
+        "satellite internet"
       ],
       "scenes": [
         {
           "type": "hook",
-          "icon": "spinner",
+          "icon": "dish",
           "lines": [
-            "WHY DOES",
-            "*IPTV BUFFER?"
+            "BUFFERING",
+            "*ON STARLINK?"
           ],
-          "glitch": true,
-          "sub": [
-            "MOST OF THE TIME IT'S THE LAST",
-            "FEW YARDS BEFORE YOUR TV"
-          ],
-          "bars": 3
-        },
-        {
-          "type": "stat",
-          "tag": "THE BUFFER",
-          "big": "A FEW SECONDS",
-          "lines": [
-            "OF VIDEO YOUR PLAYER KEEPS IN RESERVE",
-            "WHEN DELIVERY SLOWS, IT RUNS OUT",
-            "AND THE PICTURE FREEZES"
-          ]
+          "size": 160,
+          "bars": 2
         },
         {
           "type": "checklist",
           "title": [
-            "FIX IT",
-            "*FOR GOOD"
+            "CHECK THESE"
           ],
           "items": [
-            "USE AN ETHERNET CABLE IF YOU CAN",
-            "OR 5 GHZ WI-FI, ROUTER IN THE OPEN",
-            "PAUSE BIG DOWNLOADS WHILE YOU WATCH"
+            "THE OBSTRUCTION MAP IN THE STARLINK APP",
+            "TREES OR ROOF EDGES IN THE DISH'S VIEW",
+            "A WIRED CONNECTION FOR THE TV DEVICE"
+          ]
+        },
+        {
+          "type": "stat",
+          "tag": "WHY LIVE TV SUFFERS",
+          "big": "SHORT DROPOUTS",
+          "lines": [
+            "LIVE STREAMS KEEP A SMALL BUFFER,",
+            "SO BRIEF DROPS CAN FREEZE THEM"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
+      "style": "blueprint"
+    },
+    {
+      "id": "19-connection-is-not-a-device",
+      "approved": true,
+      "title": "IPTV on multiple devices: how many can you use? #shorts",
+      "summary": "A connection is one stream playing at the same time, not a device. You can add your login to as many TVs and phones as you like; the connection count limits how many play at once.",
+      "link": "/blog/simultaneous-connections-explained",
+      "tags": [
+        "iptv connections",
+        "iptv devices",
+        "simultaneous streams",
+        "iptv explained"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "multi",
+          "lines": [
+            "HOW MANY DEVICES",
+            "*CAN YOU USE?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "mythfact",
+          "myth": "1 CONNECTION = 1 DEVICE",
+          "fact": "1 CONNECTION = 1 STREAM PLAYING AT ONCE",
+          "note": "ADD YOUR LOGIN TO AS MANY DEVICES AS YOU LIKE"
+        },
+        {
+          "type": "checklist",
+          "title": [
+            "*GOOD TO KNOW"
+          ],
+          "items": [
+            "A PAUSED OR CLOSED PLAYER USES NO CONNECTION",
+            "A PLAYER LEFT ON IN AN EMPTY ROOM STILL COUNTS"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
+      "angle": "search",
+      "why": "Semrush: 'iptv with multiple connections', 'iptv 2 connections'; common buyer question.",
+      "style": "chalkboard"
+    },
+    {
+      "id": "23-iptv-data-usage",
+      "approved": true,
+      "title": "How much data does IPTV use per hour? #shorts",
+      "summary": "At the FCC planning figures, an hour of HD uses about 2.25 GB, Full HD about 3.6 GB and 4K about 11.25 GB. Formula: Mbps x 3,600 / 8 = MB per hour.",
+      "link": "/blog/iptv-internet-speed-requirements",
+      "tags": [
+        "iptv data usage",
+        "data cap",
+        "streaming data",
+        "4k data"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "download",
+          "lines": [
+            "HOW MUCH DATA",
+            "*DOES IPTV USE?"
+          ],
+          "sub": [
+            "IMPORTANT IF YOUR PLAN HAS A DATA CAP"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "bars",
+          "tag": "PER HOUR OF WATCHING",
+          "title": [
+            "GB PER HOUR"
+          ],
+          "rows": [
+            {
+              "label": "HD  720p",
+              "value": 2.25,
+              "unit": "GB"
+            },
+            {
+              "label": "FULL HD  1080p",
+              "value": 3.6,
+              "unit": "GB"
+            },
+            {
+              "label": "4K ULTRA HD",
+              "value": 11.25,
+              "unit": "GB"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "tag": "THE MATHS",
+          "big": "MBPS x 3,600 / 8",
+          "lines": [
+            "= MEGABYTES PER HOUR",
+            "8 MBPS x 3,600 / 8 = 3,600 MB = 3.6 GB"
+          ]
+        },
+        {
+          "type": "offer",
+          "short": true
+        }
+      ],
+      "angle": "problem",
+      "why": "Data caps; 'iptv data usage' style questions.",
+      "style": "colorblock"
+    },
+    {
+      "id": "21-how-many-screens",
+      "approved": true,
+      "title": "How many IPTV screens does your family need? #shorts",
+      "summary": "Count the screens playing at the same moment on your busiest evening, not the devices you own. One person usually needs 1, a family of three 2, a family of four with teenagers 3 or 4.",
+      "link": "/blog/simultaneous-connections-explained",
+      "tags": [
+        "iptv connections",
+        "how many screens",
+        "family iptv",
+        "iptv plans"
+      ],
+      "scenes": [
+        {
+          "type": "hook",
+          "icon": "devices",
+          "lines": [
+            "HOW MANY",
+            "*SCREENS",
+            "DO YOU NEED?"
+          ],
+          "bars": 2
+        },
+        {
+          "type": "checklist",
+          "tag": "YOUR BUSIEST EVENING",
+          "title": [
+            "MOST HOMES NEED"
+          ],
+          "style": "dot",
+          "items": [
+            {
+              "t": "ONE PERSON",
+              "v": "1"
+            },
+            {
+              "t": "COUPLE WITH ONE TV",
+              "v": "1-2"
+            },
+            {
+              "t": "FAMILY OF THREE",
+              "v": "2"
+            },
+            {
+              "t": "FAMILY OF FOUR, TEENS",
+              "v": "3-4"
+            }
+          ],
+          "note": "COUNT SCREENS PLAYING AT ONCE, NOT DEVICES"
+        },
+        {
+          "type": "stat",
+          "tag": "REMEMBER",
+          "big": "PLAYING, NOT OWNED",
+          "lines": [
+            "A PHONE USED ONLY AFTER THE TV IS OFF",
+            "DOESN'T NEED ITS OWN CONNECTION"
           ]
         },
         {
           "type": "offer",
           "short": true,
-          "note2": "FREE BUFFERING GUIDE ON THE SITE"
+          "note2": "THE FREE TRIAL COVERS ONE SCREEN"
         }
       ],
       "angle": "search",
-      "why": "Autocomplete: 'why is my iptv buffering', 'iptv buffering fix'.",
-      "style": "chalkboard"
+      "why": "Common buyer question; pricing page queries.",
+      "style": "glass"
     }
   ]
 }
