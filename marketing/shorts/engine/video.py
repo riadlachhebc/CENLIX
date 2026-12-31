@@ -1797,11 +1797,11 @@ class Pulse(Img):
 
 # ---------------------------------------------------------------- scenes
 class Scene:
-    def __init__(self, blocks, kind, final=False, bars=None, talk=None):
+    def __init__(self, blocks, kind, final=False, bars=None, talk=None, tail=0.3):
         self.blocks, self.kind, self.final = blocks, kind, final
         end = max([b.end_time() for b in blocks] + [0.5])
         if talk:                                           # with a voice-over: as long as the speech, in whole seconds
-            bars = max(2, math.ceil(max(end + 0.7, talk + (0.9 if final else 0.3)))) / BAR
+            bars = max(2, math.ceil(max(end + 0.7, talk + tail))) / BAR
         need = end + 2.6                                   # time to read before moving on
         self.bars = bars or max(2, math.ceil(need / BAR))
         self.dur = self.bars * BAR
@@ -1945,6 +1945,9 @@ def follow_voice(blocks, spec):
     elif k == "hook" and spec.get("sub") and len(on) > 1:
         n = 1 + len(spec["lines"]) if spec.get("icon") else len(spec["lines"])
         move(blocks[n:], on[1])
+    elif k == "offer" and spec.get("short"):
+        move(blocks[1:3], max(on[0], 0.1))                 # TRY CENLIX / FREE FOR 24 HOURS
+        move(blocks[3:], on[1])                            # the site, then the small print
     elif k == "offer":
         n = 1 + len(spec.get("lines", ["", ""]))
         move(blocks[n:n + 2], max(on[1], 1.0))             # TRY CENLIX / FREE FOR 24 HOURS
@@ -1956,7 +1959,8 @@ def build_scene(spec: dict, final=False, idx=0) -> Scene:
     sc = _build_scene(spec, final, idx)
     if not spec.get("_talk"):
         return sc
-    return Scene(follow_voice(sc.blocks, spec), sc.kind, final=final, talk=spec["_talk"])
+    return Scene(follow_voice(sc.blocks, spec), sc.kind, final=final, talk=spec["_talk"],
+                 tail=0.3 if not final else 0.5 if spec.get("short") else 0.9)
 
 
 def _build_scene(spec: dict, final=False, idx=0) -> Scene:
@@ -2061,8 +2065,11 @@ def _build_scene(spec: dict, final=False, idx=0) -> Scene:
         mark = Img(icon_mark(int(120 * ST.k)), 0.0, anim="pop", event=None)
         mark.gap_after = 30
         lines = spec.get("lines", ["THE REAL TEST?", "*YOUR OWN TV."])
-        blocks = [mark] + _title_lines(lines, 130, start=0.0, step=0.5, anim="up" if ST.title_anim == "reveal" else None)
-        blocks[-1].gap_after = 44
+        short = spec.get("short")                          # about 5 s: straight to the trial and the site, no opening line
+        blocks = [mark]
+        if not short:
+            blocks += _title_lines(lines, 130, start=0.0, step=0.5, anim="up" if ST.title_anim == "reveal" else None)
+            blocks[-1].gap_after = 44
         b1 = Img(fit_text("TRY CENLIX", "head", hsz(118), ST.text + (255,), tracking=ST.head_track), 1.5, event="item"); b1.gap_after = 12
         b2 = Img(fit_text("FREE FOR 24 HOURS", "head", hsz(110), ST.good + (255,), tracking=ST.head_track), 1.75, event="item"); b2.gap_after = 40
         cta = Pulse(pill("CENLIXIPTV.COM", "anton", int(84 * ST.k), ORANGE + (255,), DARK, pad=(64, 30), tracking=3,
@@ -2078,7 +2085,10 @@ def _build_scene(spec: dict, final=False, idx=0) -> Scene:
             blocks += [b1, b2, cta, n1]
             if len(small) > 1:
                 blocks.append(Img(fit_text(small[1], "body", bsz(38), ST.dim, tracking=3), 2.75, event=None))
-        return Scene(blocks, k, final=True, bars=spec.get("bars", 3))
+        if short:
+            for b in blocks[1:]:
+                b.delay -= 1.3
+        return Scene(blocks, k, final=True, bars=spec.get("bars", 2.5 if short else 3))
 
     raise ValueError(f"unknown scene type: {k}")
 

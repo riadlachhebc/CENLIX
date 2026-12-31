@@ -1,5 +1,5 @@
 {
-  "_readme": "One entry per Short, posted in order. angle: trend (news, post soon), search (what people type into Google/YouTube), problem (common real-world problem). why: the evidence. post_by: a timely Short is skipped after this date. Lines starting with * are highlighted. Only approved: true is ever uploaded.",
+  "_readme": "One entry per Short, posted in order. angle: trend (news, post soon), search (what people type into Google/YouTube), problem (common real-world problem). why: the evidence. post_by: a timely Short is skipped after this date. Lines starting with * are highlighted. Only approved: true is ever uploaded. End every new Short with {\"type\": \"offer\", \"short\": true}: about 5 s, because viewers leave during a longer ending (December 31, 2026 numbers).",
   "shorts": [
     {
       "id": "02-new-fire-tv-christmas",
@@ -704,7 +704,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -750,7 +751,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -818,10 +820,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "WORKS WITH",
-            "*YOUR PLAYER"
-          ]
+          "short": true
         }
       ],
       "angle": "search",
@@ -877,10 +876,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "TRY BEFORE",
-            "*YOU PAY"
-          ],
+          "short": true,
           "note2": "FULL BUYER'S CHECKLIST ON THE SITE"
         }
       ],
@@ -934,7 +930,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "style": "blueprint"
@@ -983,7 +980,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -1030,10 +1028,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "PLANS FOR",
-            "*1 TO 4 SCREENS"
-          ]
+          "short": true
         }
       ],
       "angle": "search",
@@ -1100,10 +1095,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "CENLIX GIVES",
-            "*YOU BOTH"
-          ]
+          "short": true
         }
       ],
       "angle": "search",
@@ -1171,10 +1163,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "PICK THE PLAN",
-            "*THAT FITS"
-          ],
+          "short": true,
           "note2": "THE FREE TRIAL COVERS ONE SCREEN"
         }
       ],
@@ -1226,7 +1215,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -1292,7 +1282,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "problem",
@@ -1346,10 +1337,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "STEP 2",
-            "*STARTS HERE"
-          ]
+          "short": true
         }
       ],
       "angle": "search",
@@ -1400,7 +1388,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "problem",
@@ -1448,7 +1437,8 @@
           "note": "PLAYER APPS CONTAIN NO CHANNELS"
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -1501,7 +1491,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "problem",
@@ -1553,6 +1544,7 @@
         },
         {
           "type": "offer",
+          "short": true,
           "note2": "FREE SPEED CALCULATOR ON THE SITE"
         }
       ],
@@ -1624,7 +1616,8 @@
           ]
         },
         {
-          "type": "offer"
+          "type": "offer",
+          "short": true
         }
       ],
       "angle": "search",
@@ -1682,10 +1675,7 @@
         },
         {
           "type": "offer",
-          "lines": [
-            "SMOOTH ON",
-            "*YOUR WI-FI?"
-          ],
+          "short": true,
           "note2": "FREE BUFFERING GUIDE ON THE SITE"
         }
       ],

@@ -347,7 +347,7 @@ def scene_text(s):
     if k == "flow":
         out.append(" -> ".join(s["nodes"]))
     if k == "offer":
-        if not s.get("lines"):
+        if not s.get("lines") and not s.get("short"):
             out += ["THE REAL TEST?", "YOUR OWN TV."]
         out += ["TRY CENLIX", "FREE FOR 24 HOURS", "CENLIXIPTV.COM", "NO PAYMENT NEEDED · REQUEST ON WHATSAPP"]
     if s.get("note"):

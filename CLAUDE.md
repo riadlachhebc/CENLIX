@@ -46,7 +46,7 @@ Claude Code reads this file at the start of every chat. It carries what earlier 
 
 ## Next
 
-1. **About December 30:** check the Shorts numbers (`shorts.py stats`), then decide whether to shorten the openings and endings of the waiting Shorts.
+1. **Shorts numbers, checked December 31, 2026:** 220 views analysed, 192 of them (87%) from YouTube search and 22 from the Shorts feed. In the three Shorts with enough data, viewers stay through the opening and leave during the CENLIX ending. With the voice-over, openings are already about 3 s, but endings are about 8 s. The owner chose shorter endings: Shorts 13 to 30 now end in 5 s (Short 21: 6 s) with `"short": true` on the offer scene; use it for every new Short. The second PC must pull this before it posts them. Next check: about January 10, together with the long videos.
 2. **About January 6:** ask the owner for a new Search Console export and compare it with December.
 3. **About January 10:** check views and watch time of the long videos and choose the next topics from that.
 4. **Before January 17:** write the next Shorts, let the owner review them, then approve them.

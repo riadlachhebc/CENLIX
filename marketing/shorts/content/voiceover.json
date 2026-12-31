@@ -17,109 +17,109 @@
       ["Login failed on your IPTV app?"],
       ["Check these three.", "The server needs H T T P, and the port.", "Capital letters, exactly as in your email.", "And no space at the end."],
       ["Better still: copy, don't type.", "Copy the details from your email exactly."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "14-vpn-for-iptv": [
       ["Do you need a VPN for IPTV?"],
       ["Myth: you need a VPN to watch IPTV.", "Fact: no. It can even add buffering.", "It sends your traffic on a longer route."],
       ["Using one anyway?", "Test playback with it on, and off.", "Smoother without it? That's your answer."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "15-player-by-device": [
       ["Which IPTV player for your device?"],
       ["Here's where to start.", "Fire TV or Android TV: TiviMate.", "Apple TV, iPhone or iPad: U H F, or I P T V X.", "Windows or Mac: Kodi, or V L C.", "Samsung or LG: the TV's own store."],
       ["Before you pay for an upgrade:", "Try the free version for a few days.", "Upgrade only if you miss a feature."],
-      ["Works with your player.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "16-red-flags": [
       ["Buying IPTV? Watch for these."],
       ["Five red flags.", "Countdown timers.", "Lifetime subscriptions.", "Crypto or gift cards only.", "No written refund policy.", "And modified, premium unlocked apps."],
       ["Why is lifetime risky? Nothing is forever.", "If the service disappears, the money is gone."],
-      ["So try before you pay.", "Test Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "17-starlink-buffering": [
       ["IPTV buffering on Starlink?"],
       ["Check these three.", "The obstruction map, in the Starlink app.", "Trees or roof edges in the dish's view.", "And a wired connection for the TV device."],
       ["Why does live TV suffer? Short dropouts.", "Live streams keep a small buffer, so brief drops can freeze them."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "18-tv-guide-empty": [
       ["Is your TV guide empty?"],
       ["Here's how to fix it.", "Wait a few minutes after your first login.", "Refresh the guide in the settings.", "On M3U? Add the guide link, or switch to Xtream Codes."],
       ["Then, set it to update daily.", "So the guide stays current."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "19-connection-is-not-a-device": [
       ["How many devices can you use?"],
       ["Myth: one connection is one device.", "Fact: one connection is one stream playing at once.", "Add your login to as many devices as you like."],
       ["Good to know.", "A paused or closed player uses no connection.", "A player left on in an empty room still counts."],
-      ["Plans for one to four screens.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "20-m3u-vs-xtream-codes": [
       ["M3U, or Xtream Codes?", "Which login should you use?"],
       ["Here's the difference.", "M3U is one playlist link. The guide may need a separate one.", "Xtream is a server, username and password. The guide usually loads itself.", "If your player has Xtream, use it."],
       ["Good to know: V L C is M3U only.", "It doesn't play Xtream Codes logins."],
-      ["Cenlix gives you both.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "21-how-many-screens": [
       ["How many screens do you need?"],
       ["Think of your busiest evening.", "One person? One screen.", "A couple with one TV? One or two.", "A family of three? Two.", "A family of four, with teens? Three or four."],
       ["Count screens playing, not owned.", "A phone used only after the TV is off doesn't need its own connection."],
-      ["Pick the plan that fits.", "Try Cenlix free on one screen, for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free on one screen, for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "22-samsung-lg-setup": [
       ["IPTV on Samsung or LG?"],
       ["First, know this. No Android apps.", "Both brands have their own app stores."],
       ["Here's the setup.", "Install a player from the TV's app store.", "Note the device ID, and the key.", "Add your playlist on the player's website.", "Then restart the app on the TV."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "23-iptv-data-usage": [
       ["How much data does IPTV use?", "Important if your plan has a data cap."],
       ["Per hour of watching:", "HD uses about two and a quarter gigabytes.", "Full HD, about three point six.", "4K, about eleven and a quarter."],
       ["Here's the math.", "Megabits per second, times thirty-six hundred, divided by eight, is megabytes per hour."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "24-switch-from-cable": [
       ["Cutting the cord?"],
       ["Switch without a gap.", "Test your speed at the TV.", "Try IPTV while cable is still on.", "Check your contract end date.", "Then cancel cable TV, and return rented boxes.", "Keep your internet plan."],
       ["Before you cancel, check the fees.", "Look for early termination fees, and keep the receipt for returned boxes."],
-      ["Step two starts here.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "25-wifi-bands": [
       ["Which Wi-Fi band for your TV?"],
       ["Here's how they compare.", "Two point four gigahertz: longest range, but slowest, and most crowded.", "Five gigahertz: good speed, medium range.", "Six gigahertz: fastest, but shortest range, and newer devices only."],
       ["For most TVs: five gigahertz.", "In the same room as the router, or one room away."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "26-fake-player-apps": [
       ["Premium unlocked player apps?"],
       ["Before you install, check four things.", "The developer name matches.", "It's the official store, or the developer's site.", "It's not a modified, unlocked copy.", "And you tried the free version first."],
       ["Myth: a player with channels included is the real app.", "Fact: that's a reseller, not the developer.", "Player apps contain no channels."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "27-pay-safely": [
       ["Paying for a subscription online?"],
       ["With a credit card, you have sixty days.", "To dispute a charge in writing, from the statement that first shows it."],
       ["Also good to know.", "Crypto is typically not reversible.", "Payment apps work more like cash.", "And check PayPal's buyer protection terms."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "28-speed-test-right": [
       ["Running your speed test wrong?"],
       ["Here's how to test it right.", "On the TV, or a phone right next to it.", "At the time you usually watch.", "With a simple test, such as Fast dot com."],
       ["Why does the time matter? Peak hours.", "Evenings are often slower than the middle of the day."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "29-price-per-screen": [
       ["More screens, less per screen."],
       ["Our three-month plans, per screen.", "One screen: thirty-three ninety-nine.", "Two: about twenty-seven fifty each.", "Three: about twenty-five dollars each.", "Four: about twenty-three seventy-five each."],
       ["It's worth it if:", "Two or more screens are on most evenings.", "And you want one login, and one renewal date."],
-      ["The real test? Your own TV.", "Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ],
     "30-why-iptv-buffers": [
       ["Why does IPTV buffer?", "Most of the time, it's the last few yards before your TV."],
       ["Your player keeps a few seconds in reserve.", "When delivery slows, that runs out, and the picture freezes."],
       ["Here's how to fix it for good.", "Use an ethernet cable if you can.", "Or five gigahertz Wi-Fi, with the router in the open.", "And pause big downloads while you watch."],
-      ["Smooth on your Wi-Fi?", "Test Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
+      ["Try Cenlix free for twenty-four hours.", "Cenlix IPTV dot com."]
     ]
   }
 }

@@ -18,7 +18,7 @@ LEAD_FIRST, LEAD = 0.12, 0.22   # quiet before the first word of the Short / of 
 GAP = 0.16                      # between two parts of a scene
 EXPECT = {"checklist": lambda s: 1 + len(s["items"]), "steps": lambda s: 1 + len(s["items"]), "bars": lambda s: 1 + len(s["rows"]),
           "flow": lambda s: 1 + len(s["nodes"]), "mythfact": lambda s: 2, "compare": lambda s: 4, "stat": lambda s: 2,
-          "hook": lambda s: 1, "offer": lambda s: 3}
+          "hook": lambda s: 1, "offer": lambda s: 2 if s.get("short") else 3}
 
 
 class NoVoice(Exception):
