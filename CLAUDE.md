@@ -1,7 +1,7 @@
 # CENLIX project handoff
 
 Claude Code reads this file at the start of every chat. It carries what earlier chats decided, did and left open.
-**State as of December 28, 2026.** Update the "Status" and "Next" sections whenever something is finished.
+**State as of January 1, 2027.** Update the "Status" and "Next" sections whenever something is finished.
 
 ## The business (confirmed by the owner)
 
@@ -30,7 +30,7 @@ Claude Code reads this file at the start of every chat. It carries what earlier 
 
 **SEO reports: `seo-audit/`.** Start with `09-full-seo-audit-2026-12-16.md` (latest audit and what was fixed) and `10-profile-and-outreach-kit-2026-12-19.md` (bios, listings and outreach texts).
 
-**Daily Shorts: running on the second PC only** (`C:\Users\DELL\Downloads\CENLIX`), moved there on December 28, 2026. The owner turned the task off on the first PC (`C:\Users\Ryad\Downloads\Mybrnd`); don't turn it on again there. `marketing/shorts/`, guide in `SETUP.md`. Windows task "CENLIX daily Short" posts one approved Short at 17:00 on that PC's clock, which is Morocco time (noon Eastern in winter), not Mountain Time. 20 approved Shorts were left after the December 28 post, enough through January 17, 2027.
+**Daily Shorts: running on the second PC only** (`C:\Users\DELL\Downloads\CENLIX`), moved there on December 28, 2026. The owner turned the task off on the first PC (`C:\Users\Ryad\Downloads\Mybrnd`); don't turn it on again there. `marketing/shorts/`, guide in `SETUP.md`. Windows task "CENLIX daily Short" posts one approved Short at 17:00 on that PC's clock, which is Morocco time (noon Eastern in winter), not Mountain Time. 18 approved Shorts were left on January 1, 2027, enough through January 18 at one a day. No Short was posted on December 31: the laptop was asleep on battery and hibernated at 12:17, so it must be plugged in at 17:00.
 
 **Voice-over for Shorts:** asked for by the owner on December 28, 2026. The owner heard the sample and approved it the same day, so it is on (`voice_over` in `config.json`) from the December 29 Short. The spoken text is in `content/voiceover.json`; every new Short needs an entry there.
 
@@ -46,7 +46,7 @@ Claude Code reads this file at the start of every chat. It carries what earlier 
 
 ## Next
 
-1. **Shorts numbers, checked December 31, 2026:** 220 views analysed, 192 of them (87%) from YouTube search and 22 from the Shorts feed. In the three Shorts with enough data, viewers stay through the opening and leave during the CENLIX ending. With the voice-over, openings are already about 3 s, but endings are about 8 s. The owner chose shorter endings: Shorts 13 to 30 now end in 5 s (Short 21: 6 s) with `"short": true` on the offer scene; use it for every new Short. The second PC must pull this before it posts them. Most views come from search, so on December 31 the waiting Shorts also got titles built from real YouTube searches and were reordered, most-searched problems first. Write new titles the same way: check autocomplete, name the device or app, and keep the title true to the video. Next check: about January 10, together with the long videos.
+1. **Shorts numbers, checked December 31, 2026:** 220 views analysed, 192 of them (87%) from YouTube search and 22 from the Shorts feed. In the three Shorts with enough data, viewers stay through the opening and leave during the CENLIX ending. With the voice-over, openings are already about 3 s, but endings are about 8 s. The owner chose shorter endings: Shorts 13 to 30 now end in 5 s (Short 21: 6 s) with `"short": true` on the offer scene; use it for every new Short. The second PC pulled this on January 1, before posting any of them. Most views come from search, so on December 31 the waiting Shorts also got titles built from real YouTube searches and were reordered, most-searched problems first. Write new titles the same way: check autocomplete, name the device or app, and keep the title true to the video. Next check: about January 10, together with the long videos.
 2. **About January 6:** ask the owner for a new Search Console export and compare it with December.
 3. **About January 10:** check views and watch time of the long videos and choose the next topics from that.
 4. **Before January 17:** write the next Shorts, let the owner review them, then approve them.
